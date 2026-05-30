@@ -94,7 +94,3 @@ Large files are **not** committed. The unified dataset is built by a script from
 ## Status
 
 Method ownership, dataset schemas (`Stored JSON` column), accessibility, and replicability scores are tracked in the team spreadsheet (`Financial_Benchmark_Tracker.xlsx`). Update status there as methods land.
-
-## Citation
-
-The benchmark builds on our financial LLM survey (taxonomy + three-stage evaluation framework). Citation to be added on survey publication.
