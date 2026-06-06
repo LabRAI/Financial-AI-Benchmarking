@@ -3,15 +3,16 @@
 A method is any .py file that exposes:
     predict(text) -> "negative" | "neutral" | "positive"
   optional:
-    predict_batch(texts) -> [labels]      # faster; falls back to looping predict
-    setup()                                # one-time model/client load
-    NAME, KLASS, TRAINING_GPU_HOURS        # metadata
+    predict_batch(texts) -> [labels]
+    setup()
+    NAME, KLASS, TRAINING_GPU_HOURS
 
-Usage (from repo root, on the method's branch):
-    python eval/evaluate.py --method method.py
-    python eval/evaluate.py --method examples/method_biofinbert.py --name biofinbert
+ALWAYS writes the raw per-example predictions to results/<name>/predictions.jsonl
+(the source of truth — every other number can be recomputed from it). Also writes
+results/<name>/quality.json with the aggregate metrics.
 
-Writes results/<name>/quality.json and prints a summary.
+Usage:
+    python eval/evaluate.py --method carc/method.py --name <method>
 """
 import argparse
 import importlib.util
@@ -58,33 +59,44 @@ def main():
         pred = [m.predict(t) for t in texts]
     assert len(pred) == len(gold), "predict returned wrong number of labels"
 
+    name = args.name or getattr(m, "NAME", "method")
+    outdir = Path(args.out) / name
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    # ---- ALWAYS save raw per-example predictions (the source of truth) ----
+    with open(outdir / "predictions.jsonl", "w", encoding="utf-8") as f:
+        for r, pr in zip(recs, pred):
+            f.write(json.dumps({
+                "id": r["id"], "text": r["text"], "dataset": r.get("dataset"),
+                "gold": r["label"], "pred": pr,
+            }, ensure_ascii=False) + "\n")
+
+    # ---- Aggregate metrics ----
     res = metrics.classification_metrics(gold, pred)
     res["bootstrap"] = metrics.bootstrap_macro_f1(gold, pred, n=args.bootstrap)
 
-    # free per-source breakdown via the record's dataset tag
     by_src = defaultdict(lambda: ([], []))
     for r, pr in zip(recs, pred):
         g, p = by_src[r["dataset"]]
         g.append(r["label"]); p.append(pr)
-    res["per_source_macro_f1"] = {
-        src: metrics.classification_metrics(g, p)["macro_f1"]
+    # full per-source metrics (not just macro-F1)
+    res["per_source"] = {
+        src: metrics.classification_metrics(g, p)
         for src, (g, p) in sorted(by_src.items())
     }
+    res["per_source_macro_f1"] = {s: v["macro_f1"] for s, v in res["per_source"].items()}
 
-    name = args.name or getattr(m, "NAME", "method")
     res["method"] = name
     res["klass"] = getattr(m, "KLASS", None)
-    outdir = Path(args.out) / name
-    outdir.mkdir(parents=True, exist_ok=True)
     json.dump(res, open(outdir / "quality.json", "w"), indent=2)
 
     b = res["bootstrap"]
     print(f"[{name}]  macro-F1={res['macro_f1']:.4f} "
-          f"(95% CI {b['ci95_low']:.4f}–{b['ci95_high']:.4f})  "
+          f"(95% CI {b['ci95_low']:.4f}-{b['ci95_high']:.4f})  "
           f"acc={res['accuracy']:.4f}  MCC={res['mcc']:.4f}  n={res['n']}")
     print("  per-source macro-F1:",
           {k: round(v, 3) for k, v in res["per_source_macro_f1"].items()})
-    print(f"  wrote {outdir/'quality.json'}")
+    print(f"  wrote {outdir/'quality.json'} + predictions.jsonl")
 
 
 if __name__ == "__main__":
