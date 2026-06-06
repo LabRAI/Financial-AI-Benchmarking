@@ -100,7 +100,26 @@ Unified test set (n = 2,503), one A100 (40 GB), base model Llama-3.1-8B. Teammat
 
 *Latency is batch=1 (the fair cross-method comparison). Throughput for generative methods is **not yet truly batched** — treat q/s as provisional. `Train $` = one-time training cost (0 for prompt/inference methods); `$/query` = inference only. Pull live numbers from `results/<method>/{quality,production}.json`.*
 
-**Per-source note:** every method shows the same contamination signature — near-perfect on Financial PhraseBank (~0.98, a 2014 set the base model has likely memorized) and much weaker on the newest source (BioPharma-Dive ~0.55). The headline macro-F1 is inflated by the older sources; see `DATASHEET.md` and the leakage/ablation plan.
+### Per-dataset macro-F1 (robustness view)
+
+Each method's macro-F1 sliced by source (from `quality.json` → `per_source_macro_f1`). Shows where a method is strong vs weak, and exposes the contamination signature.
+
+| Method | FPB | FiQA | TFNS | SEntFiN | BioPharma |
+|---|---|---|---|---|---|
+| Clustering-based ICL | — | — | — | — | — |
+| Six-part Prompt | — | — | — | — | — |
+| Instruct-FinGPT | 0.979 | 0.685 | 0.905 | 0.910 | 0.592 |
+| LLaMA RAG | — | — | — | — | — |
+| PaLM CoT | 0.872 | 0.647 | 0.678 | 0.712 | 0.552 |
+| HAD | — | — | — | — | — |
+| FinLlama LoRA | — | — | — | — | — |
+| FinGPT LoRA+RLSP | 0.979 | 0.691 | 0.901 | 0.910 | 0.568 |
+| I-RAG-RL | — | — | — | — | — |
+| BioFinBERT | — | — | — | — | — |
+| Llama2 FT (Luo & Gong) | — | — | — | — | — |
+| FinBERT-LC | 0.988 | 0.645 | 0.903 | 0.913 | 0.528 |
+
+**Contamination signature:** every method scores near-perfect on Financial PhraseBank (~0.98, a 2014 set the base model has likely memorized) and weakest on the newest source (BioPharma-Dive ~0.55). The headline macro-F1 is inflated by the older sources — see `DATASHEET.md` and the leakage/ablation plan.
 
 ## Environment & Data
 
