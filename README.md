@@ -26,6 +26,7 @@ pipe = pipeline("text-classification", model="ab30atsiwo/nsp-finetuned-bloombery
 tokenizer = AutoTokenizer.from_pretrained("ab30atsiwo/nsp-finetuned-bloombery")
 model = AutoModelForSequenceClassification.from_pretrained("ab30atsiwo/nsp-finetuned-bloombery")
 ```
+Label map: `0 = negative`, `1 = neutral`, `2 = positive` (`label` is the string, `label_id` the int). An optional `meta` block carries provenance and `meta.sentiment_score` (float) for continuous-score sources like FiQA.
 
 
 
