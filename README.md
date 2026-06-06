@@ -1,96 +1,111 @@
 # Financial AI Benchmarking
 
-A benchmark comparing financial LLM **method classes** — prompt optimization, inference-based, and tuning-based — on a cost-vs-performance frontier, plus production-readiness metrics. Built on the taxonomy from our financial LLM survey.
+A benchmark comparing financial LLM **method classes** — prompt-optimization, inference-based, and tuning-based — on a cost-vs-performance frontier, plus production-readiness metrics. Built on the taxonomy from our financial LLM survey.
 
-Unlike existing benchmarks (PIXIU, FinBen, FinMTEB) that rank individual *models*, we compare *method classes* under a unified dataset and report compute cost, latency, and risk-adjusted financial metrics.
+Unlike existing benchmarks (PIXIU, FinBen, FinMTEB) that rank individual *models*, we compare *method classes* on a unified dataset and report compute cost, latency, and risk-adjusted metrics.
 
 ## Core Principle: Unified Dataset as Control
 
-Every method is evaluated on the **same unified dataset** so that any performance difference is attributable to the method, not the data. Each method's original loader is adapted to read the unified record — we **remap field keys, we do not restructure the method.**
+Every method is evaluated on the **same unified dataset**, so any performance difference is attributable to the method, not the data. Each method reads the shared record through a tiny adapter — we **remap field keys, we do not restructure the method.** The **base model is also held fixed** (Llama-3.1-8B) across LLM-based methods, so a difference reflects the method, not the model.
 
-Unified FSA record:
-
+**Unified FSA record** (contract in `pipeline/schema.json`):
 ```json
-{ "id": "...", "text": "...", "label": 0, "label_text": "negative" }
+{
+  "id": "fpb_00042",
+  "text": "Operating profit rose to EUR 1.2 mn from EUR 0.8 mn.",
+  "label": "positive",
+  "label_id": 2,
+  "split": "test"
+}
 ```
+Label map: `0 = negative`, `1 = neutral`, `2 = positive` (`label` is the string, `label_id` the int). An optional `meta` block carries provenance and `meta.sentiment_score` (float) for continuous-score sources like FiQA.
 
-Label map: `0 = negative`, `1 = neutral`, `2 = positive`. Continuous-score datasets (e.g. FiQA) are kept in a parallel field `"score": float` and binned to the 3-class label where a method requires it.
-
-> Not all methods unify. FSA classification methods share the `text → label` shape. Trading/RL methods (return/Sharpe targets) and rating regression are run as a **separate track**, not merged into the FSA set. See the tracker's "Unifiable?" column.
+> Not all methods unify. FSA classification methods share the `text → label` shape. Trading/RL methods (return/Sharpe targets), rating regression, and non-English/event-structured sets are **excluded** from the unified set; multilingual/continuous methods run on a separate track. See the tracker's "Unifiable?" column.
 
 ## Repository Structure
 
 ```
-main
+main  (shared infrastructure only)
 ├── data/
-│   ├── unified/            # unified dataset (train/val/test splits)
-│   └── loaders/            # shared loader returning the unified record
-├── eval/
-│   ├── harness.py          # runs a method, collects predictions
-│   └── metrics.py          # accuracy, F1, MCC + compute cost, latency
-├── methods/                # one verified method per subdir (merged from branches)
-│   └── <method-name>/
+│   ├── merged/            # unified dataset: merged.{train,val,test}.{jsonl,csv}
+│   └── normalized/        # each source normalized to the unified record
+├── pipeline/              # builds the unified dataset
+│   ├── schema.json        # the record contract (JSON Schema 2020-12)
+│   ├── normalizers/       # one per source (FPB, FiQA, TFNS, SEntFiN, BioPharma)
+│   ├── merge.py           # dedup → resolve conflicts → stratified split
+│   └── validate.py
+├── eval/                  # shared evaluation harness
+│   ├── evaluate.py        # Stage 1 quality      → results/<method>/quality.json
+│   ├── production.py      # Stage 3 latency/throughput/cost → production.json
+│   ├── frontier.py        # aggregate results/* → cost-performance frontier
+│   └── metrics.py
+├── examples/method_biofinbert.py   # template method to copy
+├── DATASHEET.md
 └── README.md
 ```
 
-`main` holds **shared infrastructure only** — the unified dataset, loader, eval harness, and metrics. Method code lives on branches until it is replicated and verified, then merges into `methods/<method-name>/`.
+`main` holds **shared infrastructure only** — the unified dataset, build pipeline, and eval harness. Method code lives on its own `replicate/<method>` branch (isolates conflicting deps, keeps `main` clean); each branch merges `main` to pull the data + harness.
 
 ## Branch Workflow
 
-Each method is developed on its own branch. This isolates conflicting dependencies (full fine-tuning vs. API-only methods) and keeps `main` clean.
-
 ### Branch naming
-
 ```
-method/<short-name>        e.g. method/instruct-fingpt, method/finllama-lora
+replicate/<short-name>        e.g. replicate/instruct-fingpt, replicate/finbert-lc
 ```
 
 ### Per-method steps
-
-1. **Branch off `main`:**
+1. **Check out your branch and pull main's infra:**
    ```bash
-   git checkout main && git pull
-   git checkout -b method/instruct-fingpt
+   git checkout replicate/<method>
+   git merge main            # brings in data/merged/ + eval/
    ```
-2. **Add the method** under `methods/<name>/`: original replication code, a `requirements.txt` (env is method-local — do not change `main`'s), and a `README.md` noting source repo, paper, and how to run.
-3. **Write the adapter** mapping the unified record to the method's expected keys. Remap only — no structural change to the method. Example for a loader that expects `instruction`/`input`/`output`:
+2. **Add a `method.py`** (under `carc/`) exposing one function:
    ```python
-   def to_method_format(rec):
-       return {
-           "instruction": "Classify the sentiment as positive, negative, or neutral.",
-           "input": rec["text"],
-           "output": rec["label_text"],
-       }
+   def predict(text):        # -> "negative" | "neutral" | "positive"
+       ...
+   # optional: predict_batch(texts), setup(), NAME, KLASS, TRAINING_GPU_HOURS
    ```
-4. **Replicate first, then unify.** Reproduce the paper's reported numbers on its *original* data to confirm the implementation works, then switch the loader to the unified dataset.
-5. **Run through the shared harness** so metrics are collected consistently:
+   The unified-record → method-input adapter lives inside `predict`. Copy `examples/method_biofinbert.py` as a template. Methods with released code vendor the repo and call its core from `predict`; prompt/inference methods build the prompt in `predict`.
+3. **Hold the base model fixed.** LLM-based methods use **Llama-3.1-8B**; the technique is applied to that common base (so even the BERT-paper methods run as LoRA on Llama-3.1-8B). Original architectures are only reproduced in the optional replication check.
+4. **Run through the shared harness** (one A100 on CARC so timings compare):
    ```bash
-   python eval/harness.py --method methods/instruct-fingpt --data data/unified
+   python eval/evaluate.py   --method carc/method.py --name <method>
+   python eval/production.py --method carc/method.py --name <method> --gpu-cost-per-hour 1.50
    ```
-6. **Open a PR into `main`** when replicated + verified. PR description must include: replicated metrics vs. paper, unified-dataset metrics, and compute/latency numbers.
+   Writes `results/<method>/{quality,production}.json` plus a free per-source breakdown.
+5. **Commit code + result JSONs, push, and add your row to the table below.**
 
-### Commit / PR conventions
+### Conventions
+- One method per branch; keep `main` runnable.
+- **Do not commit** `data/raw/`, `checkpoints/`, `logs/`, or model weights (see `.gitignore`). Result JSONs *are* committed.
 
-- Commit prefix with the method: `[instruct-fingpt] add adapter + eval config`
-- One method per PR. Keep `main` runnable at all times.
-- Do not commit datasets or model weights — see below.
+## Results
 
-## Environment
+Unified test set (n = 2,503), one A100 (40 GB), base model Llama-3.1-8B. Teammates: fill in your row when your method lands.
 
-Methods have conflicting dependencies, so each carries its own `requirements.txt`. Use a per-method virtual environment:
+| Method | Class | macro-F1 | Acc | MCC | Latency p50 (ms) | Throughput (q/s) | $/query | Train $ |
+|---|---|---|---|---|---|---|---|---|
+| Clustering-based ICL | Prompt-opt | — | — | — | — | — | — | — |
+| Six-part Prompt | Prompt-opt | — | — | — | — | — | — | — |
+| Instruct-FinGPT | Prompt-opt | 0.897 | 0.901 | 0.838 | 83.6 | 12.0 | 3.5e-05 | 0.82 |
+| LLaMA RAG | Prompt-opt | — | — | — | — | — | — | — |
+| PaLM CoT | Inference | 0.712 | 0.709 | 0.547 | 1295.4 | 0.7 | 5.8e-04 | 0.00 |
+| HAD | Inference | — | — | — | — | — | — | — |
+| FinLlama LoRA | Tuning | — | — | — | — | — | — | — |
+| FinGPT LoRA+RLSP | Tuning | 0.896 | 0.900 | 0.837 | 85.4 | 11.7 | 3.5e-05 | 0.82 |
+| I-RAG-RL | Tuning | — | — | — | — | — | — | — |
+| BioFinBERT | Tuning | — | — | — | — | — | — | — |
+| Llama2 FT (Luo & Gong) | Tuning | — | — | — | — | — | — | — |
+| FinBERT-LC | Tuning | 0.896 | 0.901 | 0.837 | 41.2 | 149.3 | 1.7e-05 | 0.80 |
 
-```bash
-cd methods/instruct-fingpt
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-```
+*Latency is batch=1 (the fair cross-method comparison). Throughput for generative methods is **not yet truly batched** — treat q/s as provisional. `Train $` = one-time training cost (0 for prompt/inference methods); `$/query` = inference only. Pull live numbers from `results/<method>/{quality,production}.json`.*
 
-Shared infra (`data/`, `eval/`) runs in the root environment.
+**Per-source note:** every method shows the same contamination signature — near-perfect on Financial PhraseBank (~0.98, a 2014 set the base model has likely memorized) and much weaker on the newest source (BioPharma-Dive ~0.55). The headline macro-F1 is inflated by the older sources; see `DATASHEET.md` and the leakage/ablation plan.
 
-## Data & Weights
+## Environment & Data
 
-Large files are **not** committed. The unified dataset is built by a script from public sources; proprietary datasets (e.g. Refinitiv) are not redistributed. Model weights are pulled from HuggingFace at run time. Add large artifacts to `.gitignore`.
+Methods may have conflicting dependencies — keep a per-method env (`conda`/`venv`). The unified dataset is built by `pipeline/` from public sources; proprietary sets (e.g. Refinitiv) are not redistributed. **Financial PhraseBank is CC BY-NC-SA**, so the merged set is non-commercial + share-alike with attribution. Model weights are pulled from HuggingFace at run time (cached on the cluster's scratch).
 
 ## Status
 
-Method ownership, dataset schemas (`Stored JSON` column), accessibility, and replicability scores are tracked in the team spreadsheet (`Financial_Benchmark_Tracker.xlsx`). Update status there as methods land.
+Method ownership, unifiability, and per-method schemas are tracked in the team spreadsheet (`Financial_Benchmark_Tracker.xlsx`, "Unified Schema" tab). Update status there as methods land.
