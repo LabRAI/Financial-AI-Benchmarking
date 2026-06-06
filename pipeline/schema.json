@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/fsa-benchmark/unified-record.schema.json",
+  "title": "Unified FSA Benchmark Record",
+  "description": "Canonical, method-agnostic substrate for the financial-sentiment benchmark. Every unifiable method consumes the SAME stored record; instruction tuples, RAG context, and continuous scores are views produced by adapters at load time, never stored. This guarantees that performance differences come from the method, not the data.",
+  "type": "object",
+  "required": ["id", "text", "label", "label_id", "split"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable unique key, namespaced by dataset (e.g. 'fpb_00042').",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "text": {
+      "type": "string",
+      "description": "The input text the model reads. Sentence-level for the control set.",
+      "minLength": 1
+    },
+    "label": {
+      "type": "string",
+      "description": "Canonical 3-class sentiment label (human-readable).",
+      "enum": ["negative", "neutral", "positive"]
+    },
+    "label_id": {
+      "type": "integer",
+      "description": "Monotonic ordinal encoding of label: 0=negative, 1=neutral, 2=positive. Doubles as an ordinal axis and maps cleanly onto a continuous score.",
+      "enum": [0, 1, 2]
+    },
+    "dataset": {
+      "type": "string",
+      "description": "Provenance / source dataset identifier.",
+      "examples": ["financial_phrasebank", "fiqa_2018", "tfns", "sentfin_1.0"]
+    },
+    "split": {
+      "type": "string",
+      "description": "Fixed, shared evaluation split. In-context demos are drawn from 'train' only.",
+      "enum": ["train", "val", "test"]
+    },
+    "language": {
+      "type": "string",
+      "description": "ISO-639-1 code. 'en' for the English control set; other codes route a record to the per-language track.",
+      "default": "en",
+      "pattern": "^[a-z]{2}$"
+    },
+    "genre": {
+      "type": "string",
+      "description": "Text genre, used for stratified analysis (not read by the core task).",
+      "enum": ["news", "social", "headline", "filing", "report"]
+    },
+    "meta": {
+      "type": "object",
+      "description": "Optional metadata. Ignored by the classification task; used by adapters, the continuous/multilingual tracks, and audit.",
+      "additionalProperties": true,
+      "properties": {
+        "agreement": {
+          "type": "string",
+          "description": "Annotator-agreement level (Financial PhraseBank).",
+          "enum": ["50pct", "66pct", "75pct", "100pct"]
+        },
+        "synthetic": {
+          "type": "boolean",
+          "description": "True if the record was synthetically generated/augmented (e.g. FinBERT-LC).",
+          "default": false
+        },
+        "sentiment_score": {
+          "type": ["number", "null"],
+          "description": "Continuous sentiment in [-1, 1]. Present only for continuous-track sources (FiQA, FinSentGPT). If absent, derive from label_id via the documented map (negative=-1, neutral=0, positive=+1).",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "aspect": {
+          "type": ["string", "null"],
+          "description": "FiQA aspect/target. Dropped at the sentence level for the unified control; retained for audit.",
+          "default": null
+        },
+        "orig_label": {
+          "type": ["string", "null"],
+          "description": "Pre-normalization label as it appeared in the source dataset, for traceability."
+        }
+      }
+    }
+  },
+  "$comment": "Label convention: 0=negative, 1=neutral, 2=positive. Continuous map: negative=-1.0, neutral=0.0, positive=+1.0. Headline control dataset: Financial PhraseBank, 100%-agreement subset."
+}
