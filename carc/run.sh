@@ -1,7 +1,5 @@
 #!/bin/bash
 #SBATCH --job-name=finbert_lc
-#SBATCH --account=
-#SBATCH --partition=
 #SBATCH --gres=gpu:a100:1
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=8
@@ -13,7 +11,8 @@
 # SUBMIT FROM THE REPO ROOT:   cd <repo> && mkdir -p logs && sbatch carc/run.sh
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(pwd)}"                   # run from the repo root, not carc/
+cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
+CKPT_DIR="${CKPT_DIR:-checkpoints}"                   # run from the repo root, not carc/
 
 module purge
 # (modules not needed — conda torch bundles its own CUDA)
@@ -29,13 +28,13 @@ LLAMA=meta-llama/Llama-3.1-8B-Instruct
 
 # 1) Train FinBERT-LC (LoRA seq-cls on Llama-3.1-8B) on the unified control set.
 _T0=$(date +%s)
-python carc/train_finbert_lc.py --synthetic --base "$LLAMA" --out checkpoints/finbert_lc
+python carc/train_finbert_lc.py --synthetic --base "$LLAMA" --out $CKPT_DIR/finbert_lc
 export FINBERT_LC_TRAIN_GPU_HOURS=$(awk "BEGIN{printf \"%.4f\", ($(date +%s)-$_T0)/3600}")
 
 # 2) Point method.py at the base + adapter; record training GPU-hours for the cost curve
 #    (read elapsed from `sacct -j $SLURM_JOB_ID --format=Elapsed`).
 export LLAMA_BASE="$LLAMA"
-export FINBERT_LC_CKPT=checkpoints/finbert_lc
+export FINBERT_LC_CKPT=$CKPT_DIR/finbert_lc
 # export FINBERT_LC_TRAIN_GPU_HOURS=1.0
 
 # 3) One run -> unified results + free per-source slice + production readiness.
