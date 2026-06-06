@@ -143,6 +143,7 @@ The datasets we used, and the **multi-task financial LLM** models are available 
       'Does the news headline talk about price going up? Please choose an answer from {Yes/No}.',
       'Please extract entities and their types from the input sentence, entity types should be chosen from {person/organization/location}.',]
 ```
+Label map: `0 = negative`, `1 = neutral`, `2 = positive` (`label` is the string, `label_id` the int). An optional `meta` block carries provenance and `meta.sentiment_score` (float) for continuous-score sources like FiQA.
 
   | Models | Description  | Function |
   | --------- | --------------------- |---------------- |
