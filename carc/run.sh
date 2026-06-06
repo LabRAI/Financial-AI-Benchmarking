@@ -1,11 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=fingpt
-#SBATCH --account=xiangren_1715
-#SBATCH --partition=nlp_hiprio
+#SBATCH --account=
+#SBATCH --partition=
 #SBATCH --gres=gpu:a100:1
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=8
-#SBATCH --time=16:00:00
+#SBATCH --time=2:00:00
 #SBATCH --output=logs/fingpt_%j.out
 #SBATCH --error=logs/fingpt_%j.err
 # Verify partition/gres against current CARC docs. One A100 40GB, same as every method.
