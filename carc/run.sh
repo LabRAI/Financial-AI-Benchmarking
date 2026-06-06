@@ -1,10 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=finbert_lc
-#SBATCH --partition=gpu
+#SBATCH --account=xiangren_1715
+#SBATCH --partition=nlp_hiprio
 #SBATCH --gres=gpu:a100:1
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=8
-#SBATCH --time=06:00:00
+#SBATCH --time=16:00:00
 #SBATCH --output=logs/finbert_lc_%j.out
 #SBATCH --error=logs/finbert_lc_%j.err
 # Verify partition/gres against current CARC docs (may be `--gres=gpu:1 --constraint=a100`).
@@ -15,7 +16,7 @@ set -e
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"                   # run from the repo root, not carc/
 
 module purge
-module load gcc/11.3.0 cuda/12.1                  # adjust to CARC's module names
+# (modules not needed — conda torch bundles its own CUDA)
 source ~/.bashrc
 conda activate finfrontier                         # torch, transformers, peft, accelerate, datasets, scikit-learn
 
