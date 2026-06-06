@@ -1,7 +1,5 @@
 #!/bin/bash
 #SBATCH --job-name=palm_cot
-#SBATCH --account=
-#SBATCH --partition=
 #SBATCH --gres=gpu:a100:1
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=8
@@ -12,7 +10,8 @@
 # SUBMIT FROM THE REPO ROOT:   cd <repo> && mkdir -p logs && sbatch carc/run.sh
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(pwd)}"                   # run from the repo root, not carc/
+cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
+CKPT_DIR="${CKPT_DIR:-checkpoints}"                   # run from the repo root, not carc/
 
 module purge
 # (modules not needed — conda torch bundles its own CUDA)
