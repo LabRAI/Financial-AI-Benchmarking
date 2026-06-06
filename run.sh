@@ -1,0 +1,39 @@
+#!/bin/bash
+#SBATCH --job-name=finbert_lc
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:a100:1
+#SBATCH --mem=64G
+#SBATCH --cpus-per-task=8
+#SBATCH --time=06:00:00
+#SBATCH --output=logs/finbert_lc_%j.out
+#SBATCH --error=logs/finbert_lc_%j.err
+# Verify partition/gres against current CARC docs (may be `--gres=gpu:1 --constraint=a100`).
+# The point is ONE A100 40GB — same card for every method so timings compare.
+
+set -e
+module purge
+module load gcc/11.3.0 cuda/12.1                 # adjust to CARC's module names
+source ~/.bashrc
+conda activate finfrontier                        # env with torch, transformers, peft, accelerate, datasets, scikit-learn
+
+# Load Llama-3.1-8B from your scratch HF cache (must already be downloaded there; gated).
+export HF_HOME=/scratch1/nimase/hf_cache
+# export HF_HUB_OFFLINE=1                          # uncomment once the 8B weights are cached
+
+mkdir -p logs checkpoints results
+LLAMA=meta-llama/Llama-3.1-8B-Instruct
+
+# 1) Train FinBERT-LC (LoRA seq-cls on Llama-3.1-8B) on the unified control set.
+python train_finbert_lc.py --synthetic --base "$LLAMA" --out checkpoints/finbert_lc
+
+# 2) Point method.py at the base + adapter; record training GPU-hours for the cost curve
+#    (read elapsed from `sacct -j $SLURM_JOB_ID --format=Elapsed`).
+export LLAMA_BASE="$LLAMA"
+export FINBERT_LC_CKPT=checkpoints/finbert_lc
+# export FINBERT_LC_TRAIN_GPU_HOURS=1.0
+
+# 3) One run -> unified results + free per-source slice + production readiness.
+python eval/evaluate.py   --method method.py --name finbert_lc
+python eval/production.py --method method.py --name finbert_lc --gpu-cost-per-hour 1.50
+
+echo "FinBERT-LC done. Results in results/finbert_lc/."
