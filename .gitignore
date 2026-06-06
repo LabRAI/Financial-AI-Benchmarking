@@ -2,6 +2,7 @@ data/raw/
 __pycache__/
 *.pyc
 .DS_Store
-results/
+checkpoints/
+logs/
 checkpoints/
 logs/

@@ -27,7 +27,9 @@ LLAMA=meta-llama/Llama-3.1-8B-Instruct
 
 # 1) LoRA instruction-tuning of Llama-3.1-8B on the unified control set (RLSP stage
 #    drops out for the FSA task — see train_lora_sft.py).
+_T0=$(date +%s)
 python carc/train_lora_sft.py --base "$LLAMA" --out checkpoints/fingpt
+export METHOD_TRAIN_GPU_HOURS=$(awk "BEGIN{printf \"%.4f\", ($(date +%s)-$_T0)/3600}")
 
 # 2) Point method.py at the base + adapter; record training GPU-hours for the cost curve.
 export LLAMA_BASE="$LLAMA"

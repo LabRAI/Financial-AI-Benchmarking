@@ -1,0 +1,24 @@
+{
+  "method": "fingpt",
+  "klass": "tuning",
+  "latency": {
+    "p50_ms": 83.8148333132267,
+    "p95_ms": 84.58204832859337,
+    "p99_ms": 87.84264730289576,
+    "mean_ms": 83.93189775751024,
+    "n_samples": 1440,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 11.906757386621324,
+    "n_queries": 500,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.5,
+    "inference_cost_per_query_usd": 3.4971624065629266e-05,
+    "gpu_seconds_per_query": 0.08393189775751024,
+    "training_gpu_hours": 0.549444,
+    "training_cost_usd": 0.8241660000000001
+  }
+}
