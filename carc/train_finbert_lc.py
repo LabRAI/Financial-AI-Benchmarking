@@ -107,7 +107,7 @@ def main():
 
     trainer = Trainer(
         model=model, args=targs, train_dataset=dtrain, eval_dataset=dval,
-        tokenizer=tok, data_collator=DataCollatorWithPadding(tok),
+        processing_class=tok, data_collator=DataCollatorWithPadding(tok),
         compute_metrics=metrics)
     trainer.train()
     model.save_pretrained(args.out)   # saves the LoRA adapter + classifier head
