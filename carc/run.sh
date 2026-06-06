@@ -1,10 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=instruct_fingpt
-#SBATCH --partition=gpu
+#SBATCH --account=xiangren_1715
+#SBATCH --partition=nlp_hiprio
 #SBATCH --gres=gpu:a100:1
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=8
-#SBATCH --time=08:00:00
+#SBATCH --time=16:00:00
 #SBATCH --output=logs/instruct_fingpt_%j.out
 #SBATCH --error=logs/instruct_fingpt_%j.err
 # Verify partition/gres against current CARC docs. One A100 40GB, same as every method.
@@ -14,7 +15,7 @@ set -e
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"                   # run from the repo root, not carc/
 
 module purge
-module load gcc/11.3.0 cuda/12.1                  # adjust to CARC's module names
+# (modules not needed — conda torch bundles its own CUDA)
 source ~/.bashrc
 conda activate finfrontier                         # torch, transformers, peft, accelerate, datasets
 
@@ -25,7 +26,9 @@ mkdir -p logs checkpoints results
 LLAMA=meta-llama/Llama-3.1-8B-Instruct
 
 # 1) LoRA instruction-tuning of Llama-3.1-8B on the unified control set.
+_T0=$(date +%s)
 python carc/train_lora_sft.py --base "$LLAMA" --out checkpoints/instruct_fingpt
+export METHOD_TRAIN_GPU_HOURS=$(awk "BEGIN{printf \"%.4f\", ($(date +%s)-$_T0)/3600}")
 
 # 2) Point method.py at the base + adapter; record training GPU-hours for the cost curve.
 export LLAMA_BASE="$LLAMA"
