@@ -87,16 +87,16 @@ Unified test set (n = 2,503), one A100 (40 GB), base model Llama-3.1-8B. Teammat
 |---|---|---|---|---|---|---|---|---|
 | Clustering-based ICL | Prompt-opt | — | — | — | — | — | — | — |
 | Six-part Prompt | Prompt-opt | — | — | — | — | — | — | — |
-| Instruct-FinGPT | Prompt-opt | 0.897 | 0.901 | 0.838 | 83.6 | 12.0 | 3.5e-05 | 0.82 |
+| Instruct-FinGPT | Prompt-opt | 0.896 | 0.901 | 0.838 | 82.5 | 12.1 | 3.4e-05 | 0.65 |
 | LLaMA RAG | Prompt-opt | — | — | — | — | — | — | — |
-| PaLM CoT | Inference | 0.712 | 0.709 | 0.547 | 1295.4 | 0.7 | 5.8e-04 | 0.00 |
+| PaLM CoT | Inference | 0.719 | 0.716 | 0.560 | 1358.1 | 0.7 | 6.0e-04 | 0.00 |
 | HAD | Inference | — | — | — | — | — | — | — |
 | FinLlama LoRA | Tuning | — | — | — | — | — | — | — |
-| FinGPT LoRA+RLSP | Tuning | 0.896 | 0.900 | 0.837 | 85.4 | 11.7 | 3.5e-05 | 0.82 |
+| FinGPT LoRA+RLSP | Tuning | 0.899 | 0.903 | 0.841 | 84.9 | 11.7 | 3.6e-05 | 0.65 |
 | I-RAG-RL | Tuning | — | — | — | — | — | — | — |
 | BioFinBERT | Tuning | — | — | — | — | — | — | — |
 | Llama2 FT (Luo & Gong) | Tuning | — | — | — | — | — | — | — |
-| FinBERT-LC | Tuning | 0.896 | 0.901 | 0.837 | 41.2 | 149.3 | 1.7e-05 | 0.80 |
+| FinBERT-LC | Tuning | 0.891 | 0.896 | 0.830 | 40.9 | 149.4 | 1.7e-05 | 0.74 |
 
 *Latency is batch=1 (the fair cross-method comparison). Throughput for generative methods is **not yet truly batched** — treat q/s as provisional. `Train $` = one-time training cost (0 for prompt/inference methods); `$/query` = inference only. Pull live numbers from `results/<method>/{quality,production}.json`.*
 
@@ -108,18 +108,18 @@ Each method's macro-F1 sliced by source (from `quality.json` → `per_source_mac
 |---|---|---|---|---|---|
 | Clustering-based ICL | — | — | — | — | — |
 | Six-part Prompt | — | — | — | — | — |
-| Instruct-FinGPT | 0.979 | 0.685 | 0.905 | 0.910 | 0.592 |
+| Instruct-FinGPT | 0.979 | 0.701 | 0.902 | 0.907 | 0.579 |
 | LLaMA RAG | — | — | — | — | — |
-| PaLM CoT | 0.872 | 0.647 | 0.678 | 0.712 | 0.552 |
+| PaLM CoT | 0.860 | 0.653 | 0.689 | 0.717 | 0.565 |
 | HAD | — | — | — | — | — |
 | FinLlama LoRA | — | — | — | — | — |
-| FinGPT LoRA+RLSP | 0.979 | 0.691 | 0.901 | 0.910 | 0.568 |
+| FinGPT LoRA+RLSP | 0.983 | 0.681 | 0.906 | 0.915 | 0.568 |
 | I-RAG-RL | — | — | — | — | — |
 | BioFinBERT | — | — | — | — | — |
 | Llama2 FT (Luo & Gong) | — | — | — | — | — |
-| FinBERT-LC | 0.988 | 0.645 | 0.903 | 0.913 | 0.528 |
+| FinBERT-LC | 0.977 | 0.653 | 0.900 | 0.900 | 0.549 |
 
-**Contamination signature:** every method scores near-perfect on Financial PhraseBank (~0.98, a 2014 set the base model has likely memorized) and weakest on the newest source (BioPharma-Dive ~0.55). The headline macro-F1 is inflated by the older sources — see `DATASHEET.md` and the leakage/ablation plan.
+**Contamination signature:** every fine-tuned method scores near-perfect on Financial PhraseBank (~0.98, a 2014 set the base model has likely memorized), and every method — even the weak PaLM CoT baseline — peaks on FPB and bottoms out on the newest source (BioPharma-Dive ~0.55–0.58). The headline macro-F1 is inflated by the older sources — see `DATASHEET.md` and the leakage/ablation plan.
 
 ## Environment & Data
 
