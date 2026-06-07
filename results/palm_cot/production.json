@@ -2,22 +2,22 @@
   "method": "palm_cot",
   "klass": "inference",
   "latency": {
-    "p50_ms": 1295.372493332252,
-    "p95_ms": 2338.482435932383,
-    "p99_ms": 2843.29746956937,
-    "mean_ms": 1403.3244734836949,
+    "p50_ms": 1358.0657416023314,
+    "p95_ms": 2289.96863598004,
+    "p99_ms": 3059.7436584625393,
+    "mean_ms": 1429.0967481046985,
     "n_samples": 540,
     "batch_size": 1
   },
   "throughput": {
-    "queries_per_sec": 0.6959397480515319,
+    "queries_per_sec": 0.6740903770312383,
     "n_queries": 200,
     "batched": true
   },
   "cost": {
     "gpu_cost_per_hour_usd": 1.5,
-    "inference_cost_per_query_usd": 0.0005847185306182063,
-    "gpu_seconds_per_query": 1.403324473483695,
+    "inference_cost_per_query_usd": 0.0005954569783769576,
+    "gpu_seconds_per_query": 1.4290967481046983,
     "training_gpu_hours": 0.0,
     "training_cost_usd": 0.0
   }
