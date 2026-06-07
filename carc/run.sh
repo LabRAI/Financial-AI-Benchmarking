@@ -1,5 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=fingpt
+#SBATCH --account=xiangren_1715
+#SBATCH --partition=nlp_hiprio
 #SBATCH --gres=gpu:a100:1
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=8
