@@ -2,23 +2,23 @@
   "method": "instruct_fingpt",
   "klass": "tuning",
   "latency": {
-    "p50_ms": 82.95740466564894,
-    "p95_ms": 83.69262672495097,
-    "p99_ms": 87.32791505753984,
-    "mean_ms": 83.1882959034475,
+    "p50_ms": 82.52782677300274,
+    "p95_ms": 83.11448548920453,
+    "p99_ms": 85.47091668006028,
+    "mean_ms": 82.72128752271075,
     "n_samples": 1440,
     "batch_size": 1
   },
   "throughput": {
-    "queries_per_sec": 12.005487248104156,
+    "queries_per_sec": 12.0867349189728,
     "n_queries": 500,
     "batched": true
   },
   "cost": {
     "gpu_cost_per_hour_usd": 1.5,
-    "inference_cost_per_query_usd": 3.466178995976979e-05,
-    "gpu_seconds_per_query": 0.08318829590344749,
-    "training_gpu_hours": 0.548333,
-    "training_cost_usd": 0.8224994999999999
+    "inference_cost_per_query_usd": 3.446720313446282e-05,
+    "gpu_seconds_per_query": 0.08272128752271075,
+    "training_gpu_hours": 0.4314,
+    "training_cost_usd": 0.6471
   }
 }
