@@ -2,23 +2,23 @@
   "method": "finbert_lc",
   "klass": "tuning",
   "latency": {
-    "p50_ms": 40.068314177915454,
-    "p95_ms": 40.65513659734279,
-    "p99_ms": 41.83215138502417,
-    "mean_ms": 40.14832155824277,
+    "p50_ms": 40.94075970351696,
+    "p95_ms": 43.54407412465662,
+    "p99_ms": 46.40084544662386,
+    "mean_ms": 41.24929560057353,
     "n_samples": 1440,
     "batch_size": 1
   },
   "throughput": {
-    "queries_per_sec": 149.3245386878319,
+    "queries_per_sec": 149.4312578664762,
     "n_queries": 500,
     "batched": true
   },
   "cost": {
     "gpu_cost_per_hour_usd": 1.5,
-    "inference_cost_per_query_usd": 1.6728467315934488e-05,
-    "gpu_seconds_per_query": 0.040148321558242765,
-    "training_gpu_hours": 0.531111,
-    "training_cost_usd": 0.7966664999999999
+    "inference_cost_per_query_usd": 1.7187206500238973e-05,
+    "gpu_seconds_per_query": 0.041249295600573534,
+    "training_gpu_hours": 0.4931,
+    "training_cost_usd": 0.7396499999999999
   }
 }
