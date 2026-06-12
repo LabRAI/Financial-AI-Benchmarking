@@ -1,0 +1,24 @@
+{
+  "method": "six_part_prompt",
+  "klass": "prompt-opt",
+  "latency": {
+    "p50_ms": 6492.942943121307,
+    "p95_ms": 8627.050007134676,
+    "p99_ms": 8646.009520012885,
+    "mean_ms": 6983.038140086703,
+    "n_samples": 1440,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 1.7609911355315342,
+    "n_queries": 500,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.5,
+    "inference_cost_per_query_usd": 0.002909599225036126,
+    "gpu_seconds_per_query": 6.983038140086703,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0
+  }
+}
