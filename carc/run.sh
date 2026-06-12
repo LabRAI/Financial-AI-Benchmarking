@@ -19,12 +19,12 @@ module purge
 source ~/.bashrc
 conda activate finfrontier                         # torch, transformers, scikit-learn, numpy
 
-# Load Llama-3.1-8B from your scratch HF cache (must already be downloaded there; gated).
-export HF_HOME=/scratch1/DomoMoho/hf_cache
+# Load Llama-3.1-8B from your scratch HF cache (ungated NousResearch mirror; must already be downloaded there).
+export HF_HOME=/scratch1/dwoetzel/hf_cache
 # export HF_HUB_OFFLINE=1                           # uncomment once the 8B weights are cached
 
 mkdir -p logs results
-LLAMA=meta-llama/Llama-3.1-8B-Instruct
+LLAMA=NousResearch/Meta-Llama-3.1-8B-Instruct
 
 # Inference method: NO training. The frozen shared base is held fixed; only the
 # heterogeneous-agent discussion is "the method". TRAINING_GPU_HOURS stays 0.
