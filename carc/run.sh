@@ -1,5 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=biofinbert
+#SBATCH --partition=gpu
+#SBATCH --account=vsharan_1861
 #SBATCH --gres=gpu:a100:1
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=8
