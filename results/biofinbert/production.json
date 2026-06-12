@@ -1,0 +1,24 @@
+{
+  "method": "biofinbert",
+  "klass": "tuning",
+  "latency": {
+    "p50_ms": 47.140104696154594,
+    "p95_ms": 57.866204041056335,
+    "p99_ms": 61.962829940021024,
+    "mean_ms": 48.54137181925277,
+    "n_samples": 1440,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 142.9783938906792,
+    "n_queries": 500,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.5,
+    "inference_cost_per_query_usd": 2.0225571591355323e-05,
+    "gpu_seconds_per_query": 0.04854137181925277,
+    "training_gpu_hours": 0.5186,
+    "training_cost_usd": 0.7778999999999999
+  }
+}
