@@ -1,74 +1,130 @@
----
-base_model: dmis-lab/biobert-v1.1
-tags:
-- generated_from_trainer
-datasets:
-- financial_phrasebank
-metrics:
-- f1
-model-index:
-- name: bioBERT-finetuned-financial-phrasebank
-  results:
-  - task:
-      name: Text Classification
-      type: text-classification
-    dataset:
-      name: financial_phrasebank
-      type: financial_phrasebank
-      config: sentences_66agree
-      split: train
-      args: sentences_66agree
-    metrics:
-    - name: F1
-      type: f1
-      value: 0.8774882040734603
----
+# Financial AI Benchmarking
 
-<!-- This model card has been generated automatically according to the information the Trainer had access to. You
-should probably proofread and complete it, then remove this comment. -->
+A benchmark comparing financial LLM **method classes** — prompt-optimization, inference-based, and tuning-based — on a cost-vs-performance frontier, plus production-readiness metrics. Built on the taxonomy from our financial LLM survey.
 
-# bioBERT-finetuned-financial-phrasebank
+Unlike existing benchmarks (PIXIU, FinBen, FinMTEB) that rank individual *models*, we compare *method classes* on a unified dataset and report compute cost, latency, and risk-adjusted metrics.
 
-This model is a fine-tuned version of [dmis-lab/biobert-v1.1](https://huggingface.co/dmis-lab/biobert-v1.1) on the financial_phrasebank dataset.
-It achieves the following results on the evaluation set:
-- Loss: 0.5118
-- F1: 0.8775
+## Core Principle: Unified Dataset as Control
 
-## Model description
+Every method is evaluated on the **same unified dataset**, so any performance difference is attributable to the method, not the data. Each method reads the shared record through a tiny adapter — we **remap field keys, we do not restructure the method.** The **base model is also held fixed** (Llama-3.1-8B) across LLM-based methods, so a difference reflects the method, not the model.
 
-More information needed
+**Unified FSA record** (contract in `pipeline/schema.json`):
+```json
+{
+  "id": "fpb_00042",
+  "text": "Operating profit rose to EUR 1.2 mn from EUR 0.8 mn.",
+  "label": "positive",
+  "label_id": 2,
+  "split": "test"
+}
+```
+Label map: `0 = negative`, `1 = neutral`, `2 = positive` (`label` is the string, `label_id` the int). An optional `meta` block carries provenance and `meta.sentiment_score` (float) for continuous-score sources like FiQA.
 
-## Intended uses & limitations
+> Not all methods unify. FSA classification methods share the `text → label` shape. Trading/RL methods (return/Sharpe targets), rating regression, and non-English/event-structured sets are **excluded** from the unified set; multilingual/continuous methods run on a separate track. See the tracker's "Unifiable?" column.
 
-More information needed
+## Repository Structure
 
-## Training and evaluation data
+```
+main  (shared infrastructure only)
+├── data/
+│   ├── merged/            # unified dataset: merged.{train,val,test}.{jsonl,csv}
+│   └── normalized/        # each source normalized to the unified record
+├── pipeline/              # builds the unified dataset
+│   ├── schema.json        # the record contract (JSON Schema 2020-12)
+│   ├── normalizers/       # one per source (FPB, FiQA, TFNS, SEntFiN, BioPharma)
+│   ├── merge.py           # dedup → resolve conflicts → stratified split
+│   └── validate.py
+├── eval/                  # shared evaluation harness
+│   ├── evaluate.py        # Stage 1 quality      → results/<method>/quality.json
+│   ├── production.py      # Stage 3 latency/throughput/cost → production.json
+│   ├── frontier.py        # aggregate results/* → cost-performance frontier
+│   └── metrics.py
+├── examples/method_biofinbert.py   # template method to copy
+├── DATASHEET.md
+└── README.md
+```
 
-More information needed
+`main` holds **shared infrastructure only** — the unified dataset, build pipeline, and eval harness. Method code lives on its own `replicate/<method>` branch (isolates conflicting deps, keeps `main` clean); each branch merges `main` to pull the data + harness.
 
-## Training procedure
+## Branch Workflow
 
-### Training hyperparameters
+### Branch naming
+```
+replicate/<short-name>        e.g. replicate/instruct-fingpt, replicate/finbert-lc
+```
 
-The following hyperparameters were used during training:
-- learning_rate: 2e-05
-- train_batch_size: 16
-- eval_batch_size: 16
-- seed: 42
-- optimizer: Adam with betas=(0.9,0.999) and epsilon=1e-08
-- lr_scheduler_type: linear
-- num_epochs: 1
+### Per-method steps
+1. **Check out your branch and pull main's infra:**
+   ```bash
+   git checkout replicate/<method>
+   git merge main            # brings in data/merged/ + eval/
+   ```
+2. **Add a `method.py`** (under `carc/`) exposing one function:
+   ```python
+   def predict(text):        # -> "negative" | "neutral" | "positive"
+       ...
+   # optional: predict_batch(texts), setup(), NAME, KLASS, TRAINING_GPU_HOURS
+   ```
+   The unified-record → method-input adapter lives inside `predict`. Copy `examples/method_biofinbert.py` as a template. Methods with released code vendor the repo and call its core from `predict`; prompt/inference methods build the prompt in `predict`.
+3. **Hold the base model fixed.** LLM-based methods use **Llama-3.1-8B**; the technique is applied to that common base (so even the BERT-paper methods run as LoRA on Llama-3.1-8B). Original architectures are only reproduced in the optional replication check.
+4. **Run through the shared harness** (one A100 on CARC so timings compare):
+   ```bash
+   python eval/evaluate.py   --method carc/method.py --name <method>
+   python eval/production.py --method carc/method.py --name <method> --gpu-cost-per-hour 1.50
+   ```
+   Writes `results/<method>/{quality,production}.json` plus a free per-source breakdown.
+5. **Commit code + result JSONs, push, and add your row to the table below.**
 
-### Training results
+### Conventions
+- One method per branch; keep `main` runnable.
+- **Do not commit** `data/raw/`, `checkpoints/`, `logs/`, or model weights (see `.gitignore`). Result JSONs *are* committed.
 
-| Training Loss | Epoch | Step | Validation Loss | F1     |
-|:-------------:|:-----:|:----:|:---------------:|:------:|
-| No log        | 1.0   | 238  | 0.5118          | 0.8775 |
+## Results
 
+Unified test set (n = 2,503), one A100 (40 GB), base model Llama-3.1-8B. Teammates: fill in your row when your method lands.
 
-### Framework versions
+| Method | Class | macro-F1 | Acc | MCC | Latency p50 (ms) | Throughput (q/s) | $/query | Train $ |
+|---|---|---|---|---|---|---|---|---|
+| Clustering-based ICL | Prompt-opt | — | — | — | — | — | — | — |
+| Six-part Prompt | Prompt-opt | — | — | — | — | — | — | — |
+| Instruct-FinGPT | Prompt-opt | 0.896 | 0.901 | 0.838 | 82.5 | 12.1 | 3.4e-05 | 0.65 |
+| LLaMA RAG | Prompt-opt | — | — | — | — | — | — | — |
+| PaLM CoT | Inference | 0.719 | 0.716 | 0.560 | 1358.1 | 0.7 | 6.0e-04 | 0.00 |
+| HAD | Inference | — | — | — | — | — | — | — |
+| FinLlama LoRA | Tuning | — | — | — | — | — | — | — |
+| FinGPT LoRA+RLSP | Tuning | 0.899 | 0.903 | 0.841 | 84.9 | 11.7 | 3.6e-05 | 0.65 |
+| I-RAG-RL | Tuning | — | — | — | — | — | — | — |
+| BioFinBERT | Tuning | — | — | — | — | — | — | — |
+| Llama2 FT (Luo & Gong) | Tuning | — | — | — | — | — | — | — |
+| FinBERT-LC | Tuning | 0.891 | 0.896 | 0.830 | 40.9 | 149.4 | 1.7e-05 | 0.74 |
 
-- Transformers 4.34.1
-- Pytorch 2.1.0+cu118
-- Datasets 2.14.6
-- Tokenizers 0.14.1
+*Latency is batch=1 (the fair cross-method comparison). Throughput for generative methods is **not yet truly batched** — treat q/s as provisional. `Train $` = one-time training cost (0 for prompt/inference methods); `$/query` = inference only. Pull live numbers from `results/<method>/{quality,production}.json`.*
+
+### Per-dataset macro-F1 (robustness view)
+
+Each method's macro-F1 sliced by source (from `quality.json` → `per_source_macro_f1`). Shows where a method is strong vs weak, and exposes the contamination signature.
+
+| Method | FPB | FiQA | TFNS | SEntFiN | BioPharma |
+|---|---|---|---|---|---|
+| Clustering-based ICL | — | — | — | — | — |
+| Six-part Prompt | — | — | — | — | — |
+| Instruct-FinGPT | 0.979 | 0.701 | 0.902 | 0.907 | 0.579 |
+| LLaMA RAG | — | — | — | — | — |
+| PaLM CoT | 0.860 | 0.653 | 0.689 | 0.717 | 0.565 |
+| HAD | — | — | — | — | — |
+| FinLlama LoRA | — | — | — | — | — |
+| FinGPT LoRA+RLSP | 0.983 | 0.681 | 0.906 | 0.915 | 0.568 |
+| I-RAG-RL | — | — | — | — | — |
+| BioFinBERT | — | — | — | — | — |
+| Llama2 FT (Luo & Gong) | — | — | — | — | — |
+| FinBERT-LC | 0.977 | 0.653 | 0.900 | 0.900 | 0.549 |
+
+**Contamination signature:** every fine-tuned method scores near-perfect on Financial PhraseBank (~0.98, a 2014 set the base model has likely memorized), and every method — even the weak PaLM CoT baseline — peaks on FPB and bottoms out on the newest source (BioPharma-Dive ~0.55–0.58). The headline macro-F1 is inflated by the older sources — see `DATASHEET.md` and the leakage/ablation plan.
+
+## Environment & Data
+
+Methods may have conflicting dependencies — keep a per-method env (`conda`/`venv`). The unified dataset is built by `pipeline/` from public sources; proprietary sets (e.g. Refinitiv) are not redistributed. **Financial PhraseBank is CC BY-NC-SA**, so the merged set is non-commercial + share-alike with attribution. Model weights are pulled from HuggingFace at run time (cached on the cluster's scratch).
+
+## Status
+
+Method ownership, unifiability, and per-method schemas are tracked in the team spreadsheet (`Financial_Benchmark_Tracker.xlsx`, "Unified Schema" tab). Update status there as methods land.
