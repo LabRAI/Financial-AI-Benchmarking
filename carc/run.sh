@@ -1,5 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=i_rag_rl
+#SBATCH --partition=gpu
+#SBATCH --account=vsharan_1861
 #SBATCH --gres=gpu:a100:1
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=8
