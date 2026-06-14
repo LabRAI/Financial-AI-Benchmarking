@@ -73,8 +73,11 @@ class SFTDataset(Dataset):
         labels = list(input_ids)  # copy
 
         # Find where the label starts and mask everything before it with -100.
+        # NOTE: do NOT append " " — the space before the label is part of the
+        # label token in BPE (e.g. " positive"), so including it here would
+        # over-count prefix_len by 1 and mask the label token too.
         prefix_ids = self.tokenizer.encode(
-            build_prompt(rec["text"], label=None) + " ",
+            build_prompt(rec["text"], label=None),
             add_special_tokens=True,
         )
         prefix_len = len(prefix_ids)

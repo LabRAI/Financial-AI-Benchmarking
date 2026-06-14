@@ -1,21 +1,21 @@
 {
   "n": 2503,
-  "accuracy": 0.5238,
-  "macro_f1": 0.2505,
-  "weighted_f1": 0.4200,
-  "mcc": 0.1022,
+  "accuracy": 0.9017,
+  "macro_f1": 0.8976,
+  "weighted_f1": 0.9017,
+  "mcc": 0.8389,
   "bootstrap": {
-    "macro_f1_mean": 0.2505,
-    "ci95_low": 0.2400,
-    "ci95_high": 0.2614,
+    "macro_f1_mean": 0.8976,
+    "ci95_low": 0.8844,
+    "ci95_high": 0.9090,
     "n_resamples": 1000
   },
   "per_source_macro_f1": {
-    "biopharma_dive": 0.247,
-    "financial_phrasebank": 0.254,
-    "fiqa_2018": 0.038,
-    "sentfin_1_0": 0.196,
-    "tfns": 0.29
+    "biopharma_dive": 0.573,
+    "financial_phrasebank": 0.988,
+    "fiqa_2018": 0.657,
+    "sentfin_1_0": 0.902,
+    "tfns": 0.904
   },
   "method": "luo-gong-sft",
   "klass": "tuning"
