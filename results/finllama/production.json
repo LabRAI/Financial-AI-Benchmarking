@@ -1,0 +1,24 @@
+{
+  "method": "finllama",
+  "klass": "tuning",
+  "latency": {
+    "p50_ms": 167.20,
+    "p95_ms": 171.71,
+    "p99_ms": 176.72,
+    "mean_ms": 167.50,
+    "n_samples": 580,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 53.4,
+    "n_queries": 300,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.50,
+    "inference_cost_per_query_usd": 6.98e-05,
+    "gpu_seconds_per_query": 0.1675,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0
+  }
+}
