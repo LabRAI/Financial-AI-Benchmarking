@@ -2,5 +2,21 @@ data/raw/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Model weights / checkpoints
 checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+# Results: commit JSONs, ignore large prediction files
+results/*/predictions.jsonl
+
+# Large misc
+*.tar.gz
+*.zip
 logs/
+wandb/
