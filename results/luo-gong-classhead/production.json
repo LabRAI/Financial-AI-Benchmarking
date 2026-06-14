@@ -1,0 +1,24 @@
+{
+  "method": "luo-gong-classhead",
+  "klass": "tuning",
+  "latency": {
+    "p50_ms": 68.69,
+    "p95_ms": 70.12,
+    "p99_ms": 72.94,
+    "mean_ms": 68.93,
+    "n_samples": 580,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 64.7,
+    "n_queries": 300,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.50,
+    "inference_cost_per_query_usd": 2.87356e-05,
+    "gpu_seconds_per_query": 0.06893,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0
+  }
+}
