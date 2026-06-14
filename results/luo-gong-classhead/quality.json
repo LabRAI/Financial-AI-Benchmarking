@@ -3,10 +3,10 @@
   "accuracy": 0.8973,
   "macro_f1": 0.8929,
   "weighted_f1": 0.8973,
-  "mcc": 0.832,
+  "mcc": 0.8320,
   "bootstrap": {
     "macro_f1_mean": 0.8929,
-    "ci95_low": 0.879,
+    "ci95_low": 0.8790,
     "ci95_high": 0.9041,
     "n_resamples": 1000
   },
