@@ -1,0 +1,24 @@
+{
+  "method": "luo-gong-sft",
+  "klass": "tuning",
+  "latency": {
+    "p50_ms": 68.56,
+    "p95_ms": 73.15,
+    "p99_ms": 122.79,
+    "mean_ms": 70.88,
+    "n_samples": 380,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 14.6,
+    "n_queries": 200,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.50,
+    "inference_cost_per_query_usd": 2.9547e-05,
+    "gpu_seconds_per_query": 0.07088,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "n": 2503,
+  "accuracy": 0.6608,
+  "macro_f1": 0.6703,
+  "weighted_f1": 0.6600,
+  "mcc": 0.5249,
+  "bootstrap": {
+    "macro_f1_mean": 0.6703,
+    "ci95_low": 0.6509,
+    "ci95_high": 0.6882,
+    "n_resamples": 1000
+  },
+  "per_source_macro_f1": {
+    "biopharma_dive": 0.562,
+    "financial_phrasebank": 0.751,
+    "fiqa_2018": 0.627,
+    "sentfin_1_0": 0.735,
+    "tfns": 0.591
+  },
+  "method": "luo-gong-base",
+  "klass": "inference"
+}

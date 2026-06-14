@@ -1,0 +1,24 @@
+{
+  "method": "luo-gong-base",
+  "klass": "inference",
+  "latency": {
+    "p50_ms": 37.51,
+    "p95_ms": 41.34,
+    "p99_ms": 76.73,
+    "mean_ms": 39.60,
+    "n_samples": 380,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 26.3,
+    "n_queries": 200,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.50,
+    "inference_cost_per_query_usd": 1.65148e-05,
+    "gpu_seconds_per_query": 0.03960,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0
+  }
+}
