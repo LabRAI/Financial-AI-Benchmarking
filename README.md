@@ -92,12 +92,12 @@ Unified test set (n = 2,503), one A100 (80 GB, RunPod), base model Llama-3.1-8B.
 | PaLM CoT | Inference | 0.719 | 0.716 | 0.560 | 1358.1 | 0.7 | 6.0e-04 | 0.00 |
 | HAD | Inference | — | — | — | — | — | — | — |
 | Luo & Gong — base (few-shot) | Inference | 0.670 | 0.661 | 0.525 | 37.5 | 26.3 | 1.65e-05 | 0.00 |
-| FinLlama LoRA | Tuning | 0.897 | 0.901 | 0.839 | 167.2 | 53.4 | 6.98e-05 | 0.00 |
+| FinLlama LoRA | Tuning | 0.897 | 0.901 | 0.839 | 167.2 | 53.4 | 6.98e-05 | 5.96 |
 | FinGPT LoRA+RLSP | Tuning | 0.899 | 0.903 | 0.841 | 84.9 | 11.7 | 3.6e-05 | 0.65 |
 | I-RAG-RL | Tuning | — | — | — | — | — | — | — |
 | BioFinBERT | Tuning | — | — | — | — | — | — | — |
-| Luo & Gong — SFT (LoRA) | Tuning | 0.251 | 0.524 | 0.102 | 68.6 | 14.6 | 2.95e-05 | 0.00 |
-| Luo & Gong — ClassHead (LoRA) | Tuning | 0.893 | 0.897 | 0.832 | 68.7 | 64.7 | 2.87e-05 | 0.00 |
+| Luo & Gong — SFT (LoRA) | Tuning | 0.251 | 0.524 | 0.102 | 68.6 | 14.6 | 2.95e-05 | 2.81 |
+| Luo & Gong — ClassHead (LoRA) | Tuning | 0.893 | 0.897 | 0.832 | 68.7 | 64.7 | 2.87e-05 | 2.99 |
 | FinBERT-LC | Tuning | 0.891 | 0.896 | 0.830 | 40.9 | 149.4 | 1.7e-05 | 0.74 |
 
 *Latency is batch=1 (the fair cross-method comparison). Throughput for generative methods is **not yet truly batched** — treat q/s as provisional. `Train $` = one-time training cost (0 for prompt/inference methods); `$/query` = inference only. Pull live numbers from `results/<method>/{quality,production}.json`.*
