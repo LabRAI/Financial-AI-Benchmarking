@@ -96,7 +96,7 @@ Unified test set (n = 2,503), one A100 (80 GB, RunPod), base model Llama-3.1-8B.
 | FinGPT LoRA+RLSP | Tuning | 0.899 | 0.903 | 0.841 | 84.9 | 11.7 | 3.6e-05 | 0.65 |
 | I-RAG-RL | Tuning | — | — | — | — | — | — | — |
 | BioFinBERT | Tuning | — | — | — | — | — | — | — |
-| Luo & Gong — SFT (LoRA) | Tuning | 0.251 | 0.524 | 0.102 | 68.6 | 14.6 | 2.95e-05 | 2.81 |
+| Luo & Gong — SFT (LoRA) | Tuning | 0.898 | 0.902 | 0.839 | 68.5 | 14.6 | 2.87e-05 | 2.81 |
 | Luo & Gong — ClassHead (LoRA) | Tuning | 0.893 | 0.897 | 0.832 | 68.7 | 64.7 | 2.87e-05 | 2.99 |
 | FinBERT-LC | Tuning | 0.891 | 0.896 | 0.830 | 40.9 | 149.4 | 1.7e-05 | 0.74 |
 
@@ -119,7 +119,7 @@ Each method's macro-F1 sliced by source (from `quality.json` → `per_source_mac
 | FinGPT LoRA+RLSP | 0.983 | 0.681 | 0.906 | 0.915 | 0.568 |
 | I-RAG-RL | — | — | — | — | — |
 | BioFinBERT | — | — | — | — | — |
-| Luo & Gong — SFT (LoRA) | 0.254 | 0.038 | 0.290 | 0.196 | 0.247 |
+| Luo & Gong — SFT (LoRA) | 0.988 | 0.657 | 0.904 | 0.902 | 0.573 |
 | Luo & Gong — ClassHead (LoRA) | 0.983 | 0.596 | 0.895 | 0.913 | 0.538 |
 | FinBERT-LC | 0.977 | 0.653 | 0.900 | 0.900 | 0.549 |
 
