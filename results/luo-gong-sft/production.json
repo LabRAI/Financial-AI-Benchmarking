@@ -18,7 +18,7 @@
     "gpu_cost_per_hour_usd": 1.50,
     "inference_cost_per_query_usd": 2.9547e-05,
     "gpu_seconds_per_query": 0.07088,
-    "training_gpu_hours": 0.0,
-    "training_cost_usd": 0.0
+    "training_gpu_hours": 1.88,
+    "training_cost_usd": 2.81
   }
 }
