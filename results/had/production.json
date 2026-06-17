@@ -1,0 +1,24 @@
+{
+  "method": "had",
+  "klass": "inference",
+  "latency": {
+    "p50_ms": 10382.505459012464,
+    "p95_ms": 15130.282775894739,
+    "p99_ms": 16646.42997661023,
+    "mean_ms": 10812.025463541391,
+    "n_samples": 1440,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 0.09309434930477344,
+    "n_queries": 500,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.5,
+    "inference_cost_per_query_usd": 0.004505010609808913,
+    "gpu_seconds_per_query": 10.81202546354139,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0
+  }
+}
