@@ -1,0 +1,23 @@
+{
+  "method": "clustering-icl",
+  "klass": "prompt-opt",
+  "latency": {
+    "p50_ms": 62.09,
+    "p95_ms": 131.08,
+    "p99_ms": 141.29,
+    "mean_ms": 72.34,
+    "n_samples": 1440,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 23.1,
+    "n_queries": 500,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.50,
+    "inference_cost_per_query_usd": 3.0779e-05,
+    "gpu_seconds_per_query": 0.07234,
+    "training_gpu_hours": 0.0
+  }
+}

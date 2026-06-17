@@ -1,0 +1,22 @@
+{
+  "n": 2503,
+  "accuracy": 0.7223,
+  "macro_f1": 0.7253,
+  "weighted_f1": 0.7223,
+  "mcc": 0.5846,
+  "bootstrap": {
+    "macro_f1_mean": 0.7253,
+    "ci95_low": 0.7040,
+    "ci95_high": 0.7466,
+    "n_resamples": 1000
+  },
+  "per_source_macro_f1": {
+    "biopharma_dive": 0.608,
+    "financial_phrasebank": 0.844,
+    "fiqa_2018": 0.577,
+    "sentfin_1_0": 0.772,
+    "tfns": 0.659
+  },
+  "method": "clustering-icl",
+  "klass": "prompt-opt"
+}
