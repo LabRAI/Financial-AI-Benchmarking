@@ -1,0 +1,24 @@
+{
+  "method": "llama-rag",
+  "klass": "prompt-opt",
+  "latency": {
+    "p50_ms": 176.81506648659706,
+    "p95_ms": 223.79382810322568,
+    "p99_ms": 248.14938858035006,
+    "mean_ms": 161.47840686947652,
+    "n_samples": 1440,
+    "batch_size": 1
+  },
+  "throughput": {
+    "queries_per_sec": 16.537099648516676,
+    "n_queries": 500,
+    "batched": true
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.5,
+    "inference_cost_per_query_usd": 6.728266952894856e-05,
+    "gpu_seconds_per_query": 0.1614784068694765,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0
+  }
+}
