@@ -1,63 +1,53 @@
-"""BioFinBERT on the common Llama-3.1-8B base — predict wrapper.
+"""METHOD — BioFinBERT (Aparicio et al. 2024) on the shared base.  KLASS=adapted.
 
-BioFinBERT is BioBERT (a biomedical-domain-pretrained encoder) fine-tuned for financial
-sentiment. Per the benchmark's fixed-base-model rule, the technique is applied to
-Llama-3.1-8B via a sequence-classification head + LoRA instead of BioBERT — so a score/cost
-gap reflects the method, not the base model. BioFinBERT's defining trait, the biomedical
-base pretraining, drops out when the base is held fixed; what remains on the control set is
-a straight LoRA seq-cls fine-tune (NO synthetic augmentation — that is FinBERT-LC's trick,
-which is exactly the one component distinguishing the two tuning methods). See carc/README.md.
+Under the fixed-base rule BioFinBERT's defining trait — BioBERT's biomedical pretraining —
+drops out; what remains on the control set is a plain LoRA sequence-classification head on the
+shared base, trained on raw text (max 128 tokens), no augmentation. **Consequently the paper must
+not attribute any "biomedical grounding" to this row.** The original BioBERT checkpoint is kept
+under replication/ only as an off-control replication artifact.
 
-The original BioBERT checkpoint is kept only as the optional replication artifact
-(replication/MODEL_CARD.md + the committed weights), not the benchmark number.
-
-Loads the LoRA adapter produced by train_biofinbert.py on top of Llama-3.1-8B.
-"""
-import os
-import torch
-from peft import PeftModel
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+Recipe: LoRA r=16 alpha=32 on q/k/v/o, 2 epochs, bs 8, lr 1e-4, best epoch on val macro-F1.
+Knobs (env):  FF_CKPT  FF_BASE  FF_PRECISION  FF_SEED"""
+import sys, pathlib
+_p = pathlib.Path(__file__).resolve()
+for _d in (_p.parent, *_p.parents):
+    if (_d / "eval" / "ffcommon.py").exists():
+        sys.path.insert(0, str(_d / "eval")); break
+import ffcommon as ff  # noqa: E402
 
 NAME = "biofinbert"
-KLASS = "tuning"
-TRAINING_GPU_HOURS = float(os.environ.get("BIOFINBERT_TRAIN_GPU_HOURS", "0") or 0)
+KLASS = "adapted"
+TIER = "head-tuning"
+PRECISION = ff.precision()
+RECIPE = dict(recipe="seqcls", prompt_style="raw", max_length=128, epochs=2, bs=8, grad_accum=1,
+              lr=1e-4, warmup_ratio=0.03, scheduler="cosine", lora_r=16, lora_alpha=32,
+              lora_dropout=0.05, lora_targets="q_proj,k_proj,v_proj,o_proj", select_best=True)
+TRAINING_GPU_HOURS = 0.0   # read from <FF_CKPT>/training_meta.json by the harness
 
-BASE = os.environ.get("LLAMA_BASE", "meta-llama/Llama-3.1-8B-Instruct")
-ADAPTER = os.environ.get("BIOFINBERT_CKPT", "checkpoints/biofinbert")
-_ID2CANON = {0: "negative", 1: "neutral", 2: "positive"}
-_tok = _model = _device = None
+MAX_LEN = RECIPE["max_length"]
+_tok = _model = None
+
+
+def _text(t):
+    return f"Text: {t}\nSentiment:" if RECIPE["prompt_style"] == "prefix" else t
 
 
 def setup():
-    global _tok, _model, _device
-    _device = "cuda" if torch.cuda.is_available() else "cpu"
-    _tok = AutoTokenizer.from_pretrained(ADAPTER)
-    if _tok.pad_token is None:
-        _tok.pad_token = _tok.eos_token
-    base = AutoModelForSequenceClassification.from_pretrained(
-        BASE, num_labels=3, torch_dtype=torch.bfloat16)
-    base.config.pad_token_id = _tok.pad_token_id
-    _model = PeftModel.from_pretrained(base, ADAPTER).to(_device).eval()
-
-
-def _infer(texts):
-    enc = _tok(texts, return_tensors="pt", truncation=True,
-               padding=True, max_length=128).to(_device)
-    with torch.no_grad():
-        ids = _model(**enc).logits.argmax(-1).tolist()
-    return [_ID2CANON[i] for i in ids]
+    global _tok, _model
+    ff.set_seed()
+    _tok, _model = ff.load_seqcls(adapter=ff.ckpt_dir(NAME), p=PRECISION)
 
 
 def predict(text):
     if _model is None:
         setup()
-    return _infer([text])[0]
+    return ff.seqcls_predict(_tok, _model, [_text(text)], max_length=MAX_LEN)[0]
 
 
 def predict_batch(texts, batch_size=32):
     if _model is None:
         setup()
     out = []
-    for i in range(0, len(texts), batch_size):
-        out.extend(_infer(texts[i:i + batch_size]))
+    for chunk in ff.chunks(texts, batch_size or 32):
+        out.extend(ff.seqcls_predict(_tok, _model, [_text(t) for t in chunk], max_length=MAX_LEN))
     return out
