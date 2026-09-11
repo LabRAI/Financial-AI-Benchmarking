@@ -1,5 +1,15 @@
 # Financial AI Benchmarking
 
+> **v2 (Sept 2026) — start here:** every experiment is driven from `main` by
+> `experiments/submit_all.sh` (SLURM) or `experiments/run_one.sh` (one run). Method code stays on
+> the `replicate/<method>` branches under a single env-var contract; recipes and the list of what
+> changed per method are in [`METHODS.md`](METHODS.md); how to run is in
+> [`experiments/README.md`](experiments/README.md); results land in `results_v2/` and are turned into
+> paper tables and figures by `analysis/collect.py`, `analysis/tables.py`, `analysis/figures.py`.
+> The `results/` tables below are the **v1** numbers (mixed checkpoints, hardware and protocols —
+> see METHODS.md) and are kept for reference only.
+
+
 A benchmark comparing financial LLM **method classes** — prompt-optimization, inference-based, and tuning-based — on a cost-vs-performance frontier, plus production-readiness metrics. Built on the taxonomy from our financial LLM survey.
 
 Unlike existing benchmarks (PIXIU, FinBen, FinMTEB) that rank individual *models*, we compare *method classes* on a unified dataset and report compute cost, latency, and risk-adjusted metrics.

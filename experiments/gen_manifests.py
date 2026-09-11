@@ -37,7 +37,7 @@ SLOW = {"had", "six_part_prompt"}                        # use the 801 subset in
 SCALE_METHODS = ["untuned_base", "clustering_icl", "llama_rag", "palm_cot", "had",
                  "instruct_fingpt", "finbert_lc"]
 DATASIZE_METHODS = ["instruct_fingpt", "finbert_lc"]
-PRECISION_METHODS = ["instruct_fingpt", "finbert_lc", "clustering_icl", "untuned_base"]
+PRECISION_METHODS = ["instruct_fingpt", "finbert_lc", "finllama", "clustering_icl", "untuned_base"]
 
 
 def line(exp, run, method, gpus=1, **kv):

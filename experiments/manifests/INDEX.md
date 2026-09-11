@@ -10,4 +10,4 @@
 | 05_scale.2gpu | 8 |
 | 06_datasize | 30 |
 | 07_compute | 14 |
-| 08_precision | 8 |
+| 08_precision | 10 |

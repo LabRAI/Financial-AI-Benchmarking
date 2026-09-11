@@ -22,6 +22,7 @@ export FF_HF_HOME="${FF_HF_HOME:-$FF_SCRATCH/hf_cache}"
 export FF_WORK="${FF_WORK:-$FF_SCRATCH/ffwork}"               # checkpoints/, methods/, logs/
 export FF_RESULTS="${FF_RESULTS:-$FF_REPO/results_v2}"         # committed to git when done
 export HF_HOME="$FF_HF_HOME"
+export HF_HUB_OFFLINE="${FF_HF_OFFLINE:-0}"     # set FF_HF_OFFLINE=1 once every model is cached (compute nodes without network)
 export TOKENIZERS_PARALLELISM=false
 
 # ---- models ----

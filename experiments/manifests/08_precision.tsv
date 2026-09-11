@@ -3,6 +3,8 @@
 08_precision	instruct_fingpt_int4	instruct_fingpt	1	FF_PRECISION=int4|FF_REUSE_CKPT=01_baselines/instruct_fingpt
 08_precision	finbert_lc_int8	finbert_lc	1	FF_PRECISION=int8|FF_REUSE_CKPT=01_baselines/finbert_lc
 08_precision	finbert_lc_int4	finbert_lc	1	FF_PRECISION=int4|FF_REUSE_CKPT=01_baselines/finbert_lc
+08_precision	finllama_int8	finllama	1	FF_PRECISION=int8|FF_REUSE_CKPT=01_baselines/finllama
+08_precision	finllama_int4	finllama	1	FF_PRECISION=int4|FF_REUSE_CKPT=01_baselines/finllama
 08_precision	clustering_icl_int8	clustering_icl	1	FF_PRECISION=int8
 08_precision	clustering_icl_int4	clustering_icl	1	FF_PRECISION=int4
 08_precision	untuned_base_int8	untuned_base	1	FF_PRECISION=int8
