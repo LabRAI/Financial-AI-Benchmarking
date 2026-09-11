@@ -1,0 +1,15 @@
+#name	branch	file	klass	tier	recipe	est_hours_8b
+clustering_icl	replicate/clustering-icl	method.py	frozen	prompt-opt	-	1.5
+six_part_prompt	replicate/six-part-prompt	carc/method.py	frozen	prompt-opt	-	5
+llama_rag	replicate/llama-rag	method.py	frozen	prompt-opt	-	1.5
+palm_cot	replicate/palm-cot	carc/method.py	frozen	inference	-	2.5
+had	replicate/had	carc/method.py	frozen	inference	-	8
+untuned_base	replicate/llama2-luo-gong	method_base.py	frozen	baseline	-	1
+instruct_fingpt	replicate/instruct-fingpt	carc/method.py	adapted	prompt-opt	gen	2
+fingpt	replicate/fingpt	carc/method.py	adapted	pe-tuning	gen-qlora	2.5
+i_rag_rl	replicate/i-rag-rl	carc/method.py	adapted	pe-tuning	gen+ctx	3
+finllama	replicate/finllama	method_finllama.py	adapted	pe-tuning	seqcls-prefix	3.5
+luo_gong_sft	replicate/llama2-luo-gong	method_sft.py	adapted	head-tuning	logit	3
+luo_gong_classhead	replicate/llama2-luo-gong	method_classhead.py	adapted	head-tuning	seqcls-prefix	2.5
+biofinbert	replicate/biofinbert	carc/method.py	adapted	head-tuning	seqcls	1.5
+finbert_lc	replicate/finbert-lc	carc/method.py	adapted	head-tuning	seqcls+syn	1.5
