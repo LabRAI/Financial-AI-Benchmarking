@@ -1,0 +1,15 @@
+# test-time compute sweeps (baseline values: 8 paths, 5 agents, 6 shots, k=3)
+07_compute	palm_cot_paths1	palm_cot	1	PALM_COT_PATHS=1
+07_compute	palm_cot_paths2	palm_cot	1	PALM_COT_PATHS=2
+07_compute	palm_cot_paths4	palm_cot	1	PALM_COT_PATHS=4
+07_compute	palm_cot_paths16	palm_cot	1	PALM_COT_PATHS=16
+07_compute	had_agents1	had	1	HAD_AGENTS=1
+07_compute	had_agents3	had	1	HAD_AGENTS=3
+07_compute	clustering_icl_k0	clustering_icl	1	ICL_K=0
+07_compute	clustering_icl_k2	clustering_icl	1	ICL_K=2
+07_compute	clustering_icl_k12	clustering_icl	1	ICL_K=12
+07_compute	clustering_icl_k24	clustering_icl	1	ICL_K=24
+07_compute	i_rag_rl_k0	i_rag_rl	1	I_RAG_RL_K=0|FF_REUSE_CKPT=01_baselines/i_rag_rl
+07_compute	i_rag_rl_k1	i_rag_rl	1	I_RAG_RL_K=1|FF_REUSE_CKPT=01_baselines/i_rag_rl
+07_compute	i_rag_rl_k6	i_rag_rl	1	I_RAG_RL_K=6|FF_REUSE_CKPT=01_baselines/i_rag_rl
+07_compute	i_rag_rl_ctxfree_train_k3	i_rag_rl	1	I_RAG_RL_K=3|FF_REUSE_CKPT=01_baselines/instruct_fingpt
