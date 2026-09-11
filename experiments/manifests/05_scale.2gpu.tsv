@@ -1,0 +1,9 @@
+# Llama-3.1-70B int4 on 2 GPUs (+ optional 8B full-FT)
+05_scale	untuned_base_70b	untuned_base	2	FF_BASE=meta-llama/Llama-3.1-70B-Instruct|FF_PRECISION=int4
+05_scale	clustering_icl_70b	clustering_icl	2	FF_BASE=meta-llama/Llama-3.1-70B-Instruct|FF_PRECISION=int4
+05_scale	llama_rag_70b	llama_rag	2	FF_BASE=meta-llama/Llama-3.1-70B-Instruct|FF_PRECISION=int4
+05_scale	palm_cot_70b	palm_cot	2	FF_BASE=meta-llama/Llama-3.1-70B-Instruct|FF_PRECISION=int4
+05_scale	had_70b	had	2	FF_BASE=meta-llama/Llama-3.1-70B-Instruct|FF_PRECISION=int4|FF_TEST=data_subset_800.jsonl
+05_scale	instruct_fingpt_70b	instruct_fingpt	2	FF_BASE=meta-llama/Llama-3.1-70B-Instruct|FF_PRECISION=int4
+05_scale	finbert_lc_70b	finbert_lc	2	FF_BASE=meta-llama/Llama-3.1-70B-Instruct|FF_PRECISION=int4
+05_scale	finbert_lc_fullft_8b	finbert_lc	2	FF_BASE=meta-llama/Llama-3.1-8B-Instruct|FF_TRAIN_ARGS=--full --bs 2 --grad-accum 4|FF_SKIP_PROD=1

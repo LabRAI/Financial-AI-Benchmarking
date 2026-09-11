@@ -1,0 +1,25 @@
+# adapted methods x seeds (seed 42 = baseline)
+02_seeds	instruct_fingpt_s1	instruct_fingpt	1	FF_SEED=1|FF_SKIP_PROD=1
+02_seeds	instruct_fingpt_s2	instruct_fingpt	1	FF_SEED=2|FF_SKIP_PROD=1
+02_seeds	instruct_fingpt_s3	instruct_fingpt	1	FF_SEED=3|FF_SKIP_PROD=1
+02_seeds	fingpt_s1	fingpt	1	FF_SEED=1|FF_SKIP_PROD=1
+02_seeds	fingpt_s2	fingpt	1	FF_SEED=2|FF_SKIP_PROD=1
+02_seeds	fingpt_s3	fingpt	1	FF_SEED=3|FF_SKIP_PROD=1
+02_seeds	i_rag_rl_s1	i_rag_rl	1	FF_SEED=1|FF_SKIP_PROD=1
+02_seeds	i_rag_rl_s2	i_rag_rl	1	FF_SEED=2|FF_SKIP_PROD=1
+02_seeds	i_rag_rl_s3	i_rag_rl	1	FF_SEED=3|FF_SKIP_PROD=1
+02_seeds	finllama_s1	finllama	1	FF_SEED=1|FF_SKIP_PROD=1
+02_seeds	finllama_s2	finllama	1	FF_SEED=2|FF_SKIP_PROD=1
+02_seeds	finllama_s3	finllama	1	FF_SEED=3|FF_SKIP_PROD=1
+02_seeds	luo_gong_sft_s1	luo_gong_sft	1	FF_SEED=1|FF_SKIP_PROD=1
+02_seeds	luo_gong_sft_s2	luo_gong_sft	1	FF_SEED=2|FF_SKIP_PROD=1
+02_seeds	luo_gong_sft_s3	luo_gong_sft	1	FF_SEED=3|FF_SKIP_PROD=1
+02_seeds	luo_gong_classhead_s1	luo_gong_classhead	1	FF_SEED=1|FF_SKIP_PROD=1
+02_seeds	luo_gong_classhead_s2	luo_gong_classhead	1	FF_SEED=2|FF_SKIP_PROD=1
+02_seeds	luo_gong_classhead_s3	luo_gong_classhead	1	FF_SEED=3|FF_SKIP_PROD=1
+02_seeds	biofinbert_s1	biofinbert	1	FF_SEED=1|FF_SKIP_PROD=1
+02_seeds	biofinbert_s2	biofinbert	1	FF_SEED=2|FF_SKIP_PROD=1
+02_seeds	biofinbert_s3	biofinbert	1	FF_SEED=3|FF_SKIP_PROD=1
+02_seeds	finbert_lc_s1	finbert_lc	1	FF_SEED=1|FF_SKIP_PROD=1
+02_seeds	finbert_lc_s2	finbert_lc	1	FF_SEED=2|FF_SKIP_PROD=1
+02_seeds	finbert_lc_s3	finbert_lc	1	FF_SEED=3|FF_SKIP_PROD=1

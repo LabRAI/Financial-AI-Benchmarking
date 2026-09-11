@@ -24,19 +24,31 @@ def to_ids(labels):
 
 def classification_metrics(y_true, y_pred):
     yt, yp = to_ids(y_true), to_ids(y_pred)
-    p, r, f, _ = precision_recall_fscore_support(
+    p, r, f, s = precision_recall_fscore_support(
         yt, yp, labels=[0, 1, 2], zero_division=0)
+    cm = confusion_matrix(yt, yp, labels=[0, 1, 2])
+    n = len(yt)
+    # macro-F1 over classes that actually occur in the gold labels (robust to a 2-example class)
+    present = [i for i in range(3) if s[i] > 0]
+    macro_present = float(np.mean([f[i] for i in present])) if present else 0.0
+    gold_polar = sum(1 for y in yt if y != 1)
+    hedged = sum(1 for y, yy in zip(yt, yp) if y != 1 and yy == 1)
     return {
-        "n": len(yt),
+        "n": n,
         "accuracy": float(accuracy_score(yt, yp)),
         "macro_f1": float(f1_score(yt, yp, average="macro", zero_division=0)),
+        "macro_f1_present_classes": macro_present,
         "weighted_f1": float(f1_score(yt, yp, average="weighted", zero_division=0)),
         "mcc": float(matthews_corrcoef(yt, yp)),
         "per_class": {
-            LABELS[i]: {"precision": float(p[i]), "recall": float(r[i]), "f1": float(f[i])}
+            LABELS[i]: {"precision": float(p[i]), "recall": float(r[i]), "f1": float(f[i]),
+                        "support": int(s[i])}
             for i in range(3)
         },
-        "confusion_matrix": confusion_matrix(yt, yp, labels=[0, 1, 2]).tolist(),
+        "gold_neutral_share": float(sum(1 for y in yt if y == 1) / n) if n else 0.0,
+        "pred_neutral_share": float(sum(1 for y in yp if y == 1) / n) if n else 0.0,
+        "hedge_rate": float(hedged / gold_polar) if gold_polar else 0.0,
+        "confusion_matrix": cm.tolist(),
     }
 
 
