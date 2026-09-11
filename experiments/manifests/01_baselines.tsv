@@ -1,0 +1,15 @@
+# 8B-Instruct, bf16, seed 42, greedy, full test, production
+01_baselines	clustering_icl	clustering_icl	1	
+01_baselines	six_part_prompt	six_part_prompt	1	
+01_baselines	llama_rag	llama_rag	1	
+01_baselines	palm_cot	palm_cot	1	
+01_baselines	had	had	1	
+01_baselines	untuned_base	untuned_base	1	
+01_baselines	instruct_fingpt	instruct_fingpt	1	
+01_baselines	fingpt	fingpt	1	
+01_baselines	i_rag_rl	i_rag_rl	1	
+01_baselines	finllama	finllama	1	
+01_baselines	luo_gong_sft	luo_gong_sft	1	
+01_baselines	luo_gong_classhead	luo_gong_classhead	1	
+01_baselines	biofinbert	biofinbert	1	
+01_baselines	finbert_lc	finbert_lc	1	
