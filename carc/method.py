@@ -1,58 +1,52 @@
-"""FinBERT-LC (Atsiwo 2024) on the common Llama-3.1-8B base — predict wrapper.
+"""METHOD — FinBERT-LC (Atsiwo 2024) on the shared base.  KLASS=adapted.
 
-Per the benchmark's fixed-base-model rule, FinBERT-LC's technique (synthetic
-long-sentence augmentation) is applied to Llama-3.1-8B via a sequence-classification
-head + LoRA, instead of BERT — so a score/cost gap reflects the method, not the
-70x model-size difference. The BERT-specific NSP-domain pretraining drops out;
-the original BERT version is the optional replication sanity check.
+Same LoRA sequence-classification recipe as biofinbert plus FinBERT-LC's synthetic long-sentence
+augmentation: 2,000 extra training records per label, each the concatenation of two random
+same-label train sentences (generated from the control set, never imported). Synthetic data is
+the ONE controlled difference between this row and biofinbert. BERT-specific NSP pretraining
+drops out under the fixed-base rule.
 
-Loads the LoRA adapter produced by train_finbert_lc.py on top of Llama-3.1-8B.
-"""
-import os
-import torch
-from peft import PeftModel
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+Knobs (env):  FF_CKPT  FF_BASE  FF_PRECISION  FF_SEED"""
+import sys, pathlib
+_p = pathlib.Path(__file__).resolve()
+for _d in (_p.parent, *_p.parents):
+    if (_d / "eval" / "ffcommon.py").exists():
+        sys.path.insert(0, str(_d / "eval")); break
+import ffcommon as ff  # noqa: E402
 
 NAME = "finbert_lc"
-KLASS = "tuning"
-TRAINING_GPU_HOURS = float(os.environ.get("FINBERT_LC_TRAIN_GPU_HOURS", "0") or 0)
+KLASS = "adapted"
+TIER = "head-tuning"
+PRECISION = ff.precision()
+RECIPE = dict(recipe="seqcls", prompt_style="raw", max_length=128, synthetic=2000, epochs=2, bs=8,
+              grad_accum=1, lr=1e-4, warmup_ratio=0.03, scheduler="cosine", lora_r=16, lora_alpha=32,
+              lora_dropout=0.05, lora_targets="q_proj,k_proj,v_proj,o_proj", select_best=True)
+TRAINING_GPU_HOURS = 0.0   # read from <FF_CKPT>/training_meta.json by the harness
 
-BASE = os.environ.get("LLAMA_BASE", "meta-llama/Llama-3.1-8B-Instruct")
-ADAPTER = os.environ.get("FINBERT_LC_CKPT", "checkpoints/finbert_lc")
-_ID2CANON = {0: "negative", 1: "neutral", 2: "positive"}
-_tok = _model = _device = None
+MAX_LEN = RECIPE["max_length"]
+_tok = _model = None
+
+
+def _text(t):
+    return f"Text: {t}\nSentiment:" if RECIPE["prompt_style"] == "prefix" else t
 
 
 def setup():
-    global _tok, _model, _device
-    _device = "cuda" if torch.cuda.is_available() else "cpu"
-    _tok = AutoTokenizer.from_pretrained(ADAPTER)
-    if _tok.pad_token is None:
-        _tok.pad_token = _tok.eos_token
-    base = AutoModelForSequenceClassification.from_pretrained(
-        BASE, num_labels=3, torch_dtype=torch.bfloat16)
-    base.config.pad_token_id = _tok.pad_token_id
-    _model = PeftModel.from_pretrained(base, ADAPTER).to(_device).eval()
-
-
-def _infer(texts):
-    enc = _tok(texts, return_tensors="pt", truncation=True,
-               padding=True, max_length=128).to(_device)
-    with torch.no_grad():
-        ids = _model(**enc).logits.argmax(-1).tolist()
-    return [_ID2CANON[i] for i in ids]
+    global _tok, _model
+    ff.set_seed()
+    _tok, _model = ff.load_seqcls(adapter=ff.ckpt_dir(NAME), p=PRECISION)
 
 
 def predict(text):
     if _model is None:
         setup()
-    return _infer([text])[0]
+    return ff.seqcls_predict(_tok, _model, [_text(text)], max_length=MAX_LEN)[0]
 
 
 def predict_batch(texts, batch_size=32):
     if _model is None:
         setup()
     out = []
-    for i in range(0, len(texts), batch_size):
-        out.extend(_infer(texts[i:i + batch_size]))
+    for chunk in ff.chunks(texts, batch_size or 32):
+        out.extend(ff.seqcls_predict(_tok, _model, [_text(t) for t in chunk], max_length=MAX_LEN))
     return out
