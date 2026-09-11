@@ -1,111 +1,54 @@
-"""Paper 3 — Konstantinidis et al. (2403.12285) — FinLlama.
+"""METHOD — FinLlama (Konstantinidis / Iacovides et al. 2024) on the shared base.  KLASS=adapted.
 
-Loads Meta-Llama-3.1-8B in 8-bit + LoRA adapter + SoftMax classification
-head produced by train_finllama.py.
+SoftMax classification head on the last-token hidden state with a small LoRA (paper-locked:
+r=8, alpha=16, q/v only, ~4.2M params), 5 epochs, bs 4 x accum 4, lr 2e-4, weight decay 0.01,
+best epoch on val macro-F1. Single forward pass — this is a classification head, NOT an
+autoregressive generator (the paper text currently says otherwise).
+FIX: loads FF_BASE in bf16 like every other run. The old file hard-coded the non-Instruct base
+in 8-bit (bitsandbytes), which is what made its latency 167 ms; FinLlama's 8-bit deployment is
+now measured as a controlled variant in experiment 08_precision (finllama_int8).
 
-Key distinction from Paper 4 ClassHead: 8-bit quantisation (bitsandbytes)
-allows the model to run on a 40 GB A100 instead of 80 GB. LoRA is also
-smaller (r=8, q/v only vs r=16, all layers) matching the paper's 4.2M
-trainable parameter count.
-
-Supports true batch inference via predict_batch().
-
-Prerequisite: run train_finllama.py first.
-Set ADAPTER_PATH below or via FINLLAMA_ADAPTER_PATH env var.
-
-Run on CARC (A100 40 GB sufficient):
-    python eval/evaluate.py   --method method_finllama.py --name finllama
-    python eval/production.py --method method_finllama.py --name finllama --gpu-cost-per-hour 1.50
-"""
-import os
-from pathlib import Path
-
-import torch
-from peft import PeftModel
-from transformers import (
-    AutoModelForSequenceClassification,
-    AutoTokenizer,
-    BitsAndBytesConfig,
-)
+Knobs (env):  FF_CKPT  FF_BASE  FF_PRECISION  FF_SEED"""
+import sys, pathlib
+_p = pathlib.Path(__file__).resolve()
+for _d in (_p.parent, *_p.parents):
+    if (_d / "eval" / "ffcommon.py").exists():
+        sys.path.insert(0, str(_d / "eval")); break
+import ffcommon as ff  # noqa: E402
 
 NAME = "finllama"
-KLASS = "tuning"
-# Update after training. Wall-clock GPU-hours from train_finllama.py on A100.
-TRAINING_GPU_HOURS = 0.0
+KLASS = "adapted"
+TIER = "pe-tuning"
+PRECISION = ff.precision()
+RECIPE = dict(recipe="seqcls", prompt_style="prefix", max_length=512, epochs=5, bs=4, grad_accum=4,
+              lr=2e-4, weight_decay=0.01, warmup_ratio=0.05, scheduler="cosine", lora_r=8, lora_alpha=16,
+              lora_dropout=0.05, lora_targets="q_proj,v_proj", select_best=True)
+TRAINING_GPU_HOURS = 0.0   # read from <FF_CKPT>/training_meta.json by the harness
 
-_MODEL_ID    = "meta-llama/Meta-Llama-3.1-8B"
-ADAPTER_PATH = os.environ.get("FINLLAMA_ADAPTER_PATH", "checkpoints/finllama")
-
-_LABELS = ["negative", "neutral", "positive"]
-
-_tok = _model = _device = None
+MAX_LEN = RECIPE["max_length"]
+_tok = _model = None
 
 
-def build_prompt(text: str) -> str:
-    """Must match train_finllama.py exactly."""
-    return f"Text: {text}\nSentiment:"
+def _text(t):
+    return f"Text: {t}\nSentiment:" if RECIPE["prompt_style"] == "prefix" else t
 
 
 def setup():
-    global _tok, _model, _device
-    if not os.path.isdir(ADAPTER_PATH):
-        raise FileNotFoundError(
-            f"FinLlama adapter not found at '{ADAPTER_PATH}'. "
-            "Run train_finllama.py first, or set the FINLLAMA_ADAPTER_PATH env var."
-        )
-    score_path = Path(ADAPTER_PATH) / "score_head.pt"
-    if not score_path.exists():
-        raise FileNotFoundError(
-            f"score_head.pt not found in '{ADAPTER_PATH}'. "
-            "Re-run train_finllama.py."
-        )
-
-    _device = "cuda" if torch.cuda.is_available() else "cpu"
-
-    _tok = AutoTokenizer.from_pretrained(ADAPTER_PATH)
-    _tok.pad_token = _tok.eos_token
-    _tok.padding_side = "right"
-
-    bnb_config = BitsAndBytesConfig(load_in_8bit=True)
-    base = AutoModelForSequenceClassification.from_pretrained(
-        _MODEL_ID,
-        num_labels=3,
-        quantization_config=bnb_config,
-        device_map="auto",
-    )
-    base.config.pad_token_id = _tok.pad_token_id
-
-    _model = PeftModel.from_pretrained(base, ADAPTER_PATH).eval()
-
-    # Load the trained classification head
-    score_state = torch.load(score_path, map_location="cpu")
-    _model.base_model.model.score.load_state_dict(score_state)
+    global _tok, _model
+    ff.set_seed()
+    _tok, _model = ff.load_seqcls(adapter=ff.ckpt_dir(NAME), p=PRECISION)
 
 
-def _infer(texts: list[str]) -> list[str]:
-    enc = _tok(
-        [build_prompt(t) for t in texts],
-        return_tensors="pt",
-        truncation=True,
-        padding=True,
-        max_length=512,
-    ).to(_device)
-    with torch.no_grad():
-        logits = _model(**enc).logits   # (batch, 3)
-    return [_LABELS[i] for i in logits.argmax(-1).tolist()]
-
-
-def predict(text: str) -> str:
+def predict(text):
     if _model is None:
         setup()
-    return _infer([text])[0]
+    return ff.seqcls_predict(_tok, _model, [_text(text)], max_length=MAX_LEN)[0]
 
 
-def predict_batch(texts: list[str], batch_size: int = 16) -> list[str]:
-    """True batch inference. 8-bit model fits more in memory; batch_size=16 is safe."""
+def predict_batch(texts, batch_size=32):
     if _model is None:
         setup()
     out = []
-    for i in range(0, len(texts), batch_size):
-        out.extend(_infer(texts[i : i + batch_size]))
+    for chunk in ff.chunks(texts, batch_size or 32):
+        out.extend(ff.seqcls_predict(_tok, _model, [_text(t) for t in chunk], max_length=MAX_LEN))
     return out
