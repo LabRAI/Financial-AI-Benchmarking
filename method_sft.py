@@ -1,87 +1,55 @@
-"""Paper 4 — Luo & Gong (2401.05215) — Method 2: SFT (LoRA fine-tuned).
+"""METHOD — Luo & Gong (2024) "SFT" arm on the shared base.  KLASS=adapted.
 
-Loads Meta-Llama-3.1-8B + the LoRA adapter produced by train_sft.py.
-Uses the same logit-scoring inference as method_base.py for consistency.
+LoRA SFT on the raw prompt "Text: ...\\nSentiment: <label>" with loss on the label tokens only
+(paper-locked: r=16, all seven projections, 3 epochs, bs 4 x accum 4, lr 2e-4, best epoch on
+val loss). Inference scores the three label tokens' next-token logits in ONE forward pass —
+no generation — so this row is single-pass like the classification heads, and its throughput
+is now measured with true batching (the old file looped one example at a time).
+FIX: loads FF_BASE (Instruct) in bf16 like every other run.
 
-Prerequisite: run train_sft.py first, then set ADAPTER_PATH below (or via env var).
-
-Run on CARC (A100):
-    python eval/evaluate.py   --method method_sft.py --name luo-gong-sft
-    python eval/production.py --method method_sft.py --name luo-gong-sft --gpu-cost-per-hour 1.50
+Knobs (env):  FF_CKPT  FF_BASE  FF_PRECISION  FF_SEED
 """
-import os
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-from peft import PeftModel
+import sys, pathlib
+_p = pathlib.Path(__file__).resolve()
+for _d in (_p.parent, *_p.parents):
+    if (_d / "eval" / "ffcommon.py").exists():
+        sys.path.insert(0, str(_d / "eval")); break
+import ffcommon as ff  # noqa: E402
 
-NAME = "luo-gong-sft"
-KLASS = "tuning"
-# Update this after training. Wall-clock GPU-hours from train_sft.py run on A100.
+NAME = "luo_gong_sft"
+KLASS = "adapted"
+TIER = "head-tuning"
+PRECISION = ff.precision()
+RECIPE = dict(recipe="logit", max_length=512, epochs=3, bs=4, grad_accum=4, lr=2e-4,
+              warmup_ratio=0.05, scheduler="cosine", lora_r=16, lora_alpha=32, lora_dropout=0.05,
+              lora_targets="q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj", select_best=True)
 TRAINING_GPU_HOURS = 0.0
 
-_MODEL_ID    = "meta-llama/Meta-Llama-3.1-8B"
-ADAPTER_PATH = os.environ.get("SFT_ADAPTER_PATH", "checkpoints/sft")
-
-_LABELS = ["negative", "neutral", "positive"]
-
-_tok = _model = _device = None
-_label_ids: list[int] = []
+_tok = _model = None
+_ids = None
 
 
-def build_prompt(text: str) -> str:
-    """Inference prefix — must match train_sft.py exactly."""
+def _prompt(text):
     return f"Text: {text}\nSentiment:"
 
 
 def setup():
-    global _tok, _model, _device, _label_ids
-    if not os.path.isdir(ADAPTER_PATH):
-        raise FileNotFoundError(
-            f"LoRA adapter not found at '{ADAPTER_PATH}'. "
-            "Run train_sft.py first, or set the SFT_ADAPTER_PATH env var."
-        )
-    _device = "cuda" if torch.cuda.is_available() else "cpu"
-    _tok = AutoTokenizer.from_pretrained(ADAPTER_PATH)
-    _tok.pad_token = _tok.eos_token
-
-    base = AutoModelForCausalLM.from_pretrained(
-        _MODEL_ID,
-        torch_dtype=torch.bfloat16,
-        device_map="auto",
-    )
-    _model = PeftModel.from_pretrained(base, ADAPTER_PATH).eval()
-
-    _label_ids = []
-    for lbl in _LABELS:
-        ids = _tok.encode(" " + lbl, add_special_tokens=False)
-        if not ids:
-            ids = _tok.encode(lbl, add_special_tokens=False)
-        _label_ids.append(ids[0])
+    global _tok, _model, _ids
+    ff.set_seed()
+    _tok, _model = ff.load_causal(adapter=ff.ckpt_dir(NAME), p=PRECISION)
+    _ids = ff.label_token_ids(_tok)
 
 
-def _infer(texts: list[str]) -> list[str]:
-    results = []
-    for text in texts:
-        prompt = build_prompt(text)
-        enc = _tok(prompt, return_tensors="pt").to(_device)
-        with torch.no_grad():
-            out = _model(**enc)
-        next_logits = out.logits[0, -1, :]
-        scores = next_logits[_label_ids]
-        results.append(_LABELS[scores.argmax().item()])
-    return results
-
-
-def predict(text: str) -> str:
+def predict(text):
     if _model is None:
         setup()
-    return _infer([text])[0]
+    return ff.logit_score(_tok, _model, [_prompt(text)], _ids)[0]
 
 
-def predict_batch(texts: list[str], batch_size: int = 8) -> list[str]:
+def predict_batch(texts, batch_size=16):
     if _model is None:
         setup()
     out = []
-    for i in range(0, len(texts), batch_size):
-        out.extend(_infer(texts[i : i + batch_size]))
+    for chunk in ff.chunks(texts, batch_size or 16):
+        out.extend(ff.logit_score(_tok, _model, [_prompt(t) for t in chunk], _ids))
     return out
