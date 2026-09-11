@@ -1,0 +1,19 @@
+# Llama-3.2 1B/3B (bf16) + true full fine-tuning at 1B/3B
+05_scale	untuned_base_1b	untuned_base	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct
+05_scale	clustering_icl_1b	clustering_icl	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct
+05_scale	llama_rag_1b	llama_rag	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct
+05_scale	palm_cot_1b	palm_cot	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct
+05_scale	had_1b	had	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct
+05_scale	instruct_fingpt_1b	instruct_fingpt	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct
+05_scale	finbert_lc_1b	finbert_lc	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct
+05_scale	finbert_lc_fullft_1b	finbert_lc	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct|FF_TRAIN_ARGS=--full
+05_scale	instruct_fingpt_fullft_1b	instruct_fingpt	1	FF_BASE=meta-llama/Llama-3.2-1B-Instruct|FF_TRAIN_ARGS=--full
+05_scale	untuned_base_3b	untuned_base	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct
+05_scale	clustering_icl_3b	clustering_icl	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct
+05_scale	llama_rag_3b	llama_rag	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct
+05_scale	palm_cot_3b	palm_cot	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct
+05_scale	had_3b	had	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct
+05_scale	instruct_fingpt_3b	instruct_fingpt	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct
+05_scale	finbert_lc_3b	finbert_lc	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct
+05_scale	finbert_lc_fullft_3b	finbert_lc	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct|FF_TRAIN_ARGS=--full
+05_scale	instruct_fingpt_fullft_3b	instruct_fingpt	1	FF_BASE=meta-llama/Llama-3.2-3B-Instruct|FF_TRAIN_ARGS=--full
