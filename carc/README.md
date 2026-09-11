@@ -53,3 +53,10 @@ inference**.
 - `carc/method.py` — loads base + LoRA adapter, builds the SBERT retrieval index, and runs
   RAG-augmented `predict()`.
 - `carc/run.sh` — SLURM A100 job: train → eval → production.
+
+## v2 (Sept 2026)
+The adapter is now trained WITH the retrieved-context block in the prompt (`RECIPE["context_k"]=3`
+in `carc/method.py`, built by `eval/train_lora.py` from the train pool, excluding each record
+itself), so inference-time retrieval no longer creates a train/test prompt mismatch. The
+`I_RAG_RL_K=0` run in `experiments/manifests/07_compute.tsv` is the retrieval ablation on this
+context-trained adapter. Run everything from `main` (`experiments/README.md`).
