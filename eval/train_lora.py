@@ -36,6 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ffcommon as ff  # noqa: E402
 
+FULL_TRAIN_N = 19933      # records in data/merged/merged.train.jsonl
 INSTRUCTION = ("Classify the sentiment of the following financial text as positive, "
                "negative, or neutral. Answer with one word.")
 
@@ -196,7 +197,10 @@ def main():
         val = val[:max(8, cfg["max_train"] // 4)]
     n_orig = len(train)
     if cfg["synthetic"]:
-        train = train + add_synthetic(train, rng, int(cfg["synthetic"]))
+        # RECIPE["synthetic"] is the per-label count at full training-set size; scale it down
+        # proportionally for the data-size sweep so augmentation never dwarfs the real data.
+        per_label = int(round(int(cfg["synthetic"]) * min(1.0, n_orig / FULL_TRAIN_N)))
+        train = train + add_synthetic(train, rng, per_label)
     ctx = context_blocks(train, int(cfg["context_k"])) if (cfg["recipe"] == "gen" and cfg["context_k"]) else None
 
     R = cfg["recipe"]

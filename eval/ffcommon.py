@@ -288,8 +288,9 @@ def generate(tok, model, prompts, max_new_tokens=5, do_sample=False, temperature
         out = model.generate(**enc, **gen_kw)
     new = out[:, enc["input_ids"].shape[1]:]
     n_gen = int((new != tok.pad_token_id).sum().item())
+    # a "call" is one decoded sequence: self-consistency with 8 paths = 8 calls per prompt
     STATS.add(prompt_tokens=int(enc["attention_mask"].sum().item()) * num_return_sequences,
-              generated_tokens=n_gen, model_calls=len(prompts))
+              generated_tokens=n_gen, model_calls=len(prompts) * num_return_sequences)
     return tok.batch_decode(new, skip_special_tokens=True)
 
 
