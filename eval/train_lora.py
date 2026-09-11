@@ -152,14 +152,19 @@ def make_features(cfg, tok, recs, ctx=None):
             answer = r["label"] + (tok.eos_token or "")
             p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
             a_ids = tok(answer, add_special_tokens=False)["input_ids"]
-            ids = (p_ids + a_ids)[:cfg["max_length"]]
-            labels = ([-100] * len(p_ids) + a_ids)[:cfg["max_length"]]
+            p_ids = p_ids[:cfg["max_length"] - len(a_ids)]     # truncate the prompt, never the answer
+            ids = p_ids + a_ids
+            labels = [-100] * len(p_ids) + a_ids
             feats.append({"input_ids": ids, "attention_mask": [1] * len(ids), "labels": labels})
         elif R == "logit":
             prefix = build_prefix(r["text"])
             full = prefix + " " + r["label"] + (tok.eos_token or "")
             p_ids = tok(prefix, add_special_tokens=True)["input_ids"]
-            ids = tok(full, add_special_tokens=True)["input_ids"][:cfg["max_length"]]
+            ids = tok(full, add_special_tokens=True)["input_ids"]
+            if len(ids) > cfg["max_length"]:        # keep the label: drop tokens from the prompt tail
+                cut = len(ids) - cfg["max_length"]
+                ids = ids[:len(p_ids) - cut] + ids[len(p_ids):]
+                p_ids = p_ids[:len(p_ids) - cut]
             labels = list(ids)
             for j in range(min(len(p_ids), len(labels))):
                 labels[j] = -100                    # loss on the label token(s) only
