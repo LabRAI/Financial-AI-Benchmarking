@@ -172,10 +172,21 @@ def load_tokenizer(path, padding_side="left"):
     return tok
 
 
+def _resolve_ckpt(base, adapter):
+    """A checkpoint dir holding FULL weights (config.json, no adapter_config.json — produced by
+    train_lora.py --full) is loaded as the base itself; a LoRA dir is loaded on top of `base`."""
+    if adapter:
+        d = Path(adapter)
+        if not (d / "adapter_config.json").exists() and (d / "config.json").exists():
+            return str(d), None
+    return base, adapter
+
+
 def load_causal(base=None, adapter=None, p=None):
     """Causal LM (+ optional LoRA adapter). Returns (tok, model)."""
     from transformers import AutoModelForCausalLM
     base = base or base_id()
+    base, adapter = _resolve_ckpt(base, adapter)
     tok = load_tokenizer(adapter or base, padding_side="left")
     model = AutoModelForCausalLM.from_pretrained(base, **load_kwargs(p))
     model.config.pad_token_id = tok.pad_token_id
@@ -189,6 +200,7 @@ def load_seqcls(base=None, adapter=None, p=None, num_labels=3):
     """Sequence-classification model (+ optional LoRA adapter and saved head)."""
     from transformers import AutoModelForSequenceClassification
     base = base or base_id()
+    base, adapter = _resolve_ckpt(base, adapter)
     tok = load_tokenizer(adapter or base, padding_side="right")
     model = AutoModelForSequenceClassification.from_pretrained(
         base, num_labels=num_labels, **load_kwargs(p))
@@ -197,10 +209,13 @@ def load_seqcls(base=None, adapter=None, p=None, num_labels=3):
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter)
         head = Path(adapter) / "score_head.pt"
-        if head.exists():          # PEFT does not always save the classifier head
+        if head.exists():          # belt and braces: PEFT normally restores the head (modules_to_save)
             import torch
             sd = torch.load(head, map_location="cpu")
-            _score_module(model).load_state_dict(sd)
+            try:
+                _score_module(model).load_state_dict(sd)
+            except Exception as e:  # key layout differs across PEFT versions; PEFT's own restore stands
+                print(f"[ffcommon] score_head.pt not applied ({e.__class__.__name__}); using adapter's head")
     return tok, model.eval()
 
 
