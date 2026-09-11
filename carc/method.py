@@ -1,37 +1,39 @@
-"""PaLM CoT (Deng et al. 2023) on the common Llama-3.1-8B base — inference method.
+"""METHOD — PaLM CoT (Deng et al. 2023) on the shared base.  KLASS=frozen.
 
-Reconstructed from the paper (no released code): in-context learning with
-multi-path Chain-of-Thought + majority voting (self-consistency). The domain
-proxy is "reason about the company's stock-price expectation, then map to
-sentiment" (bullish->positive, bearish->negative). The original PaLM is swapped
-for the shared Llama-3.1-8B base; the student-distillation stage (a deployment
-optimization) is not part of the controlled inference-class comparison. No training.
+Multi-path chain-of-thought with majority vote (self-consistency), few-shot, reasoning about
+the stock-price expectation then mapping to a label. No released code; reconstructed. The
+student-distillation stage of the paper is a deployment optimization outside the controlled
+inference-class comparison.
 
-predict(text): build a few-shot CoT prompt, sample N reasoning paths in one
-generate() call, parse each path's final label, and majority-vote. N generations
-per query -> high inference cost, which the production metrics will capture.
+Sampling is intrinsic to self-consistency (paths must differ), so this method samples at
+PALM_COT_TEMP regardless of FF_DECODING. PALM_COT_PATHS=1 is the single-path control
+(greedy when paths=1 and FF_DECODING=greedy).
+
+Knobs (env):  PALM_COT_PATHS (8)  PALM_COT_TEMP (0.7)  FF_MAX_NEW (120)
 """
 import collections
-import os
 import re
-
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+import sys, pathlib
+_p = pathlib.Path(__file__).resolve()
+for _d in (_p.parent, *_p.parents):
+    if (_d / "eval" / "ffcommon.py").exists():
+        sys.path.insert(0, str(_d / "eval")); break
+import ffcommon as ff  # noqa: E402
 
 NAME = "palm_cot"
-KLASS = "inference"
+KLASS = "frozen"
+TIER = "inference"
+RECIPE = None
 TRAINING_GPU_HOURS = 0.0
 
-BASE = os.environ.get("LLAMA_BASE", "meta-llama/Llama-3.1-8B-Instruct")
-N_PATHS = int(os.environ.get("PALM_COT_PATHS", "8"))      # self-consistency paths
-TEMPERATURE = float(os.environ.get("PALM_COT_TEMP", "0.7"))
+N_PATHS = ff.env("PALM_COT_PATHS", 8, int)
+TEMPERATURE = ff.env("PALM_COT_TEMP", 0.7, float)
+MAX_NEW = ff.env("FF_MAX_NEW", 120, int)
 
 INSTR = ("You are a financial sentiment classifier. For each financial post, reason "
          "briefly about whether the company's stock price is likely to go up, down, or "
          "stay flat, then give the sentiment. End your answer with exactly one of: "
          "'Answer: positive', 'Answer: negative', or 'Answer: neutral'.")
-
-# ~6 Chain-of-Thought demonstrations (paper uses a handful), covering all 3 classes.
 DEMOS = [
     ("Company X reported record quarterly profit, beating analyst expectations.",
      "Record profit beating expectations should push the stock up. Answer: positive"),
@@ -47,56 +49,49 @@ DEMOS = [
      "A headquarters relocation has no clear effect on the stock. Answer: neutral"),
 ]
 
-_tok = _model = _device = None
-
-
-def _build_messages(text):
-    msgs = [{"role": "system", "content": INSTR}]
-    for q, a in DEMOS:
-        msgs.append({"role": "user", "content": q})
-        msgs.append({"role": "assistant", "content": a})
-    msgs.append({"role": "user", "content": text})
-    return msgs
+_tok = _model = None
 
 
 def setup():
-    global _tok, _model, _device
-    _device = "cuda" if torch.cuda.is_available() else "cpu"
-    _tok = AutoTokenizer.from_pretrained(BASE)
-    if _tok.pad_token is None:
-        _tok.pad_token = _tok.eos_token
-    _model = AutoModelForCausalLM.from_pretrained(
-        BASE, torch_dtype=torch.bfloat16).to(_device).eval()
+    global _tok, _model
+    ff.set_seed()
+    _tok, _model = ff.load_causal()
 
 
 def _parse(out_text):
     m = re.findall(r"answer\s*:\s*(positive|negative|neutral|bullish|bearish)", out_text.lower())
-    if not m:
-        for w in reversed(out_text.lower().split()):
-            w = w.strip(".,!:'\"")
-            if w in ("positive", "negative", "neutral", "bullish", "bearish"):
-                m = [w]
-                break
-    if not m:
-        return "neutral"
-    return {"bullish": "positive", "bearish": "negative"}.get(m[-1], m[-1])
+    if m:
+        return {"bullish": "positive", "bearish": "negative"}.get(m[-1], m[-1])
+    return ff.parse_label(out_text, "last")
+
+
+def _prompt(text):
+    return ff.chat_prompt(_tok, text, system=INSTR, history=DEMOS)
+
+
+def _infer(texts):
+    sample = not (N_PATHS == 1 and ff.decoding() == "greedy")
+    outs = ff.generate(_tok, _model, [_prompt(t) for t in texts], max_new_tokens=MAX_NEW,
+                       do_sample=sample, temperature=TEMPERATURE, top_p=0.95,
+                       num_return_sequences=N_PATHS)
+    preds = []
+    for i in range(len(texts)):
+        votes = [_parse(o) for o in outs[i * N_PATHS:(i + 1) * N_PATHS]]
+        preds.append(collections.Counter(votes).most_common(1)[0][0])
+    return preds
 
 
 def predict(text):
     if _model is None:
         setup()
-    prompt = _tok.apply_chat_template(_build_messages(text), tokenize=False,
-                                      add_generation_prompt=True)
-    enc = _tok(prompt, return_tensors="pt").to(_device)
-    with torch.no_grad():
-        out = _model.generate(
-            **enc, do_sample=True, temperature=TEMPERATURE, top_p=0.95,
-            max_new_tokens=120, num_return_sequences=N_PATHS,
-            pad_token_id=_tok.pad_token_id)
-    gen = out[:, enc["input_ids"].shape[1]:]
-    votes = [_parse(_tok.decode(g, skip_special_tokens=True)) for g in gen]
-    return collections.Counter(votes).most_common(1)[0][0]
+    return _infer([text])[0]
 
 
-def predict_batch(texts):
-    return [predict(t) for t in texts]
+def predict_batch(texts, batch_size=4):
+    """batch_size prompts x N_PATHS sequences per generate() call."""
+    if _model is None:
+        setup()
+    out = []
+    for chunk in ff.chunks(texts, batch_size or 4):
+        out.extend(_infer(chunk))
+    return out
