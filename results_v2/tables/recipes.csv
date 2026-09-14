@@ -1,0 +1,13 @@
+method,klass,tier,base,precision,recipe,lora_r,lora_alpha,lora_targets,epochs,bs,grad_accum,lr,max_length,prompt_style,synthetic,context_k,select_best
+clustering_icl,frozen,prompt-opt,Llama-3.1-8B,bf16,,,,,,,,,,,,,
+six_part_prompt,frozen,prompt-opt,Llama-3.1-8B,bf16,,,,,,,,,,,,,
+llama_rag,frozen,prompt-opt,Llama-3.1-8B,bf16,,,,,,,,,,,,,
+untuned_base,frozen,baseline,Llama-3.1-8B,bf16,,,,,,,,,,,,,
+instruct_fingpt,adapted,prompt-opt,Llama-3.1-8B,bf16,gen,16.0,32.0,"q_proj,k_proj,v_proj,o_proj",2.0,8.0,1.0,0.0001,160.0,,,,False
+fingpt,adapted,pe-tuning,Llama-3.1-8B,int4,gen,16.0,32.0,"q_proj,k_proj,v_proj,o_proj",2.0,8.0,1.0,0.0001,160.0,,,,False
+i_rag_rl,adapted,pe-tuning,Llama-3.1-8B,bf16,gen,16.0,32.0,"q_proj,k_proj,v_proj,o_proj",2.0,8.0,1.0,0.0001,512.0,,,3.0,False
+finllama,adapted,pe-tuning,Llama-3.1-8B,bf16,seqcls,8.0,16.0,"q_proj,v_proj",5.0,4.0,4.0,0.0002,512.0,prefix,,,True
+luo_gong_sft,adapted,head-tuning,Llama-3.1-8B,bf16,logit,16.0,32.0,"q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",3.0,4.0,4.0,0.0002,512.0,,,,True
+luo_gong_classhead,adapted,head-tuning,Llama-3.1-8B,bf16,seqcls,16.0,32.0,"q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",3.0,4.0,4.0,0.0001,512.0,prefix,,,True
+biofinbert,adapted,head-tuning,Llama-3.1-8B,bf16,seqcls,16.0,32.0,"q_proj,k_proj,v_proj,o_proj",2.0,8.0,1.0,0.0001,128.0,raw,,,True
+finbert_lc,adapted,head-tuning,Llama-3.1-8B,bf16,seqcls,16.0,32.0,"q_proj,k_proj,v_proj,o_proj",2.0,8.0,1.0,0.0001,128.0,raw,2000.0,,True
