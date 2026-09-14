@@ -2,6 +2,8 @@ method,klass,tier,base,precision,recipe,lora_r,lora_alpha,lora_targets,epochs,bs
 clustering_icl,frozen,prompt-opt,Llama-3.1-8B,bf16,,,,,,,,,,,,,
 six_part_prompt,frozen,prompt-opt,Llama-3.1-8B,bf16,,,,,,,,,,,,,
 llama_rag,frozen,prompt-opt,Llama-3.1-8B,bf16,,,,,,,,,,,,,
+palm_cot,frozen,inference,Llama-3.1-8B,bf16,,,,,,,,,,,,,
+had,frozen,inference,Llama-3.1-8B,bf16,,,,,,,,,,,,,
 untuned_base,frozen,baseline,Llama-3.1-8B,bf16,,,,,,,,,,,,,
 instruct_fingpt,adapted,prompt-opt,Llama-3.1-8B,bf16,gen,16.0,32.0,"q_proj,k_proj,v_proj,o_proj",2.0,8.0,1.0,0.0001,160.0,,,,False
 fingpt,adapted,pe-tuning,Llama-3.1-8B,int4,gen,16.0,32.0,"q_proj,k_proj,v_proj,o_proj",2.0,8.0,1.0,0.0001,160.0,,,,False
