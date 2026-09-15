@@ -1,0 +1,19 @@
+=== 03_backbone/had_qwen  method=had branch=replicate/had file=carc/method.py klass=frozen  Mon Sep 14 08:34:16 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.91it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.91it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.88it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.96it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.94it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[had_qwen]  macro-F1=0.7501 (95% CI 0.7323-0.7666)  acc=0.7463  MCC=0.6130  n=2503  (5916s)
+  per-source macro-F1: {'biopharma_dive': 0.543, 'financial_phrasebank': 0.869, 'fiqa_2018': 0.571, 'sentfin_1_0': 0.828, 'tfns': 0.687}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/had_qwen/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.92it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.95it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.98it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[had_qwen]  latency p50=12746.88ms p95=14872.38ms p99=15266.06ms  tokens/q prompt=1204 gen=529.9 calls=6.0
+  throughput b1: 0.08 q/s (batched)
+  throughput b8: 0.41 q/s (batched)
+  throughput b32: 1.25 q/s (batched)
+  inference cost/query=$0.00524  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/had_qwen/production.json
+=== done 03_backbone/had_qwen Mon Sep 14 17:41:02 UTC 2026

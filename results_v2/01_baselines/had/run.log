@@ -1,0 +1,19 @@
+=== 01_baselines/had  method=had branch=replicate/had file=carc/method.py klass=frozen  Mon Sep 14 07:12:56 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.56it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.65it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.75it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.70it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[had]  macro-F1=0.7149 (95% CI 0.6970-0.7324)  acc=0.7311  MCC=0.5532  n=2503  (6533s)
+  per-source macro-F1: {'biopharma_dive': 0.553, 'financial_phrasebank': 0.675, 'fiqa_2018': 0.509, 'sentfin_1_0': 0.733, 'tfns': 0.716}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/01_baselines/had/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.61it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.69it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.65it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.37it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.05it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[had]  latency p50=13071.87ms p95=16052.99ms p99=16176.99ms  tokens/q prompt=1304 gen=502.5 calls=6.0
+  throughput b1: 0.08 q/s (batched)
+  throughput b8: 0.39 q/s (batched)
+  throughput b32: 1.08 q/s (batched)
+  inference cost/query=$0.00531  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/01_baselines/had/production.json
+=== done 01_baselines/had Mon Sep 14 16:36:41 UTC 2026

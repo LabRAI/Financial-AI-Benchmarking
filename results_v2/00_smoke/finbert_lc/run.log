@@ -1,0 +1,63 @@
+=== 00_smoke/finbert_lc  method=finbert_lc branch=replicate/finbert-lc file=carc/method.py klass=adapted  Mon Sep 14 00:18:59 UTC 2026
+--- training -> /workspace/ffscratch/ffwork/checkpoints/00_smoke/finbert_lc
+[train_lora] config: {
+ "recipe": "seqcls",
+ "base": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "train": "data/merged/merged.train.jsonl",
+ "val": "data/merged/merged.val.jsonl",
+ "out": "/workspace/ffscratch/ffwork/checkpoints/00_smoke/finbert_lc",
+ "seed": 42,
+ "epochs": 2,
+ "bs": 4,
+ "grad_accum": 1,
+ "lr": 0.0001,
+ "weight_decay": 0.0,
+ "warmup_ratio": 0.03,
+ "scheduler": "cosine",
+ "max_length": 128,
+ "lora_r": 16,
+ "lora_alpha": 32,
+ "lora_dropout": 0.05,
+ "lora_targets": "q_proj,k_proj,v_proj,o_proj",
+ "full": false,
+ "precision": "bf16",
+ "prompt_style": "raw",
+ "synthetic": 2000,
+ "context_k": 0,
+ "max_steps": 4,
+ "max_train": 64,
+ "eval_each_epoch": true,
+ "select_best": true,
+ "name": "finbert_lc"
+}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Some weights of LlamaForSequenceClassification were not initialized from the model checkpoint at HuggingFaceTB/SmolLM2-135M-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+trainable params: 1,844,928 || all params: 136,361,664 || trainable%: 1.3530
+  0%|          | 0/4 [00:00<?, ?it/s]`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+ 25%|██▌       | 1/4 [00:01<00:04,  1.48s/it] 50%|█████     | 2/4 [00:01<00:01,  1.36it/s] 75%|███████▌  | 3/4 [00:01<00:00,  2.01it/s]100%|██████████| 4/4 [00:02<00:00,  2.52it/s]
+  0%|          | 0/1 [00:00<?, ?it/s][A                                             
+                                     [A{'eval_loss': 0.69659423828125, 'eval_macro_f1': 0.2716049382716049, 'eval_accuracy': 0.6875, 'eval_runtime': 0.2939, 'eval_samples_per_second': 54.449, 'eval_steps_per_second': 3.403, 'epoch': 0.19}
+100%|██████████| 4/4 [00:02<00:00,  2.52it/s]
+100%|██████████| 1/1 [00:00<00:00, 20.90it/s][A
+                                             [A                                             {'train_runtime': 2.8572, 'train_samples_per_second': 5.6, 'train_steps_per_second': 1.4, 'train_loss': 1.827423095703125, 'epoch': 0.19}
+100%|██████████| 4/4 [00:02<00:00,  2.52it/s]100%|██████████| 4/4 [00:02<00:00,  1.40it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 287.89it/s]
+[train_lora] done in 0.001 GPU-h -> /workspace/ffscratch/ffwork/checkpoints/00_smoke/finbert_lc  eval={'eval_loss': 0.69659423828125, 'eval_macro_f1': 0.2716049382716049, 'eval_accuracy': 0.6875, 'eval_runtime': 0.2772, 'eval_samples_per_second': 57.722, 'eval_steps_per_second': 3.608, 'epoch': 0.19047619047619047}
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Some weights of LlamaForSequenceClassification were not initialized from the model checkpoint at HuggingFaceTB/SmolLM2-135M-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[finbert_lc]  macro-F1=0.2411 (95% CI 0.1905-0.2821)  acc=0.5667  MCC=0.0000  n=30  (0s)
+  per-source macro-F1: {'biopharma_dive': 0.241}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/00_smoke/finbert_lc/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Some weights of LlamaForSequenceClassification were not initialized from the model checkpoint at HuggingFaceTB/SmolLM2-135M-Instruct and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[finbert_lc]  latency p50=39.45ms p95=41.35ms p99=44.97ms  tokens/q prompt=35 gen=0.0 calls=1.0
+  throughput b1: 25.15 q/s (batched)
+  throughput b8: 116.91 q/s (batched)
+  inference cost/query=$1.66e-05  training cost=$0.00134 (0.001 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/00_smoke/finbert_lc/production.json
+=== done 00_smoke/finbert_lc Mon Sep 14 00:20:45 UTC 2026

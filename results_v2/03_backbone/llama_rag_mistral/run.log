@@ -1,0 +1,27 @@
+=== 03_backbone/llama_rag_mistral  method=llama_rag branch=replicate/llama-rag file=method.py klass=frozen  Mon Sep 14 18:44:41 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.49it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.47it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.52it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.51it/s]
+[llama_rag_mistral]  macro-F1=0.7347 (95% CI 0.7175-0.7519)  acc=0.7291  MCC=0.6089  n=2503  (103s)
+  per-source macro-F1: {'biopharma_dive': 0.521, 'financial_phrasebank': 0.854, 'fiqa_2018': 0.623, 'sentfin_1_0': 0.793, 'tfns': 0.677}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/llama_rag_mistral/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  2.15it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  2.02it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.83it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.89it/s]
+=== 03_backbone/llama_rag_mistral  method=llama_rag branch=replicate/llama-rag file=method.py klass=frozen  Mon Sep 14 19:32:03 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  2.16it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.96it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.97it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.98it/s]
+[llama_rag_mistral]  macro-F1=0.7347 (95% CI 0.7175-0.7519)  acc=0.7291  MCC=0.6089  n=2503  (102s)
+  per-source macro-F1: {'biopharma_dive': 0.521, 'financial_phrasebank': 0.854, 'fiqa_2018': 0.623, 'sentfin_1_0': 0.793, 'tfns': 0.677}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/llama_rag_mistral/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.54it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.51it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.53it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  1.53it/s]
+[llama_rag_mistral]  latency p50=112.74ms p95=145.79ms p99=176.04ms  tokens/q prompt=310 gen=2.5 calls=1.0
+  throughput b1: 8.85 q/s (batched)
+  throughput b8: 16.60 q/s (batched)
+  throughput b32: 13.59 q/s (batched)
+  inference cost/query=$4.77e-05  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/llama_rag_mistral/production.json
+=== done 03_backbone/llama_rag_mistral Mon Sep 14 19:40:12 UTC 2026

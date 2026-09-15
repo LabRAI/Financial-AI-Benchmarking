@@ -1,0 +1,14 @@
+=== 00_smoke/clustering_icl  method=clustering_icl branch=replicate/clustering-icl file=method.py klass=frozen  Mon Sep 14 00:20:45 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+[clustering_icl]  macro-F1=0.2745 (95% CI 0.2316-0.4342)  acc=0.7000  MCC=0.0000  n=30  (1s)
+  per-source macro-F1: {'biopharma_dive': 0.275}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/00_smoke/clustering_icl/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+[clustering_icl]  latency p50=116.98ms p95=120.84ms p99=123.13ms  tokens/q prompt=277 gen=4.2 calls=1.0
+  throughput b1: 9.44 q/s (batched)
+  throughput b8: 44.25 q/s (batched)
+  inference cost/query=$4.34e-05  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/00_smoke/clustering_icl/production.json
+=== done 00_smoke/clustering_icl Mon Sep 14 00:22:36 UTC 2026

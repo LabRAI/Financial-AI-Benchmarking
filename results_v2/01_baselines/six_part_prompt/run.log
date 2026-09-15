@@ -1,0 +1,19 @@
+=== 01_baselines/six_part_prompt  method=six_part_prompt branch=replicate/six-part-prompt file=carc/method.py klass=frozen  Mon Sep 14 00:36:43 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.33it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.48it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.51it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.69it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.60it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[six_part_prompt]  macro-F1=0.6512 (95% CI 0.6316-0.6709)  acc=0.6488  MCC=0.4974  n=2503  (1454s)
+  per-source macro-F1: {'biopharma_dive': 0.54, 'financial_phrasebank': 0.77, 'fiqa_2018': 0.561, 'sentfin_1_0': 0.711, 'tfns': 0.579}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/01_baselines/six_part_prompt/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.60it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.69it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.65it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.38it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.05it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[six_part_prompt]  latency p50=6463.31ms p95=6506.59ms p99=7041.71ms  tokens/q prompt=315 gen=250.3 calls=1.0
+  throughput b1: 0.16 q/s (batched)
+  throughput b8: 0.94 q/s (batched)
+  throughput b32: 2.21 q/s (batched)
+  inference cost/query=$0.00265  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/01_baselines/six_part_prompt/production.json
+=== done 01_baselines/six_part_prompt Mon Sep 14 04:46:01 UTC 2026

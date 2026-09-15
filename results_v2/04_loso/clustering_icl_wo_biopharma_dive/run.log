@@ -1,0 +1,9 @@
+=== 04_loso/clustering_icl_wo_biopharma_dive  method=clustering_icl branch=replicate/clustering-icl file=method.py klass=frozen  Mon Sep 14 17:35:13 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.57it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.66it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.60it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  2.30it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.99it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[clustering_icl_wo_biopharma_dive]  macro-F1=0.7161 (95% CI 0.6967-0.7335)  acc=0.7115  MCC=0.5846  n=2503  (91s)
+  per-source macro-F1: {'biopharma_dive': 0.587, 'financial_phrasebank': 0.807, 'fiqa_2018': 0.62, 'sentfin_1_0': 0.747, 'tfns': 0.654}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/04_loso/clustering_icl_wo_biopharma_dive/quality.json + predictions.jsonl
+=== done 04_loso/clustering_icl_wo_biopharma_dive Mon Sep 14 17:37:30 UTC 2026

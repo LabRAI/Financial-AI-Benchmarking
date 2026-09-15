@@ -1,0 +1,19 @@
+=== 03_backbone/llama_rag_qwen  method=llama_rag branch=replicate/llama-rag file=method.py klass=frozen  Mon Sep 14 08:29:31 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.65it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.61it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.20it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.23it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.37it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[llama_rag_qwen]  macro-F1=0.7501 (95% CI 0.7325-0.7668)  acc=0.7455  MCC=0.6243  n=2503  (79s)
+  per-source macro-F1: {'biopharma_dive': 0.522, 'financial_phrasebank': 0.905, 'fiqa_2018': 0.574, 'sentfin_1_0': 0.808, 'tfns': 0.7}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/llama_rag_qwen/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.96it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.96it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.86it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.88it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[llama_rag_qwen]  latency p50=69.50ms p95=98.62ms p99=196.02ms  tokens/q prompt=288 gen=2.0 calls=1.0
+  throughput b1: 13.70 q/s (batched)
+  throughput b8: 21.83 q/s (batched)
+  throughput b32: 16.44 q/s (batched)
+  inference cost/query=$3.1e-05  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/llama_rag_qwen/production.json
+=== done 03_backbone/llama_rag_qwen Mon Sep 14 08:35:34 UTC 2026

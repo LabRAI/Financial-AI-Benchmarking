@@ -1,0 +1,9 @@
+=== 04_loso/clustering_icl_wo_fiqa_2018  method=clustering_icl branch=replicate/clustering-icl file=method.py klass=frozen  Mon Sep 14 14:21:02 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.62it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.65it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.53it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  2.22it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.94it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[clustering_icl_wo_fiqa_2018]  macro-F1=0.6836 (95% CI 0.6637-0.7006)  acc=0.6788  MCC=0.5542  n=2503  (97s)
+  per-source macro-F1: {'biopharma_dive': 0.608, 'financial_phrasebank': 0.856, 'fiqa_2018': 0.623, 'sentfin_1_0': 0.714, 'tfns': 0.602}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/04_loso/clustering_icl_wo_fiqa_2018/quality.json + predictions.jsonl
+=== done 04_loso/clustering_icl_wo_fiqa_2018 Mon Sep 14 14:23:26 UTC 2026

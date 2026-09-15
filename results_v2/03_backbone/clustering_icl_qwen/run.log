@@ -1,0 +1,19 @@
+=== 03_backbone/clustering_icl_qwen  method=clustering_icl branch=replicate/clustering-icl file=method.py klass=frozen  Mon Sep 14 08:27:55 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.86it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.43s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.89s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  2.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.85s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[clustering_icl_qwen]  macro-F1=0.8060 (95% CI 0.7901-0.8210)  acc=0.8102  MCC=0.6997  n=2503  (72s)
+  per-source macro-F1: {'biopharma_dive': 0.57, 'financial_phrasebank': 0.878, 'fiqa_2018': 0.529, 'sentfin_1_0': 0.851, 'tfns': 0.785}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/clustering_icl_qwen/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.98it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.96it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.86it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[clustering_icl_qwen]  latency p50=60.37ms p95=63.92ms p99=73.23ms  tokens/q prompt=374 gen=2.0 calls=1.0
+  throughput b1: 16.21 q/s (batched)
+  throughput b8: 29.08 q/s (batched)
+  throughput b32: 28.35 q/s (batched)
+  inference cost/query=$2.55e-05  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/clustering_icl_qwen/production.json
+=== done 03_backbone/clustering_icl_qwen Mon Sep 14 08:33:30 UTC 2026

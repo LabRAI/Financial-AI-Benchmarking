@@ -312,7 +312,7 @@
   "tier": "prompt-opt",
   "recipe": null,
   "test_file": "data/merged/merged.test.jsonl",
-  "eval_wall_seconds": 103.49518990516663,
+  "eval_wall_seconds": 101.86039972305298,
   "token_stats": {
     "queries": 2503,
     "prompt_tokens_total": 630187,
@@ -332,9 +332,9 @@
     "knobs": {}
   },
   "run_meta": {
-    "timestamp": "2026-09-14T18:47:13",
+    "timestamp": "2026-09-14T19:34:33",
     "hostname": "21670b6a02f0",
-    "git_commit": "345e79a",
+    "git_commit": "c03086f",
     "slurm_job_id": null,
     "ff_env": {
       "FF_BASE_QWEN": "Qwen/Qwen2.5-7B-Instruct",

@@ -1,0 +1,17 @@
+=== 03_backbone/palm_cot_qwen  method=palm_cot branch=replicate/palm-cot file=carc/method.py klass=frozen  Mon Sep 14 08:33:31 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.30it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.36it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.37it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.36it/s]
+[palm_cot_qwen]  macro-F1=0.7512 (95% CI 0.7333-0.7676)  acc=0.7467  MCC=0.6158  n=2503  (1317s)
+  per-source macro-F1: {'biopharma_dive': 0.554, 'financial_phrasebank': 0.905, 'fiqa_2018': 0.62, 'sentfin_1_0': 0.791, 'tfns': 0.7}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/palm_cot_qwen/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.97it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.98it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  2.01it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.99it/s]
+[palm_cot_qwen]  latency p50=785.77ms p95=1416.02ms p99=1820.63ms  tokens/q prompt=2659 gen=165.6 calls=8.0
+  throughput b1: 1.16 q/s (batched)
+  throughput b8: 2.09 q/s (batched)
+  throughput b32: 1.64 q/s (batched)
+  inference cost/query=$0.000358  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/palm_cot_qwen/production.json
+=== done 03_backbone/palm_cot_qwen Mon Sep 14 09:34:17 UTC 2026

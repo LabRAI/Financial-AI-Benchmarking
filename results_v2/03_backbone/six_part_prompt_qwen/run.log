@@ -1,0 +1,19 @@
+=== 03_backbone/six_part_prompt_qwen  method=six_part_prompt branch=replicate/six-part-prompt file=carc/method.py klass=frozen  Mon Sep 14 08:29:16 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.46it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.42it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.35it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.42it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[six_part_prompt_qwen]  macro-F1=0.6974 (95% CI 0.6797-0.7154)  acc=0.6936  MCC=0.5592  n=2503  (1266s)
+  per-source macro-F1: {'biopharma_dive': 0.483, 'financial_phrasebank': 0.841, 'fiqa_2018': 0.556, 'sentfin_1_0': 0.738, 'tfns': 0.649}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/six_part_prompt_qwen/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.96it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.96it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.91it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.97it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[six_part_prompt_qwen]  latency p50=5288.60ms p95=6130.89ms p99=6189.00ms  tokens/q prompt=294 gen=220.7 calls=1.0
+  throughput b1: 0.19 q/s (batched)
+  throughput b8: 1.01 q/s (batched)
+  throughput b32: 2.82 q/s (batched)
+  inference cost/query=$0.0022  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/six_part_prompt_qwen/production.json
+=== done 03_backbone/six_part_prompt_qwen Mon Sep 14 11:58:42 UTC 2026

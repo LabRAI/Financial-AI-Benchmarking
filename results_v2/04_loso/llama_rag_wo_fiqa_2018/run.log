@@ -1,0 +1,9 @@
+=== 04_loso/llama_rag_wo_fiqa_2018  method=llama_rag branch=replicate/llama-rag file=method.py klass=frozen  Mon Sep 14 14:23:27 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.15it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.89it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.86it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.68it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.34it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[llama_rag_wo_fiqa_2018]  macro-F1=0.7334 (95% CI 0.7159-0.7494)  acc=0.7283  MCC=0.5932  n=2503  (89s)
+  per-source macro-F1: {'biopharma_dive': 0.537, 'financial_phrasebank': 0.892, 'fiqa_2018': 0.601, 'sentfin_1_0': 0.778, 'tfns': 0.674}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/04_loso/llama_rag_wo_fiqa_2018/quality.json + predictions.jsonl
+=== done 04_loso/llama_rag_wo_fiqa_2018 Mon Sep 14 14:25:37 UTC 2026

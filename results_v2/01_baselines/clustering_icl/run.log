@@ -1,0 +1,19 @@
+=== 01_baselines/clustering_icl  method=clustering_icl branch=replicate/clustering-icl file=method.py klass=frozen  Mon Sep 14 00:36:43 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.59it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.67it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.03it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[clustering_icl]  macro-F1=0.7175 (95% CI 0.6991-0.7355)  acc=0.7123  MCC=0.5855  n=2503  (88s)
+  per-source macro-F1: {'biopharma_dive': 0.596, 'financial_phrasebank': 0.82, 'fiqa_2018': 0.591, 'sentfin_1_0': 0.758, 'tfns': 0.655}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/01_baselines/clustering_icl/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.51it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.61it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.58it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.72it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[clustering_icl]  latency p50=62.97ms p95=137.99ms p99=162.64ms  tokens/q prompt=379 gen=1.5 calls=1.0
+  throughput b1: 13.38 q/s (batched)
+  throughput b8: 22.22 q/s (batched)
+  throughput b32: 23.89 q/s (batched)
+  inference cost/query=$3.15e-05  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/01_baselines/clustering_icl/production.json
+=== done 01_baselines/clustering_icl Mon Sep 14 00:43:12 UTC 2026

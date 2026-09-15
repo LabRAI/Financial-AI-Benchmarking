@@ -1,0 +1,17 @@
+=== 03_backbone/untuned_base_qwen  method=untuned_base branch=replicate/llama2-luo-gong file=method_base.py klass=frozen  Mon Sep 14 08:35:36 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.74it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.74it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.58it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.72it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.70it/s]
+[untuned_base_qwen]  macro-F1=0.7241 (95% CI 0.7050-0.7423)  acc=0.7447  MCC=0.5836  n=2503  (33s)
+  per-source macro-F1: {'biopharma_dive': 0.546, 'financial_phrasebank': 0.89, 'fiqa_2018': 0.419, 'sentfin_1_0': 0.757, 'tfns': 0.696}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/untuned_base_qwen/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.99it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.98it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.94it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.97it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.97it/s]
+[untuned_base_qwen]  latency p50=25.69ms p95=26.80ms p99=34.74ms  tokens/q prompt=153 gen=0.0 calls=1.0
+  throughput b1: 38.40 q/s (batched)
+  throughput b8: 63.31 q/s (batched)
+  throughput b32: 49.98 q/s (batched)
+  inference cost/query=$1.09e-05  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/03_backbone/untuned_base_qwen/production.json
+=== done 03_backbone/untuned_base_qwen Mon Sep 14 08:38:23 UTC 2026

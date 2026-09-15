@@ -1,0 +1,14 @@
+=== 00_smoke/had  method=had branch=replicate/had file=carc/method.py klass=frozen  Mon Sep 14 00:22:36 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+[had]  macro-F1=0.2500 (95% CI 0.1429-0.3333)  acc=0.3333  MCC=0.0000  n=30  (33s)
+  per-source macro-F1: {'biopharma_dive': 0.25}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/00_smoke/had/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+[had]  latency p50=5965.47ms p95=6179.10ms p99=6287.89ms  tokens/q prompt=687 gen=260.1 calls=3.0
+  throughput b1: 0.17 q/s (batched)
+  throughput b8: 0.92 q/s (batched)
+  inference cost/query=$0.00248  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/00_smoke/had/production.json
+=== done 00_smoke/had Mon Sep 14 00:36:43 UTC 2026

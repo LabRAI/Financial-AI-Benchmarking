@@ -1,0 +1,19 @@
+=== 01_baselines/llama_rag  method=llama_rag branch=replicate/llama-rag file=method.py klass=frozen  Mon Sep 14 00:36:43 UTC 2026
+--- evaluate
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.22it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:01,  1.97it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.97it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.56it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[llama_rag]  macro-F1=0.7332 (95% CI 0.7151-0.7494)  acc=0.7283  MCC=0.5927  n=2503  (89s)
+  per-source macro-F1: {'biopharma_dive': 0.537, 'financial_phrasebank': 0.892, 'fiqa_2018': 0.599, 'sentfin_1_0': 0.78, 'tfns': 0.673}
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/01_baselines/llama_rag/quality.json + predictions.jsonl
+--- production
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.61it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.68it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.65it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.37it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.05it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[llama_rag]  latency p50=73.84ms p95=109.83ms p99=202.34ms  tokens/q prompt=301 gen=1.0 calls=1.0
+  throughput b1: 12.67 q/s (batched)
+  throughput b8: 20.05 q/s (batched)
+  throughput b32: 15.25 q/s (batched)
+  inference cost/query=$3.41e-05  training cost=$0 (0.000 GPU-h)
+  wrote /workspace/Financial-AI-Benchmarking/results_v2/01_baselines/llama_rag/production.json
+=== done 01_baselines/llama_rag Mon Sep 14 00:43:21 UTC 2026
