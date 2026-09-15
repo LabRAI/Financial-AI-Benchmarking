@@ -1,0 +1,87 @@
+{
+  "method": "palm_cot_mistral",
+  "klass": "frozen",
+  "tier": "inference",
+  "latency": {
+    "p50_ms": 1293.3418155880645,
+    "p95_ms": 2895.800256344955,
+    "p99_ms": 3328.881101440638,
+    "mean_ms": 1455.2771804309386,
+    "n_samples": 1440,
+    "batch_size": 1,
+    "reps": 3,
+    "warmup": 20
+  },
+  "throughput": {
+    "queries_per_sec": 1.049422229286948,
+    "n_queries": 500,
+    "batched": true,
+    "best_batch_size": 8
+  },
+  "throughput_by_batch": {
+    "b1": {
+      "queries_per_sec": 0.6872319081894196,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 1
+    },
+    "b8": {
+      "queries_per_sec": 1.049422229286948,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 8
+    },
+    "b32": {
+      "queries_per_sec": 0.888507024599015,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 32
+    }
+  },
+  "tokens": {
+    "queries": 1500,
+    "prompt_tokens_total": 3671520,
+    "generated_tokens_total": 341248,
+    "model_calls_total": 12000,
+    "prompt_tokens_per_query": 2447.68,
+    "generated_tokens_per_query": 227.49866666666668,
+    "model_calls_per_query": 8.0
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.5,
+    "gpus": 1,
+    "inference_cost_per_query_usd": 0.0006063654918462244,
+    "gpu_seconds_per_query": 1.4552771804309386,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0,
+    "training_meta": null
+  },
+  "config": {
+    "base": "mistralai/Mistral-7B-Instruct-v0.3",
+    "precision": "bf16",
+    "ckpt": null,
+    "seed": 42,
+    "test_file": "data/merged/merged.test.jsonl",
+    "n": 500
+  },
+  "run_meta": {
+    "timestamp": "2026-09-15T08:21:25",
+    "hostname": "21670b6a02f0",
+    "git_commit": "eb8ffa8",
+    "slurm_job_id": null,
+    "ff_env": {
+      "FF_DECODING": "greedy",
+      "FF_SEED": "42",
+      "FF_MAX_NEW": "120",
+      "FF_PRECISION": "bf16",
+      "FF_BASE": "mistralai/Mistral-7B-Instruct-v0.3",
+      "FF_GPUS": "1"
+    },
+    "torch": "2.7.1+cu118",
+    "transformers": "4.57.6",
+    "cuda": "11.8",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_count": 1,
+    "peft": "0.20.0"
+  }
+}
