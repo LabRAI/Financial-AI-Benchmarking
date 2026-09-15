@@ -1,0 +1,21 @@
+\begin{tabular}{llrrrrr}
+\toprule
+method & precision & macro\_f1 & p50\_ms & qps\_b1 & qps\_b32 & cost\_per\_query \\
+\midrule
+clustering\_icl & bf16 & 0.718 & 62.969 & 13.377 & 23.886 & 0.000 \\
+clustering\_icl & int4 & 0.680 & 89.762 & 9.226 & 14.894 & 0.000 \\
+clustering\_icl & int8 & 0.712 & 248.691 & 2.410 & 7.475 & 0.000 \\
+finbert\_lc & bf16 & 0.894 & 43.549 & 22.905 & 146.336 & 0.000 \\
+finbert\_lc & int4 & 0.895 & 64.782 & 15.545 & 137.298 & 0.000 \\
+finbert\_lc & int8 & 0.896 & 156.397 & 6.430 & 98.071 & 0.000 \\
+finllama & bf16 & 0.889 & 33.922 & 29.430 & 95.980 & 0.000 \\
+finllama & int4 & 0.887 & 55.173 & 18.094 & 92.006 & 0.000 \\
+finllama & int8 & 0.894 & 149.856 & 6.677 & 68.540 & 0.000 \\
+instruct\_fingpt & bf16 & 0.898 & 84.562 & 11.833 & 53.922 & 0.000 \\
+instruct\_fingpt & int4 & 0.898 & 125.978 & 7.928 & 50.918 & 0.000 \\
+instruct\_fingpt & int8 & 0.897 & 282.149 & 3.532 & 37.157 & 0.000 \\
+untuned\_base & bf16 & 0.740 & 27.171 & 36.650 & 53.576 & 0.000 \\
+untuned\_base & int4 & 0.743 & 51.068 & 19.580 & 51.926 & 0.000 \\
+untuned\_base & int8 & 0.738 & 143.898 & 6.949 & 40.091 & 0.000 \\
+\bottomrule
+\end{tabular}
