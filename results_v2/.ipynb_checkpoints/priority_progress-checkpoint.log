@@ -1,0 +1,10 @@
+  --- manifest 01_baselines ---
+[09-14 00:36:43] START 01_baselines/clustering_icl (gpu 0)
+[09-14 00:36:43] START 01_baselines/six_part_prompt (gpu 1)
+[09-14 00:36:43] START 01_baselines/llama_rag (gpu 2)
+[09-14 00:36:43] START 01_baselines/palm_cot (gpu 3)
+[09-14 00:36:43] START 01_baselines/had (gpu 4)
+[09-14 00:36:43] START 01_baselines/untuned_base (gpu 5)
+[09-14 00:39:38] START 01_baselines/instruct_fingpt (gpu 5)
+[09-14 00:43:13] START 01_baselines/fingpt (gpu 0)
+[09-14 00:43:23] START 01_baselines/i_rag_rl (gpu 2)

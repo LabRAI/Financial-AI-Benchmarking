@@ -1,0 +1,33 @@
+--- /workspace/ffscratch/ffwork/methods/palm_cot.py.before_path_batching	2026-09-15 07:04:11.000000000 +0000
++++ /workspace/ffscratch/ffwork/methods/palm_cot.py	2026-09-15 07:04:11.000000000 +0000
+@@ -71,15 +71,21 @@
+ 
+ def _infer(texts):
+     sample = not (N_PATHS == 1 and ff.decoding() == "greedy")
+-    outs = ff.generate(_tok, _model, [_prompt(t) for t in texts], max_new_tokens=MAX_NEW,
+-                       do_sample=sample, temperature=TEMPERATURE, top_p=0.95,
+-                       num_return_sequences=N_PATHS)
+-    preds = []
+-    for i in range(len(texts)):
+-        votes = [_parse(o) for o in outs[i * N_PATHS:(i + 1) * N_PATHS]]
+-        preds.append(collections.Counter(votes).most_common(1)[0][0])
+-    return preds
+-
++    prompts = [_prompt(t) for t in texts]
++    cap = ff.env("PALM_COT_MAX_SEQS_PER_CALL", 128, int)
++    paths_per_call = max(1, min(N_PATHS, cap // max(1, len(texts))))
++    votes = [[] for _ in texts]
++    for start in range(0, N_PATHS, paths_per_call):
++        n_paths = min(paths_per_call, N_PATHS - start)
++        outs = ff.generate(
++            _tok, _model, prompts, max_new_tokens=MAX_NEW,
++            do_sample=sample, temperature=TEMPERATURE, top_p=0.95,
++            num_return_sequences=n_paths,
++        )
++        for i in range(len(texts)):
++            begin = i * n_paths
++            votes[i].extend(_parse(o) for o in outs[begin:begin + n_paths])
++    return [collections.Counter(v).most_common(1)[0][0] for v in votes]
+ 
+ def predict(text):
+     if _model is None:
