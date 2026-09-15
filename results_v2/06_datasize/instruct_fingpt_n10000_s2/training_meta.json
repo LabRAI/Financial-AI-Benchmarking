@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-09-15T09:37:42",
+  "timestamp": "2026-09-15T15:14:05",
   "hostname": "21670b6a02f0",
-  "git_commit": "554fdd4",
+  "git_commit": "95c7b1d",
   "slurm_job_id": null,
   "ff_env": {
     "FF_BASE_QWEN": "Qwen/Qwen2.5-7B-Instruct",
@@ -21,8 +21,7 @@
     "FF_PROD_N": "500",
     "FF_SLURM_PARTITION": "gpu",
     "FF_TEST": "data/merged/merged.test.jsonl",
-    "FF_PRECISION": "bf16",
-    "FF_BASE": "mistralai/Mistral-7B-Instruct-v0.3",
+    "FF_BASE": "meta-llama/Llama-3.1-8B-Instruct",
     "FF_SCRATCH": "/workspace/ffscratch",
     "FF_TRAIN_POOL": "data/splits/n10000_s2/train.jsonl",
     "FF_BASE_MISTRAL": "mistralai/Mistral-7B-Instruct-v0.3",
@@ -47,9 +46,9 @@
   "gpu": "NVIDIA A100-SXM4-80GB",
   "gpu_count": 1,
   "peft": "0.20.0",
-  "gpu_hours": 0.18389348791705237,
-  "wall_seconds": 681.0687336921692,
-  "base": "mistralai/Mistral-7B-Instruct-v0.3",
+  "gpu_hours": 0.22311312119166057,
+  "wall_seconds": 828.4627737998962,
+  "base": "meta-llama/Llama-3.1-8B-Instruct",
   "recipe": "gen",
   "full_finetune": false,
   "seed": 2,
@@ -59,7 +58,7 @@
   "precision": "bf16",
   "config": {
     "recipe": "gen",
-    "base": "mistralai/Mistral-7B-Instruct-v0.3",
+    "base": "meta-llama/Llama-3.1-8B-Instruct",
     "train": "data/splits/n10000_s2/train.jsonl",
     "val": "data/splits/n10000_s2/val.jsonl",
     "out": "/workspace/ffscratch/ffwork/checkpoints/06_datasize/instruct_fingpt_n10000_s2",
@@ -88,10 +87,10 @@
     "name": "instruct_fingpt"
   },
   "final_eval": {
-    "eval_loss": 0.2038407325744629,
-    "eval_runtime": 18.6335,
-    "eval_samples_per_second": 133.469,
-    "eval_steps_per_second": 8.372,
+    "eval_loss": 0.18549293279647827,
+    "eval_runtime": 24.3668,
+    "eval_samples_per_second": 102.065,
+    "eval_steps_per_second": 6.402,
     "epoch": 2.0
   }
 }

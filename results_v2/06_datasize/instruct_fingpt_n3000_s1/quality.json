@@ -1,112 +1,112 @@
 {
   "n": 2503,
-  "accuracy": 0.8717538953256093,
-  "macro_f1": 0.8661323063246528,
-  "macro_f1_present_classes": 0.8661323063246528,
-  "weighted_f1": 0.8714849870104144,
-  "mcc": 0.7899213346591244,
+  "accuracy": 0.8733519776268478,
+  "macro_f1": 0.8677258910902129,
+  "macro_f1_present_classes": 0.8677258910902129,
+  "weighted_f1": 0.8730194370968873,
+  "mcc": 0.7923475702922637,
   "per_class": {
     "negative": {
-      "precision": 0.8863636363636364,
-      "recall": 0.8411764705882353,
-      "f1": 0.8631790744466801,
+      "precision": 0.8840579710144928,
+      "recall": 0.8372549019607843,
+      "f1": 0.8600201409869084,
       "support": 510
     },
     "neutral": {
-      "precision": 0.873779113448535,
-      "recall": 0.9029503105590062,
-      "f1": 0.8881252386407026,
+      "precision": 0.8696947133283693,
+      "recall": 0.906832298136646,
+      "f1": 0.8878753325731661,
       "support": 1288
     },
     "positive": {
-      "precision": 0.8575581395348837,
-      "recall": 0.8368794326241135,
-      "f1": 0.8470926058865758,
+      "precision": 0.8729689807976366,
+      "recall": 0.8382978723404255,
+      "f1": 0.8552821997105644,
       "support": 705
     }
   },
   "gold_neutral_share": 0.5145825009988014,
-  "pred_neutral_share": 0.5317618857371155,
-  "hedge_rate": 0.1382716049382716,
+  "pred_neutral_share": 0.536556132640831,
+  "hedge_rate": 0.1440329218106996,
   "confusion_matrix": [
     [
-      429,
-      69,
-      12
+      427,
+      74,
+      9
     ],
     [
-      39,
-      1163,
-      86
+      43,
+      1168,
+      77
     ],
     [
-      16,
-      99,
-      590
+      13,
+      101,
+      591
     ]
   ],
   "bootstrap": {
-    "macro_f1_mean": 0.8657272535207557,
-    "ci95_low": 0.8515425788875197,
-    "ci95_high": 0.8792630184645376,
+    "macro_f1_mean": 0.8673579583043896,
+    "ci95_low": 0.8533920526358041,
+    "ci95_high": 0.8803573788067821,
     "n_resamples": 1000
   },
   "per_source": {
     "biopharma_dive": {
       "n": 184,
-      "accuracy": 0.5869565217391305,
-      "macro_f1": 0.5270473652545603,
-      "macro_f1_present_classes": 0.5270473652545603,
-      "weighted_f1": 0.5873553419183551,
-      "mcc": 0.2606717978216624,
+      "accuracy": 0.6086956521739131,
+      "macro_f1": 0.5267868963732834,
+      "macro_f1_present_classes": 0.5267868963732834,
+      "weighted_f1": 0.6015956507275451,
+      "mcc": 0.2754900837927952,
       "per_class": {
         "negative": {
-          "precision": 0.45454545454545453,
-          "recall": 0.4166666666666667,
-          "f1": 0.43478260869565216,
+          "precision": 0.4090909090909091,
+          "recall": 0.375,
+          "f1": 0.391304347826087,
           "support": 24
         },
         "neutral": {
-          "precision": 0.6822429906542056,
-          "recall": 0.6759259259259259,
-          "f1": 0.6790697674418604,
+          "precision": 0.6722689075630253,
+          "recall": 0.7407407407407407,
+          "f1": 0.7048458149779736,
           "support": 108
         },
         "positive": {
-          "precision": 0.45454545454545453,
-          "recall": 0.4807692307692308,
-          "f1": 0.4672897196261682,
+          "precision": 0.5348837209302325,
+          "recall": 0.4423076923076923,
+          "f1": 0.4842105263157895,
           "support": 52
         }
       },
       "gold_neutral_share": 0.5869565217391305,
-      "pred_neutral_share": 0.5815217391304348,
-      "hedge_rate": 0.4473684210526316,
+      "pred_neutral_share": 0.6467391304347826,
+      "hedge_rate": 0.5131578947368421,
       "confusion_matrix": [
         [
-          10,
-          10,
-          4
+          9,
+          13,
+          2
         ],
         [
-          9,
-          73,
-          26
+          10,
+          80,
+          18
         ],
         [
           3,
-          24,
-          25
+          26,
+          23
         ]
       ]
     },
     "financial_phrasebank": {
       "n": 228,
-      "accuracy": 0.9824561403508771,
-      "macro_f1": 0.9792808938317245,
-      "macro_f1_present_classes": 0.9792808938317245,
-      "weighted_f1": 0.9824436024428963,
-      "mcc": 0.9675459158733579,
+      "accuracy": 0.9912280701754386,
+      "macro_f1": 0.9875013262889055,
+      "macro_f1_present_classes": 0.9875013262889055,
+      "weighted_f1": 0.9911999238513998,
+      "mcc": 0.9837946153775841,
       "per_class": {
         "negative": {
           "precision": 1.0,
@@ -115,21 +115,21 @@
           "support": 31
         },
         "neutral": {
-          "precision": 0.9858156028368794,
-          "recall": 0.9928571428571429,
-          "f1": 0.9893238434163701,
+          "precision": 0.9929078014184397,
+          "recall": 1.0,
+          "f1": 0.99644128113879,
           "support": 140
         },
         "positive": {
-          "precision": 0.9649122807017544,
-          "recall": 0.9649122807017544,
-          "f1": 0.9649122807017544,
+          "precision": 0.9824561403508771,
+          "recall": 0.9824561403508771,
+          "f1": 0.9824561403508771,
           "support": 57
         }
       },
       "gold_neutral_share": 0.6140350877192983,
       "pred_neutral_share": 0.618421052631579,
-      "hedge_rate": 0.022727272727272728,
+      "hedge_rate": 0.011363636363636364,
       "confusion_matrix": [
         [
           30,
@@ -138,23 +138,23 @@
         ],
         [
           0,
-          139,
-          1
+          140,
+          0
         ],
         [
           0,
-          2,
-          55
+          1,
+          56
         ]
       ]
     },
     "fiqa_2018": {
       "n": 114,
-      "accuracy": 0.7105263157894737,
-      "macro_f1": 0.5824526335934676,
-      "macro_f1_present_classes": 0.5824526335934676,
-      "weighted_f1": 0.7886785083149322,
-      "mcc": 0.5782678166514884,
+      "accuracy": 0.7280701754385965,
+      "macro_f1": 0.5919229574401988,
+      "macro_f1_present_classes": 0.5919229574401988,
+      "weighted_f1": 0.8013292784617649,
+      "mcc": 0.5934667741441211,
       "per_class": {
         "negative": {
           "precision": 0.8857142857142857,
@@ -163,21 +163,21 @@
           "support": 39
         },
         "neutral": {
-          "precision": 0.06896551724137931,
+          "precision": 0.07407407407407407,
           "recall": 1.0,
-          "f1": 0.12903225806451613,
+          "f1": 0.13793103448275862,
           "support": 2
         },
         "positive": {
-          "precision": 0.96,
-          "recall": 0.6575342465753424,
-          "f1": 0.7804878048780488,
+          "precision": 0.9615384615384616,
+          "recall": 0.684931506849315,
+          "f1": 0.8,
           "support": 73
         }
       },
       "gold_neutral_share": 0.017543859649122806,
-      "pred_neutral_share": 0.2543859649122807,
-      "hedge_rate": 0.24107142857142858,
+      "pred_neutral_share": 0.23684210526315788,
+      "hedge_rate": 0.22321428571428573,
       "confusion_matrix": [
         [
           31,
@@ -191,121 +191,121 @@
         ],
         [
           4,
-          21,
-          48
+          19,
+          50
         ]
       ]
     },
     "sentfin_1_0": {
       "n": 786,
-      "accuracy": 0.8994910941475827,
-      "macro_f1": 0.9002698981152233,
-      "macro_f1_present_classes": 0.9002698981152233,
-      "weighted_f1": 0.9001912272768062,
-      "mcc": 0.8504326651531953,
+      "accuracy": 0.8918575063613231,
+      "macro_f1": 0.8924822774445138,
+      "macro_f1_present_classes": 0.8924822774445138,
+      "weighted_f1": 0.8928333125007382,
+      "mcc": 0.8394644406335937,
       "per_class": {
         "negative": {
-          "precision": 0.9495412844036697,
-          "recall": 0.8734177215189873,
-          "f1": 0.9098901098901099,
+          "precision": 0.95260663507109,
+          "recall": 0.8481012658227848,
+          "f1": 0.8973214285714286,
           "support": 237
         },
         "neutral": {
-          "precision": 0.8294314381270903,
-          "recall": 0.9323308270676691,
-          "f1": 0.8778761061946903,
+          "precision": 0.8092105263157895,
+          "recall": 0.924812030075188,
+          "f1": 0.8631578947368421,
           "support": 266
         },
         "positive": {
-          "precision": 0.9368029739776952,
-          "recall": 0.8904593639575972,
-          "f1": 0.9130434782608695,
+          "precision": 0.9372693726937269,
+          "recall": 0.8975265017667845,
+          "f1": 0.9169675090252708,
           "support": 283
         }
       },
       "gold_neutral_share": 0.3384223918575064,
-      "pred_neutral_share": 0.38040712468193383,
-      "hedge_rate": 0.09807692307692308,
+      "pred_neutral_share": 0.38676844783715014,
+      "hedge_rate": 0.11153846153846154,
       "confusion_matrix": [
         [
-          207,
-          25,
-          5
+          201,
+          32,
+          4
         ],
         [
-          6,
-          248,
-          12
+          7,
+          246,
+          13
         ],
         [
-          5,
+          3,
           26,
-          252
+          254
         ]
       ]
     },
     "tfns": {
       "n": 1191,
-      "accuracy": 0.8916876574307305,
-      "macro_f1": 0.868928661867657,
-      "macro_f1_present_classes": 0.868928661867657,
-      "weighted_f1": 0.8922091457876357,
-      "mcc": 0.7932757151293839,
+      "accuracy": 0.8933669185558354,
+      "macro_f1": 0.8726277636348088,
+      "macro_f1_present_classes": 0.8726277636348088,
+      "weighted_f1": 0.8939716089777522,
+      "mcc": 0.7970808196362841,
       "per_class": {
         "negative": {
-          "precision": 0.8435754189944135,
-          "recall": 0.8435754189944135,
-          "f1": 0.8435754189944135,
+          "precision": 0.8432432432432433,
+          "recall": 0.8715083798882681,
+          "f1": 0.8571428571428571,
           "support": 179
         },
         "neutral": {
-          "precision": 0.928476821192053,
-          "recall": 0.9080310880829016,
-          "f1": 0.9181401440733464,
+          "precision": 0.9308510638297872,
+          "recall": 0.9067357512953368,
+          "f1": 0.9186351706036745,
           "support": 772
         },
         "positive": {
-          "precision": 0.8171206225680934,
-          "recall": 0.875,
-          "f1": 0.8450704225352113,
+          "precision": 0.8188976377952756,
+          "recall": 0.8666666666666667,
+          "f1": 0.8421052631578947,
           "support": 240
         }
       },
       "gold_neutral_share": 0.6481947942905122,
-      "pred_neutral_share": 0.6339210747271201,
-      "hedge_rate": 0.1288782816229117,
+      "pred_neutral_share": 0.6314021830394626,
+      "hedge_rate": 0.12410501193317422,
       "confusion_matrix": [
         [
-          151,
-          28,
+          156,
+          23,
           0
         ],
         [
-          24,
-          701,
-          47
+          26,
+          700,
+          46
         ],
         [
-          4,
-          26,
-          210
+          3,
+          29,
+          208
         ]
       ]
     }
   },
   "per_source_macro_f1": {
-    "biopharma_dive": 0.5270473652545603,
-    "financial_phrasebank": 0.9792808938317245,
-    "fiqa_2018": 0.5824526335934676,
-    "sentfin_1_0": 0.9002698981152233,
-    "tfns": 0.868928661867657
+    "biopharma_dive": 0.5267868963732834,
+    "financial_phrasebank": 0.9875013262889055,
+    "fiqa_2018": 0.5919229574401988,
+    "sentfin_1_0": 0.8924822774445138,
+    "tfns": 0.8726277636348088
   },
   "per_source_weighted_f1": {
-    "biopharma_dive": 0.5873553419183551,
-    "financial_phrasebank": 0.9824436024428963,
-    "fiqa_2018": 0.7886785083149322,
-    "sentfin_1_0": 0.9001912272768062,
-    "tfns": 0.8922091457876357
+    "biopharma_dive": 0.6015956507275451,
+    "financial_phrasebank": 0.9911999238513998,
+    "fiqa_2018": 0.8013292784617649,
+    "sentfin_1_0": 0.8928333125007382,
+    "tfns": 0.8939716089777522
   },
   "method": "instruct_fingpt_n3000_s1",
   "klass": "adapted",
@@ -326,33 +326,31 @@
     "select_best": false
   },
   "test_file": "data/merged/merged.test.jsonl",
-  "eval_wall_seconds": 27.155254125595093,
+  "eval_wall_seconds": 31.7725191116333,
   "token_stats": {
     "queries": 2503,
-    "prompt_tokens_total": 142815,
+    "prompt_tokens_total": 206703,
     "generated_tokens_total": 2503,
     "model_calls_total": 2503,
-    "prompt_tokens_per_query": 57.05753096284459,
+    "prompt_tokens_per_query": 82.58210147822612,
     "generated_tokens_per_query": 1.0,
     "model_calls_per_query": 1.0
   },
   "config": {
-    "base": "mistralai/Mistral-7B-Instruct-v0.3",
+    "base": "meta-llama/Llama-3.1-8B-Instruct",
     "ckpt": "/workspace/ffscratch/ffwork/checkpoints/06_datasize/instruct_fingpt_n3000_s1",
     "seed": 1,
     "precision": "bf16",
     "decoding": "greedy",
     "train_pool": "data/splits/n3000_s1/train.jsonl",
     "knobs": {
-      "FF_MAX_NEW": "120",
-      "PALM_COT_PATHS": "8",
-      "PALM_COT_TEMP": "0.7"
+      "FF_MAX_NEW": "120"
     }
   },
   "run_meta": {
-    "timestamp": "2026-09-15T09:27:55",
+    "timestamp": "2026-09-15T15:02:28",
     "hostname": "21670b6a02f0",
-    "git_commit": "554fdd4",
+    "git_commit": "95c7b1d",
     "slurm_job_id": null,
     "ff_env": {
       "FF_BASE_QWEN": "Qwen/Qwen2.5-7B-Instruct",
@@ -372,8 +370,7 @@
       "FF_PROD_N": "500",
       "FF_SLURM_PARTITION": "gpu",
       "FF_TEST": "data/merged/merged.test.jsonl",
-      "FF_PRECISION": "bf16",
-      "FF_BASE": "mistralai/Mistral-7B-Instruct-v0.3",
+      "FF_BASE": "meta-llama/Llama-3.1-8B-Instruct",
       "FF_SCRATCH": "/workspace/ffscratch",
       "FF_TRAIN_POOL": "data/splits/n3000_s1/train.jsonl",
       "FF_BASE_MISTRAL": "mistralai/Mistral-7B-Instruct-v0.3",
@@ -399,9 +396,9 @@
     "gpu_count": 1,
     "peft": "0.20.0",
     "training_meta": {
-      "timestamp": "2026-09-15T09:27:00",
+      "timestamp": "2026-09-15T15:01:27",
       "hostname": "21670b6a02f0",
-      "git_commit": "554fdd4",
+      "git_commit": "95c7b1d",
       "slurm_job_id": null,
       "ff_env": {
         "FF_BASE_QWEN": "Qwen/Qwen2.5-7B-Instruct",
@@ -421,8 +418,7 @@
         "FF_PROD_N": "500",
         "FF_SLURM_PARTITION": "gpu",
         "FF_TEST": "data/merged/merged.test.jsonl",
-        "FF_PRECISION": "bf16",
-        "FF_BASE": "mistralai/Mistral-7B-Instruct-v0.3",
+        "FF_BASE": "meta-llama/Llama-3.1-8B-Instruct",
         "FF_SCRATCH": "/workspace/ffscratch",
         "FF_TRAIN_POOL": "data/splits/n3000_s1/train.jsonl",
         "FF_BASE_MISTRAL": "mistralai/Mistral-7B-Instruct-v0.3",
@@ -447,9 +443,9 @@
       "gpu": "NVIDIA A100-SXM4-80GB",
       "gpu_count": 1,
       "peft": "0.20.0",
-      "gpu_hours": 0.06159331407811906,
-      "wall_seconds": 240.46505069732666,
-      "base": "mistralai/Mistral-7B-Instruct-v0.3",
+      "gpu_hours": 0.07622398270501031,
+      "wall_seconds": 299.1821804046631,
+      "base": "meta-llama/Llama-3.1-8B-Instruct",
       "recipe": "gen",
       "full_finetune": false,
       "seed": 1,
@@ -459,7 +455,7 @@
       "precision": "bf16",
       "config": {
         "recipe": "gen",
-        "base": "mistralai/Mistral-7B-Instruct-v0.3",
+        "base": "meta-llama/Llama-3.1-8B-Instruct",
         "train": "data/splits/n3000_s1/train.jsonl",
         "val": "data/splits/n3000_s1/val.jsonl",
         "out": "/workspace/ffscratch/ffwork/checkpoints/06_datasize/instruct_fingpt_n3000_s1",
@@ -488,10 +484,10 @@
         "name": "instruct_fingpt"
       },
       "final_eval": {
-        "eval_loss": 0.23475870490074158,
-        "eval_runtime": 18.3097,
-        "eval_samples_per_second": 135.829,
-        "eval_steps_per_second": 8.52,
+        "eval_loss": 0.19317670166492462,
+        "eval_runtime": 24.2221,
+        "eval_samples_per_second": 102.675,
+        "eval_steps_per_second": 6.44,
         "epoch": 2.0
       }
     }
