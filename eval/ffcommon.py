@@ -143,8 +143,12 @@ def _dtype(p):
 
 def load_kwargs(p=None, device_map="auto"):
     """from_pretrained kwargs for the requested precision."""
+    import os
     import torch
     p = p or precision()
+    device_map = os.environ.get("FF_DEVICE_MAP", device_map)
+    if torch.cuda.is_available() and device_map == "auto" and int(os.environ.get("FF_GPUS", "1")) > 1:
+        device_map = "balanced"
     if p in ("int8", "int4") and not torch.cuda.is_available():
         print(f"[ffcommon] {p} needs CUDA (bitsandbytes); falling back to fp32 on CPU")
         p = "fp32"
