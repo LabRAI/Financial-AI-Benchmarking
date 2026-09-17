@@ -1,0 +1,382 @@
+{
+  "n": 2503,
+  "accuracy": 0.39232920495405516,
+  "macro_f1": 0.36124032074663454,
+  "macro_f1_present_classes": 0.36124032074663454,
+  "weighted_f1": 0.32281235929932917,
+  "mcc": 0.19743008468394507,
+  "per_class": {
+    "negative": {
+      "precision": 0.5657370517928287,
+      "recall": 0.2784313725490196,
+      "f1": 0.3731931668856767,
+      "support": 510
+    },
+    "neutral": {
+      "precision": 0.5607142857142857,
+      "recall": 0.12189440993788819,
+      "f1": 0.2002551020408163,
+      "support": 1288
+    },
+    "positive": {
+      "precision": 0.34634888438133876,
+      "recall": 0.9687943262411347,
+      "f1": 0.5102726933134105,
+      "support": 705
+    }
+  },
+  "gold_neutral_share": 0.5145825009988014,
+  "pred_neutral_share": 0.11186576108669596,
+  "hedge_rate": 0.10123456790123457,
+  "confusion_matrix": [
+    [
+      142,
+      110,
+      258
+    ],
+    [
+      100,
+      157,
+      1031
+    ],
+    [
+      9,
+      13,
+      683
+    ]
+  ],
+  "bootstrap": {
+    "macro_f1_mean": 0.3613279866640379,
+    "ci95_low": 0.34306950806234554,
+    "ci95_high": 0.3809048312943695,
+    "n_resamples": 1000
+  },
+  "per_source": {
+    "biopharma_dive": {
+      "n": 184,
+      "accuracy": 0.3804347826086957,
+      "macro_f1": 0.31038717380180797,
+      "macro_f1_present_classes": 0.31038717380180797,
+      "weighted_f1": 0.3150850210235152,
+      "mcc": 0.17058364563306044,
+      "per_class": {
+        "negative": {
+          "precision": 0.3333333333333333,
+          "recall": 0.125,
+          "f1": 0.18181818181818182,
+          "support": 24
+        },
+        "neutral": {
+          "precision": 0.7727272727272727,
+          "recall": 0.1574074074074074,
+          "f1": 0.26153846153846155,
+          "support": 108
+        },
+        "positive": {
+          "precision": 0.32679738562091504,
+          "recall": 0.9615384615384616,
+          "f1": 0.4878048780487805,
+          "support": 52
+        }
+      },
+      "gold_neutral_share": 0.5869565217391305,
+      "pred_neutral_share": 0.11956521739130435,
+      "hedge_rate": 0.06578947368421052,
+      "confusion_matrix": [
+        [
+          3,
+          5,
+          16
+        ],
+        [
+          4,
+          17,
+          87
+        ],
+        [
+          2,
+          0,
+          50
+        ]
+      ]
+    },
+    "financial_phrasebank": {
+      "n": 228,
+      "accuracy": 0.37719298245614036,
+      "macro_f1": 0.42768564613698906,
+      "macro_f1_present_classes": 0.42768564613698906,
+      "weighted_f1": 0.3185766250243147,
+      "mcc": 0.23231275039916616,
+      "per_class": {
+        "negative": {
+          "precision": 0.9375,
+          "recall": 0.4838709677419355,
+          "f1": 0.6382978723404256,
+          "support": 31
+        },
+        "neutral": {
+          "precision": 0.64,
+          "recall": 0.11428571428571428,
+          "f1": 0.19393939393939394,
+          "support": 140
+        },
+        "positive": {
+          "precision": 0.29411764705882354,
+          "recall": 0.9649122807017544,
+          "f1": 0.45081967213114754,
+          "support": 57
+        }
+      },
+      "gold_neutral_share": 0.6140350877192983,
+      "pred_neutral_share": 0.10964912280701754,
+      "hedge_rate": 0.10227272727272728,
+      "confusion_matrix": [
+        [
+          15,
+          7,
+          9
+        ],
+        [
+          1,
+          16,
+          123
+        ],
+        [
+          0,
+          2,
+          55
+        ]
+      ]
+    },
+    "fiqa_2018": {
+      "n": 114,
+      "accuracy": 0.6754385964912281,
+      "macro_f1": 0.45173073917799655,
+      "macro_f1_present_classes": 0.45173073917799655,
+      "weighted_f1": 0.6684401756853455,
+      "mcc": 0.3419198185056477,
+      "per_class": {
+        "negative": {
+          "precision": 0.7333333333333333,
+          "recall": 0.28205128205128205,
+          "f1": 0.4074074074074074,
+          "support": 39
+        },
+        "neutral": {
+          "precision": 0.07142857142857142,
+          "recall": 0.5,
+          "f1": 0.125,
+          "support": 2
+        },
+        "positive": {
+          "precision": 0.7647058823529411,
+          "recall": 0.8904109589041096,
+          "f1": 0.8227848101265823,
+          "support": 73
+        }
+      },
+      "gold_neutral_share": 0.017543859649122806,
+      "pred_neutral_share": 0.12280701754385964,
+      "hedge_rate": 0.11607142857142858,
+      "confusion_matrix": [
+        [
+          11,
+          9,
+          19
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          4,
+          65
+        ]
+      ]
+    },
+    "sentfin_1_0": {
+      "n": 786,
+      "accuracy": 0.4631043256997455,
+      "macro_f1": 0.37924410715946594,
+      "macro_f1_present_classes": 0.37924410715946594,
+      "weighted_f1": 0.3860288220503596,
+      "mcc": 0.23321380962949584,
+      "per_class": {
+        "negative": {
+          "precision": 0.8448275862068966,
+          "recall": 0.20675105485232068,
+          "f1": 0.33220338983050846,
+          "support": 237
+        },
+        "neutral": {
+          "precision": 0.36082474226804123,
+          "recall": 0.13157894736842105,
+          "f1": 0.1928374655647383,
+          "support": 266
+        },
+        "positive": {
+          "precision": 0.4437400950871632,
+          "recall": 0.9893992932862191,
+          "f1": 0.612691466083151,
+          "support": 283
+        }
+      },
+      "gold_neutral_share": 0.3384223918575064,
+      "pred_neutral_share": 0.12340966921119594,
+      "hedge_rate": 0.11923076923076924,
+      "confusion_matrix": [
+        [
+          49,
+          60,
+          128
+        ],
+        [
+          8,
+          35,
+          223
+        ],
+        [
+          1,
+          2,
+          280
+        ]
+      ]
+    },
+    "tfns": {
+      "n": 1191,
+      "accuracy": 0.3232577665827036,
+      "macro_f1": 0.3285081214914853,
+      "macro_f1_present_classes": 0.3285081214914853,
+      "weighted_f1": 0.2667855213646844,
+      "mcc": 0.18598801682107824,
+      "per_class": {
+        "negative": {
+          "precision": 0.41830065359477125,
+          "recall": 0.3575418994413408,
+          "f1": 0.3855421686746988,
+          "support": 179
+        },
+        "neutral": {
+          "precision": 0.7213114754098361,
+          "recall": 0.11398963730569948,
+          "f1": 0.19686800894854586,
+          "support": 772
+        },
+        "positive": {
+          "precision": 0.25436681222707425,
+          "recall": 0.9708333333333333,
+          "f1": 0.4031141868512111,
+          "support": 240
+        }
+      },
+      "gold_neutral_share": 0.6481947942905122,
+      "pred_neutral_share": 0.10243492863140219,
+      "hedge_rate": 0.081145584725537,
+      "confusion_matrix": [
+        [
+          64,
+          29,
+          86
+        ],
+        [
+          87,
+          88,
+          597
+        ],
+        [
+          2,
+          5,
+          233
+        ]
+      ]
+    }
+  },
+  "per_source_macro_f1": {
+    "biopharma_dive": 0.31038717380180797,
+    "financial_phrasebank": 0.42768564613698906,
+    "fiqa_2018": 0.45173073917799655,
+    "sentfin_1_0": 0.37924410715946594,
+    "tfns": 0.3285081214914853
+  },
+  "per_source_weighted_f1": {
+    "biopharma_dive": 0.3150850210235152,
+    "financial_phrasebank": 0.3185766250243147,
+    "fiqa_2018": 0.6684401756853455,
+    "sentfin_1_0": 0.3860288220503596,
+    "tfns": 0.2667855213646844
+  },
+  "method": "had_1b",
+  "klass": "frozen",
+  "tier": "inference",
+  "recipe": null,
+  "test_file": "data/merged/merged.test.jsonl",
+  "eval_wall_seconds": 3701.247639656067,
+  "token_stats": {
+    "queries": 2503,
+    "prompt_tokens_total": 3394399,
+    "generated_tokens_total": 1533906,
+    "model_calls_total": 15018,
+    "prompt_tokens_per_query": 1356.1322413104274,
+    "generated_tokens_per_query": 612.827007590891,
+    "model_calls_per_query": 6.0
+  },
+  "config": {
+    "base": "meta-llama/Llama-3.2-1B-Instruct",
+    "ckpt": null,
+    "seed": 42,
+    "precision": "bf16",
+    "decoding": "greedy",
+    "train_pool": "data/merged/merged.train.jsonl",
+    "knobs": {}
+  },
+  "run_meta": {
+    "timestamp": "2026-09-16T08:06:33",
+    "hostname": "be31959874a3",
+    "git_commit": "2ea08ab",
+    "slurm_job_id": null,
+    "ff_env": {
+      "FF_BASE_QWEN": "Qwen/Qwen2.5-7B-Instruct",
+      "FF_DECODING": "greedy",
+      "FF_BASE_1B": "meta-llama/Llama-3.2-1B-Instruct",
+      "FF_SEED": "42",
+      "FF_SLURM_ACCOUNT": "vsharan_1861",
+      "FF_DEVICE_MAP": "auto",
+      "FF_BASE_3B": "meta-llama/Llama-3.2-3B-Instruct",
+      "FF_GPU_COST": "1.50",
+      "FF_RESULTS": "/workspace/Financial-AI-Benchmarking/results_v2",
+      "FF_BATCH_SIZES": "1,8,32",
+      "FF_METHOD_FILE": "/workspace/ffscratch/ffwork/methods_scale05_onegpu/had.py",
+      "FF_TRAIN": "data/merged/merged.train.jsonl",
+      "FF_CONDA_ENV": "finfrontier",
+      "FF_VAL": "data/merged/merged.val.jsonl",
+      "FF_PROD_N": "500",
+      "FF_SLURM_PARTITION": "gpu",
+      "FF_TEST": "data/merged/merged.test.jsonl",
+      "FF_BASE": "meta-llama/Llama-3.2-1B-Instruct",
+      "FF_SCRATCH": "/workspace/ffscratch",
+      "FF_TRAIN_POOL": "data/merged/merged.train.jsonl",
+      "FF_BASE_MISTRAL": "mistralai/Mistral-7B-Instruct-v0.3",
+      "FF_BASE_70B": "meta-llama/Llama-3.1-70B-Instruct",
+      "FF_SBATCH_EXTRA": "",
+      "FF_REPO": "/workspace/Financial-AI-Benchmarking",
+      "FF_BASE_8B": "meta-llama/Llama-3.1-8B-Instruct",
+      "FF_WORK": "/workspace/ffscratch/ffwork",
+      "FF_SLURM_GRES1": "gpu:a100:1",
+      "FF_SUBSET": "/workspace/Financial-AI-Benchmarking/data_subset_800.jsonl",
+      "FF_SLURM_GRES2": "gpu:a100:2",
+      "FF_NO_CONDA": "1",
+      "FF_GPUS": "1",
+      "FF_HF_HOME": "/root/hf_cache",
+      "FF_SMOKE_BASE": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    },
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "cuda": "12.8",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_count": 1,
+    "peft": "0.21.0",
+    "training_meta": null
+  }
+}

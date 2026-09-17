@@ -1,0 +1,114 @@
+{
+  "method": "clustering_icl_1b",
+  "klass": "frozen",
+  "tier": "prompt-opt",
+  "latency": {
+    "p50_ms": 67.22104549407959,
+    "p95_ms": 67.7585193887353,
+    "p99_ms": 69.21007912606001,
+    "mean_ms": 67.31409215523551,
+    "n_samples": 1440,
+    "batch_size": 1,
+    "reps": 3,
+    "warmup": 20
+  },
+  "throughput": {
+    "queries_per_sec": 103.57164650726165,
+    "n_queries": 500,
+    "batched": true,
+    "best_batch_size": 32
+  },
+  "throughput_by_batch": {
+    "b1": {
+      "queries_per_sec": 14.886302009521772,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 1
+    },
+    "b8": {
+      "queries_per_sec": 62.16517912474733,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 8
+    },
+    "b32": {
+      "queries_per_sec": 103.57164650726165,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 32
+    }
+  },
+  "tokens": {
+    "queries": 1500,
+    "prompt_tokens_total": 567762,
+    "generated_tokens_total": 7500,
+    "model_calls_total": 1500,
+    "prompt_tokens_per_query": 378.508,
+    "generated_tokens_per_query": 5.0,
+    "model_calls_per_query": 1.0
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.5,
+    "gpus": 1,
+    "inference_cost_per_query_usd": 2.8047538398014798e-05,
+    "gpu_seconds_per_query": 0.06731409215523551,
+    "training_gpu_hours": 0.0,
+    "training_cost_usd": 0.0,
+    "training_meta": null
+  },
+  "config": {
+    "base": "meta-llama/Llama-3.2-1B-Instruct",
+    "precision": "bf16",
+    "ckpt": null,
+    "seed": 42,
+    "test_file": "data/merged/merged.test.jsonl",
+    "n": 500
+  },
+  "run_meta": {
+    "timestamp": "2026-09-16T07:59:37",
+    "hostname": "be31959874a3",
+    "git_commit": "2ea08ab",
+    "slurm_job_id": null,
+    "ff_env": {
+      "FF_BASE_QWEN": "Qwen/Qwen2.5-7B-Instruct",
+      "FF_DECODING": "greedy",
+      "FF_BASE_1B": "meta-llama/Llama-3.2-1B-Instruct",
+      "FF_SEED": "42",
+      "FF_SLURM_ACCOUNT": "vsharan_1861",
+      "FF_DEVICE_MAP": "auto",
+      "FF_BASE_3B": "meta-llama/Llama-3.2-3B-Instruct",
+      "FF_GPU_COST": "1.50",
+      "FF_RESULTS": "/workspace/Financial-AI-Benchmarking/results_v2",
+      "FF_BATCH_SIZES": "1,8,32",
+      "FF_METHOD_FILE": "/workspace/ffscratch/ffwork/methods_scale05_onegpu/clustering_icl.py",
+      "FF_TRAIN": "data/merged/merged.train.jsonl",
+      "FF_CONDA_ENV": "finfrontier",
+      "FF_VAL": "data/merged/merged.val.jsonl",
+      "FF_PROD_N": "500",
+      "FF_SLURM_PARTITION": "gpu",
+      "FF_TEST": "data/merged/merged.test.jsonl",
+      "FF_BASE": "meta-llama/Llama-3.2-1B-Instruct",
+      "FF_SCRATCH": "/workspace/ffscratch",
+      "FF_TRAIN_POOL": "data/merged/merged.train.jsonl",
+      "FF_BASE_MISTRAL": "mistralai/Mistral-7B-Instruct-v0.3",
+      "FF_BASE_70B": "meta-llama/Llama-3.1-70B-Instruct",
+      "FF_SBATCH_EXTRA": "",
+      "FF_REPO": "/workspace/Financial-AI-Benchmarking",
+      "FF_BASE_8B": "meta-llama/Llama-3.1-8B-Instruct",
+      "FF_WORK": "/workspace/ffscratch/ffwork",
+      "FF_SLURM_GRES1": "gpu:a100:1",
+      "FF_SUBSET": "/workspace/Financial-AI-Benchmarking/data_subset_800.jsonl",
+      "FF_SLURM_GRES2": "gpu:a100:2",
+      "FF_NO_CONDA": "1",
+      "FF_GPUS": "1",
+      "FF_HF_HOME": "/root/hf_cache",
+      "FF_SMOKE_BASE": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    },
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "cuda": "12.8",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_count": 1,
+    "peft": "0.21.0"
+  }
+}
