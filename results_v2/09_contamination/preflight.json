@@ -1,0 +1,49 @@
+{
+  "test": "/workspace/Financial-AI-Benchmarking/data/merged/merged.test.jsonl",
+  "n": 2503,
+  "dataset_counts": {
+    "biopharma_dive": 184,
+    "financial_phrasebank": 228,
+    "fiqa_2018": 114,
+    "sentfin_1_0": 786,
+    "tfns": 1191
+  },
+  "methods": {
+    "clustering_icl": {
+      "predictions": 2503,
+      "sha256": "a928e7ab27ea5bc644c9d487e595cf87c5365c050637a01bd0afa6fd8f948823",
+      "class": "frozen",
+      "base": "meta-llama/Llama-3.1-8B-Instruct"
+    },
+    "six_part_prompt": {
+      "predictions": 2503,
+      "sha256": "04f1aec9b9cdcd38013b1ff1cccf37f5f1549958f66a65bda4a9dbe8656267ea",
+      "class": "frozen",
+      "base": "meta-llama/Llama-3.1-8B-Instruct"
+    },
+    "llama_rag": {
+      "predictions": 2503,
+      "sha256": "f105253b92c8b1c629817e65577778bc066407d0aaf866d15119466a51e8fdd1",
+      "class": "frozen",
+      "base": "meta-llama/Llama-3.1-8B-Instruct"
+    },
+    "palm_cot": {
+      "predictions": 2503,
+      "sha256": "f6def547673fbc86615d8b3f3194b57f8d7b1dc1a8dfc4677a5274959502de9b",
+      "class": "frozen",
+      "base": "meta-llama/Llama-3.1-8B-Instruct"
+    },
+    "had": {
+      "predictions": 2503,
+      "sha256": "50e8a0c41174e070d3bd4f1bff2ee781a953c3750cb85eadca948309a6b52a29",
+      "class": "frozen",
+      "base": "meta-llama/Llama-3.1-8B-Instruct"
+    },
+    "untuned_base": {
+      "predictions": 2503,
+      "sha256": "efb0efebb336f17b4c3b11e6c87126b761ab3b8e2b736296db13c9610c117fc5",
+      "class": "frozen",
+      "base": "meta-llama/Llama-3.1-8B-Instruct"
+    }
+  }
+}

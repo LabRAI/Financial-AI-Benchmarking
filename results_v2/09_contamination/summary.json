@@ -1,0 +1,24 @@
+{
+  "n": 2503,
+  "k_percent": 20.0,
+  "llama_model": "meta-llama/Llama-3.1-8B-Instruct",
+  "qwen_model": "Qwen/Qwen2.5-7B-Instruct",
+  "paraphrase_prompt": "Rewrite this sentence in different words, keeping the meaning and roughly the same length. Output only the rewritten sentence.",
+  "methods": [
+    "clustering_icl",
+    "six_part_prompt",
+    "llama_rag",
+    "palm_cot",
+    "had",
+    "untuned_base"
+  ],
+  "dataset_counts": {
+    "biopharma_dive": 184,
+    "financial_phrasebank": 228,
+    "fiqa_2018": 114,
+    "sentfin_1_0": 786,
+    "tfns": 1191
+  },
+  "exact_copy_count": 1,
+  "interpretation": "Higher (less negative) Min-K score is treated as more original/member-like for AUROC. This is a relative original-vs-paraphrase diagnostic, not proof of membership."
+}
