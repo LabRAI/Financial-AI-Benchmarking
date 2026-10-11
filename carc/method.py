@@ -1,5 +1,5 @@
 """METHOD — HAD, Heterogeneous multi-Agent Discussion (Xing 2024/2025, arXiv:2401.05799).
-KLASS=frozen.  ** The paper text says "seven agents"; the method has FIVE + one summative. **
+KLASS=frozen.  Five agents plus one summative agent.
 
 Five specialised agents each analyse the text while attending to one FSA error type (irrealis
 mood, rhetoric, speaker-vs-third-party, aspect, unsaid references); a summative agent reads the

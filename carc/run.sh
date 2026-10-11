@@ -1,5 +1,5 @@
 #!/bin/bash
-# v2 (Sept 2026): this branch only carries the method file now. Train/eval/production for had
+# This branch carries only the method file. Train/eval/production for had
 # are driven from `main` by the shared runner, which pulls this file with `git show`:
 #
 #     git checkout main && git fetch --all
