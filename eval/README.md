@@ -1,43 +1,28 @@
 # Evaluation harness
 
-Two universal scripts score **any** method identically. A method is just a `.py`
-that exposes one function:
+Two scripts score any method the same way. A method is a `.py` file that exposes:
 
 ```python
 def predict(text):          # one sentence -> "negative" | "neutral" | "positive"
     ...
 ```
 
-Optional extras: `predict_batch(texts) -> [labels]` (faster, enables true
-throughput), `setup()` (one-time model load), and the metadata constants
-`NAME`, `KLASS` (`"prompt-opt"|"inference"|"tuning"`), `TRAINING_GPU_HOURS`.
+Optional: `predict_batch(texts) -> [labels]` (enables batched throughput), `setup()` (one-time
+model load), and the constants `NAME`, `KLASS`, `TRAINING_GPU_HOURS`. See
+`examples/method_biofinbert.py` for a working template.
 
-See `examples/method_biofinbert.py` for a working template — copy it to your
-branch as `method.py` and adapt the body. The unified-record → method-input
-adapter lives inside `predict`.
-
-## Run
-
-From the repo root, on your method's branch (after `git merge main` so you have
-`data/merged/`):
+`experiments/run_one.sh` calls these scripts for every benchmark run. To score a method file directly:
 
 ```bash
-# Stage 1 — quality (run anywhere)
-python eval/evaluate.py   --method method.py --name <yourmethod>
-
-# Stage 3 — production readiness (run ON the target A100, e.g. a CARC node)
-python eval/production.py --method method.py --name <yourmethod> --gpu-cost-per-hour 1.50
-
-# Aggregate everyone's results into the cost-performance frontier
-python eval/frontier.py
+python eval/evaluate.py   --method method.py --name <method>                           # quality
+python eval/production.py --method method.py --name <method> --gpu-cost-per-hour 1.50   # latency, throughput, cost
 ```
-
-Outputs land in `results/<name>/quality.json` and `results/<name>/production.json`.
 
 ## Rules that keep numbers comparable
 
-- Everyone evaluates on the **unified control** (`data/merged/merged.test.jsonl`) — never your method's original dataset (that reintroduces the confound).
-- Run `production.py` on the **same GPU model** as everyone else (a single A100 40GB on CARC) — latency/throughput are only comparable on identical hardware.
-- The timing lives in `production.py`, not in your method, so it's measured the same way for all 12.
+- Every method is evaluated on `data/merged/merged.test.jsonl`, never on its original dataset.
+- `production.py` runs on the same GPU type for every method (one A100 40GB), so latency and
+  throughput are comparable.
+- Timing is measured inside `production.py`, not inside the method, so it is identical for all methods.
 
-Requires `scikit-learn` and `numpy` (metrics); methods may need `torch`/`transformers`.
+Requires `scikit-learn` and `numpy`; methods may also need `torch` and `transformers`.

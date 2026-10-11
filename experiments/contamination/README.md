@@ -99,7 +99,7 @@ python analysis/contamination_mink.py validate \
 
 Principal outputs:
 
-- `scores.csv`: exactly the requested four columns and 2,503 rows.
+- `scores.csv`: four columns, 2,503 rows.
 - `paraphrases.jsonl`: auditable Qwen rewrites plus original text and lengths.
 - `score_details.csv`: token counts, selected K counts, deltas, and exact-copy flags.
 - `per_source.csv`: five sources plus an `ALL` row, means, deltas, and AUROC.
