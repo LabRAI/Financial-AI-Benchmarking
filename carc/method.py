@@ -2,8 +2,7 @@
 
 Same generative instruction-tuning recipe as Instruct-FinGPT, but trained AND served as
 QLoRA in 4-bit (nf4, double-quant, bf16 compute) — FinGPT's documented low-resource setting.
-That is the one controlled difference between this row and instruct_fingpt; before this change
-the two branches were byte-identical and the pair was a duplicate run, not two methods.
+That is the one controlled difference between this row and instruct_fingpt.
 The RLSP (stock-price RL) stage is a trading objective with no counterpart on the sentiment
 control set and is documented as reduced out.
 
