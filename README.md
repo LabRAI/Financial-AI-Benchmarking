@@ -6,11 +6,10 @@ Every method is scored on accuracy (macro-F1, accuracy, MCC) and on cost (latenc
 
 ## Repository Layout
 
-- `main`: shared data, pipeline, evaluation, experiment runner, analysis, and results.
-- `replicate/<method>`: one branch per method. Each holds a `method.py` exposing `predict(text)`. The runner on `main` loads it with `git show`, so you never need to check these branches out.
+Shared code sits at the top level. Each method's code sits in its own folder under `methods/`, and its entry file exposes `predict(text)`. The runner loads the file listed in `experiments/methods.tsv`.
 
 ```
-main
+.
 ├── data/
 │   ├── normalized/      # one JSONL per source, unified schema
 │   └── merged/          # combined train / val / test (JSONL + CSV)
@@ -19,6 +18,7 @@ main
 ├── experiments/         # run_one.sh, submit_all.sh, env.sh, manifests
 ├── analysis/            # collect results, build tables and figures
 ├── results_v2/          # all run outputs, summary.csv, tables/
+├── methods/             # one folder per method (see Methods)
 ├── examples/            # minimal method templates
 └── DATASHEET.md         # sources, licenses, label mapping
 ```
@@ -44,24 +44,24 @@ FPB is CC BY-NC-SA (non-commercial). See `DATASHEET.md` for every source's licen
 
 ## Methods
 
-| Method | Branch | Type | Paper |
+| Method | Folder | Type | Paper |
 |---|---|---|---|
-| Clustering-ICL | `replicate/clustering-icl` | Prompting | Wei & Liu, 2025 |
-| Six-part prompt | `replicate/six-part-prompt` | Prompting | Du et al., 2024 |
-| LLaMA-RAG | `replicate/llama-rag` | Prompting | Zhang et al., 2023b |
-| PaLM-CoT | `replicate/palm-cot` | Prompting | Deng et al., 2022 |
-| HAD | `replicate/had` | Prompting | Xing, 2025 |
-| 3-shot logit | `replicate/llama2-luo-gong` | Prompting | Luo & Gong, 2024 |
-| Instruct-FinGPT | `replicate/instruct-fingpt` | Fine-tuning | Zhang et al., 2023a |
-| FinGPT (QLoRA) | `replicate/fingpt` | Fine-tuning | Liu et al., 2023 |
-| I-RAG-RL | `replicate/i-rag-rl` | Fine-tuning | Zhao & Welsch, 2024 |
-| FinLlama | `replicate/finllama` | Fine-tuning | Iacovides et al., 2024 |
-| L&G SFT | `replicate/llama2-luo-gong` | Fine-tuning | Luo & Gong, 2024 |
-| L&G ClassHead | `replicate/llama2-luo-gong` | Fine-tuning | Luo & Gong, 2024 |
-| BioFinBERT | `replicate/biofinbert` | Fine-tuning | Aparicio et al., 2024 |
-| FinBERT-LC | `replicate/finbert-lc` | Fine-tuning | Atsiwo, 2024 |
+| Clustering-ICL | `methods/clustering-icl` | Prompting | Wei & Liu, 2025 |
+| Six-part prompt | `methods/six-part-prompt` | Prompting | Du et al., 2024 |
+| LLaMA-RAG | `methods/llama-rag` | Prompting | Zhang et al., 2023b |
+| PaLM-CoT | `methods/palm-cot` | Prompting | Deng et al., 2022 |
+| HAD | `methods/had` | Prompting | Xing, 2025 |
+| 3-shot logit | `methods/llama2-luo-gong` | Prompting | Luo & Gong, 2024 |
+| Instruct-FinGPT | `methods/instruct-fingpt` | Fine-tuning | Zhang et al., 2023a |
+| FinGPT (QLoRA) | `methods/fingpt` | Fine-tuning | Liu et al., 2023 |
+| I-RAG-RL | `methods/i-rag-rl` | Fine-tuning | Zhao & Welsch, 2024 |
+| FinLlama | `methods/finllama` | Fine-tuning | Iacovides et al., 2024 |
+| L&G SFT | `methods/llama2-luo-gong` | Fine-tuning | Luo & Gong, 2024 |
+| L&G ClassHead | `methods/llama2-luo-gong` | Fine-tuning | Luo & Gong, 2024 |
+| BioFinBERT | `methods/biofinbert` | Fine-tuning | Aparicio et al., 2024 |
+| FinBERT-LC | `methods/finbert-lc` | Fine-tuning | Atsiwo, 2024 |
 
-`experiments/methods.tsv` maps each method to its branch and file.
+`experiments/methods.tsv` maps each method to its folder and entry file.
 
 ## Experiments
 
@@ -82,8 +82,7 @@ Each run writes `predictions.jsonl`, `quality.json`, `production.json`, `run.env
 ## Getting Started
 
 ```bash
-git clone <repo-url> && cd Financial-AI-Benchmarking
-git fetch --all                          # the runner reads replicate/* branches
+cd Financial-AI-Benchmarking
 export HF_TOKEN=hf_...                   # for gated Llama / Mistral models
 # edit experiments/env.sh: SLURM account, partition, scratch path
 ```
@@ -102,4 +101,4 @@ Rebuild tables and figures from the results:
 python analysis/collect.py && python analysis/tables.py && python analysis/figures.py
 ```
 
-To add a method, copy `examples/method_dummy.py`, implement `predict(text)`, push it to a new `replicate/<name>` branch, and add a row to `experiments/methods.tsv`.
+To add a method, copy `examples/method_dummy.py`, implement `predict(text)`, put it in a new `methods/<name>/` folder, and add a row to `experiments/methods.tsv`.

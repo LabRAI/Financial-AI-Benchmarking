@@ -12,7 +12,7 @@ same protocol. Protocol (fixed; do not vary per method):
   - one-time training cost from training_meta.json in FF_CKPT (fallback: env / module const)
 
 Usage (run ON the target GPU):
-    python eval/production.py --method carc/method.py --name <method> --gpu-cost-per-hour 1.50
+    python eval/production.py --method method.py --name <method> --gpu-cost-per-hour 1.50
 Writes <out>/<name>/production.json (superset of the old schema).
 """
 import argparse

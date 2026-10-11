@@ -14,9 +14,9 @@ support), a bootstrap CI, and a provenance block (base model, seed, precision, F
 env, git commit, GPU, SLURM job id).
 
 Usage:
-    python eval/evaluate.py --method carc/method.py --name <method>
-    python eval/evaluate.py --method carc/method.py --name <method> --test data_subset_800.jsonl
-    python eval/evaluate.py --method carc/method.py --name smoke --max-examples 30
+    python eval/evaluate.py --method method.py --name <method>
+    python eval/evaluate.py --method method.py --name <method> --test data_subset_800.jsonl
+    python eval/evaluate.py --method method.py --name smoke --max-examples 30
 """
 import argparse
 import importlib.util

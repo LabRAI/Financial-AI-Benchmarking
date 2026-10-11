@@ -17,7 +17,7 @@ export FF_SBATCH_EXTRA="${FF_SBATCH_EXTRA:-}"               # e.g. "--constraint
 export FF_CONDA_ENV="${FF_CONDA_ENV:-finfrontier}"
 
 # ---- storage (scratch, not home: checkpoints are GBs) ----
-export FF_SCRATCH="${FF_SCRATCH:-/scratch1/$USER}"
+export FF_SCRATCH="${FF_SCRATCH:-/scratch/$USER}"
 export FF_HF_HOME="${FF_HF_HOME:-$FF_SCRATCH/hf_cache}"
 export FF_WORK="${FF_WORK:-$FF_SCRATCH/ffwork}"               # checkpoints/, methods/, logs/
 export FF_RESULTS="${FF_RESULTS:-$FF_REPO/results_v2}"

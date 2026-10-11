@@ -1,16 +1,15 @@
 # FinFrontier experiments: how to run
 
-Everything runs from `main`. Method code stays on its `replicate/<method>` branch; the runner pulls
-each branch's method file with `git show` at run time, so you never check branches out.
+Everything runs from the repository root. Each method lives in `methods/<method>/`; the runner
+copies the method file listed in `experiments/methods.tsv`.
 
-## One-time setup (CARC)
+## One-time setup
 
 ```bash
-git fetch --all                       # all replicate/* branches must be present locally
 conda activate finfrontier            # torch, transformers>=4.41, peft, accelerate, datasets,
                                       # sentence-transformers, scikit-learn, bitsandbytes, pandas, matplotlib
 export HF_TOKEN=hf_...                # gated: meta-llama/*, mistralai/*  (or set FF_BASE_8B to the NousResearch mirror)
-export FF_SCRATCH=/scratch1/$USER     # checkpoints + HF cache live here (see experiments/env.sh for every knob)
+export FF_SCRATCH=/scratch/$USER     # checkpoints + HF cache live here (see experiments/env.sh for every knob)
 mkdir -p logs
 ```
 
@@ -71,7 +70,7 @@ python analysis/collect.py && python analysis/tables.py && python analysis/figur
 * All 1-GPU jobs assume one A100 40 GB. 70B runs use int4 on 2 GPUs (`05_scale.2gpu.tsv`).
 * `finbert_lc_fullft_8b` (true full fine-tuning of the 8B) is in the 2-GPU manifest and may OOM on
   2x40 GB; it is optional — the 1B/3B full-FT rows already give the full-FT data points.
-* If CARC mixes A100 40/80 GB nodes, pin one type with `FF_SBATCH_EXTRA="--constraint=..."` so
+* If the cluster mixes A100 40/80 GB nodes, pin one type with `FF_SBATCH_EXTRA="--constraint=..."` so
   latency numbers are comparable; `run_meta.gpu` in every JSON records what actually ran.
 * HAD is ~6 model calls/query (~8 h on the full test set at 8B); it is batched now, but still the
   slowest row. Its 70B run uses the 801-record subset (`data_subset_800.jsonl`).

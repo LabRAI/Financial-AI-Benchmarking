@@ -13,8 +13,7 @@
 #             FF_SKIP_PROD=1  FF_PROD_ONLY=1  FF_MAX_EXAMPLES=30  FF_GPUS=2
 #             ICL_K=6 PALM_COT_PATHS=8 HAD_AGENTS=5 I_RAG_RL_K=3 ...
 #
-# The method file is extracted from its branch with `git show` (branches are the source of
-# truth; nothing needs to be checked out). Set FF_METHOD_FILE=<path> to run a local file instead.
+# The method file is copied from methods/<name>/ (path in experiments/methods.tsv). Set FF_METHOD_FILE=<path> to run a local file instead.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/env.sh"
@@ -38,8 +37,7 @@ if [[ -n "${FF_METHOD_FILE:-}" ]]; then
   MPATH="$FF_METHOD_FILE"
 else
   MPATH="$FF_WORK/methods/${METHOD}.py"
-  ref="$BRANCH"; git rev-parse -q --verify "$ref" >/dev/null 2>&1 || ref="origin/$BRANCH"
-  git show "$ref:$MFILE" > "$MPATH" || { echo "cannot read $MFILE from $BRANCH (git fetch --all?)"; exit 2; }
+  cp "$FF_REPO/$BRANCH/$MFILE" "$MPATH" || { echo "cannot find $BRANCH/$MFILE"; exit 2; }
 fi
 export PYTHONPATH="$FF_REPO/eval:${PYTHONPATH:-}"
 

@@ -115,7 +115,7 @@ def add_synthetic(recs, rng, per_label):
 
 def context_blocks(train_recs, k, embed_id="sentence-transformers/all-mpnet-base-v2"):
     """I-RAG-RL: for each training record, the k nearest *other* labeled train records
-    (SBERT cosine), rendered exactly as carc/method.py renders them at inference."""
+    (SBERT cosine), rendered exactly as method.py renders them at inference."""
     import numpy as np
     from sentence_transformers import SentenceTransformer
     emb = SentenceTransformer(embed_id)

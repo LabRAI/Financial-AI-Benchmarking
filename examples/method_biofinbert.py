@@ -4,7 +4,7 @@ Copy this to your branch as `method.py` and adapt. The only hard requirement is
 a `predict(text) -> "negative"|"neutral"|"positive"` function; everything else is
 optional. The unified-record -> model-input adapter lives inside predict/_infer.
 
-Run on CARC (needs the HuggingFace model + a GPU):
+Run on the cluster (needs the HuggingFace model + a GPU):
     pip install transformers torch
     python eval/evaluate.py   --method examples/method_biofinbert.py --name biofinbert
     python eval/production.py --method examples/method_biofinbert.py --name biofinbert --gpu-cost-per-hour 1.50
