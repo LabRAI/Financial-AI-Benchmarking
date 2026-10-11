@@ -2,10 +2,9 @@
 
 Raw format: SEntFiN-v1.1.csv with columns S No., Title, Decisions, Words.
 `Decisions` is an entity->sentiment dict, e.g. {"SpiceJet": "neutral"}.
-A headline may carry several entities with differing sentiment, so per the
-locked decision we keep SINGLE-ENTITY headlines only (unambiguous sentence-level
+A headline may carry several entities with differing sentiment, so we keep SINGLE-ENTITY headlines only (unambiguous sentence-level
 label). Multi-entity headlines are dropped (even if they agree) unless
-INCLUDE_MULTI_AGREE is set. License: confirm from source before publishing.
+INCLUDE_MULTI_AGREE is set. License: see the SEntFiN source.
 """
 import ast
 import csv

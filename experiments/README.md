@@ -1,4 +1,4 @@
-# FinFrontier v2 experiments — how to run
+# FinFrontier experiments: how to run
 
 Everything runs from `main`. Method code stays on its `replicate/<method>` branch; the runner pulls
 each branch's method file with `git show` at run time, so you never check branches out.
@@ -64,7 +64,6 @@ query, and training cost read from the adapter's `training_meta.json` (no hand-e
 ```bash
 python analysis/collect.py && python analysis/tables.py && python analysis/figures.py
 # -> results_v2/summary.csv, per_source.csv, tables/*.{csv,tex}, figures/*.{pdf,png}
-git add results_v2 && git commit -m "results: <what finished>"
 ```
 
 ## Hardware notes
