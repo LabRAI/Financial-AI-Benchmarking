@@ -1,6 +1,6 @@
 # Q2–Q4: analysis results, findings, and experiment specs
 
-Ian Xie — analysis of the 14-method benchmark (unified test set n=2,503; per-example
+Analysis of the 14-method benchmark (unified test set n=2,503; per-example
 predictions available for 9 methods, per-source quality for all 14).
 Everything below is computed from `results/<method>/{predictions.jsonl,quality.json,production.json}`
 across the `replicate/*` branches. Scripts: `analysis/` (step1–step6, make_frontier.py).
