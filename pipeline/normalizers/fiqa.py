@@ -5,7 +5,7 @@ Raw format: train.csv / validation.csv / test.csv with columns
 
 IMPORTANT: the bundled `label` column is INVERTED vs. our convention
 (its label 0 = positive, mean score +0.41). We therefore IGNORE it and derive
-the label from the SIGN of `sentiment_score` (the locked decision):
+the label from the SIGN of `sentiment_score`:
     score > 0 -> positive(2), < 0 -> negative(0), == 0 -> neutral(1).
 The continuous score is preserved in meta.sentiment_score (regression track).
 `format` (post/headline) becomes genre.
