@@ -4,11 +4,10 @@
 injected before the query. (RL) market-feedback re-weighting of retrieval sources is reduced
 out: the control set has no prices and no multi-source corpus (documented, not omitted).
 
-FIX vs. the previous version: the adapter is now trained WITH the same retrieved-context block
-it sees at inference (RECIPE context_k=3, built by eval/train_lora.py from the train pool,
-excluding each record itself). Previously the adapter was trained on context-free prompts and
-context was injected only at test time, so "retrieval hurts" measured a train/inference prompt
-mismatch. The I_RAG_RL_K=0 run in 07_compute now ablates retrieval on a context-trained model.
+The adapter is trained WITH the same retrieved-context block it sees at inference
+(RECIPE context_k=3, built by eval/train_lora.py from the train pool, excluding each record
+itself), so training and inference prompts match. The I_RAG_RL_K=0 run in 07_compute ablates
+retrieval on this context-trained model.
 
 Knobs (env):  I_RAG_RL_K (3; 0 = no retrieval)  FF_TRAIN_POOL (LOSO-safe pool)  FF_CKPT
 """

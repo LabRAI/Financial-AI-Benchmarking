@@ -1,5 +1,5 @@
 import json, glob, os
-FIX = {"finllama":5.96, "luo-gong-classhead":2.99}   # true costs from README/tracker
+FIX = {"finllama":5.96, "luo-gong-classhead":2.99}   # measured training cost (USD)
 TIER = {
   "clustering-icl":"prompt-opt","six_part_prompt":"prompt-opt","instruct_fingpt":"prompt-opt","llama-rag":"prompt-opt",
   "palm_cot":"inference","had":"inference","luo-gong-base":"inference",
