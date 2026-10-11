@@ -57,5 +57,5 @@ queries — or estimate 3.5x from generation length if time is short.
 Pre-registered prediction (from Q2's mechanism): 70B closes part of the polar-
 discrimination gap but prior-tracking error stays ~13-17% — scale cannot teach a
 frozen model each source's label prior. If 70B matches the tuned 0.91: surprise,
-tell Ojas to reframe.
+reframe the paper.
 EOF
