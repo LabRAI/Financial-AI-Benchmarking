@@ -1,4 +1,4 @@
-# FinFrontier: Where Should a Financial Language Model Spend Its Compute?
+# Where Should a Financial Language Model Spend Its Compute?
 
 FinFrontier re-implements 12 published financial sentiment methods (14 configurations) on one combined dataset with one base model (Llama-3.1-8B-Instruct), so differences in results come from the method rather than the data or model.
 
