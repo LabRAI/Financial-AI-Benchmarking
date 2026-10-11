@@ -2,11 +2,9 @@
 
 SoftMax classification head on the last-token hidden state with a small LoRA (paper-locked:
 r=8, alpha=16, q/v only, ~4.2M params), 5 epochs, bs 4 x accum 4, lr 2e-4, weight decay 0.01,
-best epoch on val macro-F1. Single forward pass — this is a classification head, NOT an
-autoregressive generator (the paper text currently says otherwise).
-FIX: loads FF_BASE in bf16 like every other run. The old file hard-coded the non-Instruct base
-in 8-bit (bitsandbytes), which is what made its latency 167 ms; FinLlama's 8-bit deployment is
-now measured as a controlled variant in experiment 08_precision (finllama_int8).
+best epoch on val macro-F1. Single forward pass: a classification head, not an
+autoregressive generator. Loads FF_BASE in bf16 like every other run; FinLlama's 8-bit
+deployment is measured as a controlled variant in experiment 08_precision (finllama_int8).
 
 Knobs (env):  FF_CKPT  FF_BASE  FF_PRECISION  FF_SEED"""
 import sys, pathlib
