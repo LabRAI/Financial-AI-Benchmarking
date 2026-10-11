@@ -4,8 +4,7 @@ LoRA SFT on the raw prompt "Text: ...\\nSentiment: <label>" with loss on the lab
 (paper-locked: r=16, all seven projections, 3 epochs, bs 4 x accum 4, lr 2e-4, best epoch on
 val loss). Inference scores the three label tokens' next-token logits in ONE forward pass —
 no generation — so this row is single-pass like the classification heads, and its throughput
-is now measured with true batching (the old file looped one example at a time).
-FIX: loads FF_BASE (Instruct) in bf16 like every other run.
+is measured with true batching. Loads FF_BASE (Instruct) in bf16 like every other run.
 
 Knobs (env):  FF_CKPT  FF_BASE  FF_PRECISION  FF_SEED
 """

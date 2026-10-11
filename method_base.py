@@ -1,8 +1,7 @@
 """METHOD — Untuned base, 3-shot, logit-scored (Luo & Gong 2024 "Base" arm).  KLASS=frozen.
 
 The frozen control for the adapted methods: the SAME shared checkpoint every other run uses
-(FF_BASE, default Llama-3.1-8B-Instruct; the old file hard-coded the non-Instruct
-Meta-Llama-3.1-8B, which broke the fixed-base rule), a fixed 3-shot prompt (one example per
+(FF_BASE, default Llama-3.1-8B-Instruct), a fixed 3-shot prompt (one example per
 class, from the FPB train split), and label extraction by scoring the three label tokens'
 logits at the next position — one forward pass, no generation.
 

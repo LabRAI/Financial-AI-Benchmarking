@@ -3,8 +3,7 @@
 Linear classification head on the last-token hidden state, LoRA on all seven projection
 matrices (paper-locked: r=16, q/k/v/o/gate/up/down), prompt "Text: ...\nSentiment:", 3 epochs,
 bs 4 x accum 4, lr 1e-4. Single forward pass, true batched inference.
-FIX: now loads FF_BASE (Llama-3.1-8B-Instruct by default) in bf16 like every other run; the old
-file hard-coded the non-Instruct Meta-Llama-3.1-8B.
+Loads FF_BASE (Llama-3.1-8B-Instruct by default) in bf16 like every other run.
 
 Knobs (env):  FF_CKPT  FF_BASE  FF_PRECISION  FF_SEED"""
 import sys, pathlib
