@@ -9,7 +9,7 @@ fi
 export FF_REPO
 
 # ---- cluster ----
-export FF_SLURM_ACCOUNT="${FF_SLURM_ACCOUNT:-vsharan_1861}"
+export FF_SLURM_ACCOUNT="${FF_SLURM_ACCOUNT:-YOUR_SLURM_ACCOUNT}"
 export FF_SLURM_PARTITION="${FF_SLURM_PARTITION:-gpu}"
 export FF_SLURM_GRES1="${FF_SLURM_GRES1:-gpu:a100:1}"       # one A100 (40 GB)
 export FF_SLURM_GRES2="${FF_SLURM_GRES2:-gpu:a100:2}"       # two A100s (70B int4, 8B full-FT)
