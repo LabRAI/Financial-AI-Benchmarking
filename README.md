@@ -1,6 +1,6 @@
 # Where Should a Financial Language Model Spend Its Compute?
 
-FinFrontier re-implements 12 published financial sentiment methods (14 configurations) on one combined dataset with one base model (Llama-3.1-8B-Instruct), so differences in results come from the method rather than the data or model.
+FinCompute re-implements 12 published financial sentiment methods (14 configurations) on one combined dataset with one base model (Llama-3.1-8B-Instruct), so differences in results come from the method rather than the data or model.
 
 Every method is scored on accuracy (macro-F1, accuracy, MCC) and on cost (latency, throughput, $ per query, one-time training $), which lets us compare prompting methods (no training) against fine-tuning methods (LoRA training) on equal terms.
 
