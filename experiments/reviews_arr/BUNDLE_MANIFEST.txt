@@ -1,0 +1,25 @@
+FinFrontier ARR priority-1 CARC bundle
+Base repository commit: 03093c17b3b34a92720a0928b34ac76afab98b5a
+Prepared: 2026-10-13 UTC
+Revision: /scratch2 Discovery handoff, 2026-10-13 UTC
+
+Included experiment code:
+- analysis/reviews_common.py
+- analysis/reviews_g1_calibrated_prompting.py
+- analysis/reviews_g2_frozen_probe.py
+- experiments/reviews_arr/
+
+Runtime layout:
+- repository, logs, results, virtual environment, model and pip caches under /scratch2/$USER
+- G2 A100 embedding extraction followed by a dependent main-partition CPU probe
+- G1 and G2 validation/commit/result packaging can happen independently
+
+Safety properties:
+- A100-only Slurm constraints and runtime assertion
+- real Llama-8B smoke dependency before full jobs
+- stratified smoke-only validation/test subsets cover all sources and labels
+- validation-only calibration fitting
+- append-only/resumable G1 logits
+- hashed/resumable G2 NPY embedding shards
+- strict result validation before DONE/commit
+- no credentials embedded in any file
