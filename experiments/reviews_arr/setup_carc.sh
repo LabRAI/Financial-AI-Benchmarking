@@ -16,7 +16,9 @@ HF_ROOT="${HF_HOME:-$ARR_SCRATCH/hf_home}"
   exit 1
 }
 
+if [[ "${HF_TOKEN:-}" != hf_* || "${HF_TOKEN:-}" =~ [[:space:]] ]]; then echo "FATAL: invalid HF_TOKEN input" >&2; exit 1; fi
 module load gcc/13.3.0 python/3.11.9
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 
 cd "$REPO"
 git merge-base --is-ancestor 03093c17b3b34a92720a0928b34ac76afab98b5a HEAD || {
