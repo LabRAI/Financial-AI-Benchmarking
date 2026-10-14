@@ -1,0 +1,65 @@
+{
+  "complete": true,
+  "dtype": "float16",
+  "hidden_size": 4096,
+  "ids_filename": "test_ids.jsonl",
+  "ids_sha256": "812219814a65d1e649e3d67531438ccf4e38523c15f1b05d96d0ad5a9d422832",
+  "layers": [
+    8,
+    16,
+    24,
+    32
+  ],
+  "n_rows": 2503,
+  "n_rows_expected": 2503,
+  "parts": [
+    {
+      "end": 2503,
+      "files": {
+        "16": {
+          "bytes": 20504704,
+          "dtype": "float16",
+          "filename": "test_layer16_part000.npy",
+          "sha256": "0617da946144ed7110b01c242f8455beb989349d2db4543259b26f30ef719518",
+          "shape": [
+            2503,
+            4096
+          ]
+        },
+        "24": {
+          "bytes": 20504704,
+          "dtype": "float16",
+          "filename": "test_layer24_part000.npy",
+          "sha256": "0fb12177f9af554c2874eebf071130dbfe22af164be8f71e9f6d270beb39bb72",
+          "shape": [
+            2503,
+            4096
+          ]
+        },
+        "32": {
+          "bytes": 20504704,
+          "dtype": "float16",
+          "filename": "test_layer32_part000.npy",
+          "sha256": "90fde3df45b781ff1802bae7dea4b59125a844cec2e0820ed61e7259be531639",
+          "shape": [
+            2503,
+            4096
+          ]
+        },
+        "8": {
+          "bytes": 20504704,
+          "dtype": "float16",
+          "filename": "test_layer8_part000.npy",
+          "sha256": "ba47e4630db1a25e98f7c2ccb92412132e5732a157f403e3e336ee6a5bb0a61e",
+          "shape": [
+            2503,
+            4096
+          ]
+        }
+      },
+      "part": 0,
+      "start": 0
+    }
+  ],
+  "split": "test"
+}

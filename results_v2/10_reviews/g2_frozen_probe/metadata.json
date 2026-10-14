@@ -1,0 +1,67 @@
+{
+  "batch_size_requested": 32,
+  "budgets": [
+    100,
+    300,
+    1000,
+    "all"
+  ],
+  "c_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "draws": [
+    1,
+    2,
+    3
+  ],
+  "embedding_note": "Float16 NPY shards preserve rerun capability while keeping every file below GitHub's 100 MB per-file limit.",
+  "experiment": "G2 frozen-feature linear probe",
+  "git_commit": "c8225b9f71c121d19e282ae15b6f89b1ecf222fe",
+  "gpu": {
+    "cuda": "12.1",
+    "name": "NVIDIA A100-PCIE-40GB",
+    "torch": "2.5.1+cu121",
+    "total_memory_bytes": 42404806656
+  },
+  "hidden_state_indexing": "Transformers output.hidden_states[layer]: output after that numbered decoder block; layer 32 includes the model final norm.",
+  "hostname": "b10-01.hpc.usc.edu",
+  "inference_dtype": "bfloat16",
+  "layers": [
+    8,
+    16,
+    24,
+    32
+  ],
+  "max_length": 512,
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "n_test": 2503,
+  "n_train": 19933,
+  "n_val": 2487,
+  "optional_qwen": "deferred so it cannot delay the initial G1/G2 delivery",
+  "probe": {
+    "C_selection": "full validation macro-F1",
+    "classifier": "sklearn LogisticRegression",
+    "max_iter": 500,
+    "penalty": "L2",
+    "sampling": "exact pipeline/make_splits.py stratified algorithm",
+    "solver": "lbfgs",
+    "standardization": "StandardScaler fit on each training subset only"
+  },
+  "prompt": "Text: <sentence>\\nSentiment:",
+  "saved_embedding_dtype": "float16",
+  "shard_size": 4096,
+  "slurm_array_task_id": null,
+  "slurm_job_id": "13092209",
+  "smoke_limits": {
+    "test": 0,
+    "train": 0,
+    "val": 0
+  },
+  "timestamp_utc": "2026-10-14T16:25:31Z"
+}

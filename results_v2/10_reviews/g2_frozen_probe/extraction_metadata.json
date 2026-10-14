@@ -1,0 +1,20 @@
+{
+  "git_commit": "c8225b9f71c121d19e282ae15b6f89b1ecf222fe",
+  "gpu": {
+    "cuda": "12.1",
+    "name": "NVIDIA A100-PCIE-40GB",
+    "torch": "2.5.1+cu121",
+    "total_memory_bytes": 42404806656
+  },
+  "hostname": "b02-01.hpc.usc.edu",
+  "layers": [
+    8,
+    16,
+    24,
+    32
+  ],
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "slurm_array_task_id": null,
+  "slurm_job_id": "13092208",
+  "timestamp_utc": "2026-10-14T12:05:32Z"
+}

@@ -1,0 +1,18 @@
+{
+  "best_layer_selected_on_validation_full_train": 24,
+  "best_row": {
+    "C": 0.001,
+    "accuracy": 0.8717538953256093,
+    "draw": 0,
+    "layer": 24,
+    "macro_f1": 0.8651294134056561,
+    "n_train": 19933,
+    "pred_neutral_share": 0.5409508589692369,
+    "recall_neg": 0.8470588235294118,
+    "recall_neu": 0.9130434782608695,
+    "recall_pos": 0.8141843971631205,
+    "val_macro_f1": 0.8577112752554679
+  },
+  "optional_qwen": "not run in initial priority-1 delivery",
+  "selection_rule": "highest full-train validation macro-F1; lower layer breaks ties"
+}
