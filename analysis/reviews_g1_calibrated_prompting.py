@@ -164,7 +164,7 @@ def load_embedder(model_id: str):
     return SentenceTransformer(
         model_id,
         device="cuda",
-        cache_folder=os.environ.get("HF_HOME"),
+        cache_folder=os.environ.get("HF_HUB_CACHE"),
         local_files_only=True,
     )
 
