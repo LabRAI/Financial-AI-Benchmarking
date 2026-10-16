@@ -1,0 +1,11 @@
+{
+  "interpretation": "Compare prespecified calibration rows; do not select a method using test macro-F1.",
+  "methods": [
+    "untuned_base",
+    "clustering_icl",
+    "clustering_icl_prior_matched",
+    "llama_rag"
+  ],
+  "n_test": 2503,
+  "n_val": 2487
+}

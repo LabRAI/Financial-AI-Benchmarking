@@ -1,0 +1,12 @@
+{
+  "n_calibration_inputs": 92,
+  "n_calibration_rows": 36,
+  "n_test_logits": 10012,
+  "n_val_logits": 9948,
+  "sha256": {
+    "calibration.csv": "9332b567c5cbb9f96965b33906e76b3f9fae9bd0700f544d27b226d570503b33",
+    "calibration_parameters.json": "4ab20821b0f2c83b614c84ffcb9dead9d1421c237458f9cd134e54f8ee335397",
+    "logits_test.jsonl": "b8e6a9bce011cbf2cf911abfdc59a6567bd85058763acd2c2e1be528cefbe4b0",
+    "logits_val.jsonl": "a28cc8c161c254cf46e530f7744219111124ac5b40e47d342d15fa3a7b5ebd59"
+  }
+}

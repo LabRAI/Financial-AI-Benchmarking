@@ -1,0 +1,116 @@
+{
+  "batch_size_requested": 32,
+  "class_offset_fit": {
+    "identifiability": "neutral offset fixed to 0; negative and positive searched",
+    "objective": "validation macro-F1",
+    "search": "deterministic coarse-to-fine grid",
+    "test_labels_used": false
+  },
+  "clustering_demo_counts": {
+    "prior_matched": {
+      "negative": 1,
+      "neutral": 3,
+      "positive": 2
+    },
+    "standard": {
+      "negative": 2,
+      "neutral": 2,
+      "positive": 2
+    }
+  },
+  "clustering_demo_ids": {
+    "prior_matched": [
+      "tfns_0bc196a65edd",
+      "tfns_2e7d3f699ddf",
+      "tfns_1e24da06c04b",
+      "financial_phrasebank_b47977fc873d",
+      "sentfin_1_0_f6cce463eb1b",
+      "tfns_4d681c521dde"
+    ],
+    "standard": [
+      "tfns_74b06bd840c2",
+      "sentfin_1_0_0341e32da7cd",
+      "tfns_2e7d3f699ddf",
+      "financial_phrasebank_b47977fc873d",
+      "sentfin_1_0_f6cce463eb1b",
+      "tfns_4d681c521dde"
+    ]
+  },
+  "contextual_inputs": [
+    "N/A",
+    "",
+    "[MASK]"
+  ],
+  "domain_context": {
+    "n_pseudo_texts": 20,
+    "sampling": "with replacement; NumPy RandomState(42); Fei et al. authors' code",
+    "source": "validation text only",
+    "words_per_pseudo_text": 14
+  },
+  "draws": [
+    1,
+    2,
+    3
+  ],
+  "embedder": "sentence-transformers/all-mpnet-base-v2",
+  "experiment": "G1 calibrated prompting",
+  "git_commit": "8c821a14980cf30d2b4d7995b175d33cff8b10b6",
+  "gpu": {
+    "cuda": "12.1",
+    "name": "NVIDIA A100 80GB PCIe",
+    "torch": "2.5.1+cu121",
+    "total_memory_bytes": 85093777408
+  },
+  "hostname": "b04-14.hpc.usc.edu",
+  "label_tokens": {
+    "negative": {
+      "all_token_ids": [
+        8389
+      ],
+      "scored_token": "Ġnegative",
+      "scored_token_id": 8389
+    },
+    "neutral": {
+      "all_token_ids": [
+        21277
+      ],
+      "scored_token": "Ġneutral",
+      "scored_token_id": 21277
+    },
+    "positive": {
+      "all_token_ids": [
+        6928
+      ],
+      "scored_token": "Ġpositive",
+      "scored_token_id": 6928
+    }
+  },
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "max_length": 2048,
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "n_test": 2503,
+  "n_train_pool": 19933,
+  "n_val": 2487,
+  "offset_budgets": [
+    100,
+    300
+  ],
+  "rag": {
+    "duplicate": 0.97,
+    "max_contexts": 5,
+    "similarity": 0.5
+  },
+  "seed": 42,
+  "slurm_array_task_id": null,
+  "slurm_job_id": "13092207",
+  "smoke_limits": {
+    "pool": 0,
+    "test": 0,
+    "val": 0
+  },
+  "timestamp_utc": "2026-10-15T07:29:56Z"
+}
