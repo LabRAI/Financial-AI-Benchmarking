@@ -1,0 +1,24 @@
+{
+  "checkpoint": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/04_loso/biofinbert_wo_tfns",
+  "generative_label_scoring": null,
+  "git_commit": "74688717784a5c5c5df54e8cdf2a291e2b6ab625",
+  "held_out": "tfns",
+  "hostname": "a01-15.hpc.usc.edu",
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "model": "biofinbert",
+  "n_test": 1191,
+  "n_train": 9514,
+  "note": "Gap denominator uses saved in-mix and LOSO quality scores; class-logit before score may differ from saved LOSO predictions.",
+  "sha256": {
+    "logits_test.jsonl": "050f91e0cd1dcdfe566b4bfb2faf13c1379fefbdf922a76f80fc0c76b5ba400a",
+    "logits_train.jsonl": "abad35899f5a233fd77dea3b8b28a4ac4619b91da457925aa9c0136b04bb99b7",
+    "prior_shift.csv": "fabd311364f14d5d7819ce70cb6638f7b13a44281fa97f2e718383ba4ef2bc5e"
+  },
+  "slurm_array_task_id": "2",
+  "slurm_job_id": "13244578",
+  "timestamp_utc": "2026-10-20T05:33:14Z"
+}

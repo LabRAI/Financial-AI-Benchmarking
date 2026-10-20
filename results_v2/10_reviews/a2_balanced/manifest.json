@@ -1,0 +1,12 @@
+{
+  "comparison_sign": null,
+  "git_commit": "74688717784a5c5c5df54e8cdf2a291e2b6ab625",
+  "hostname": "a01-04.hpc.usc.edu",
+  "resamples": null,
+  "row_count": 64,
+  "seed": 42,
+  "sha256": "a241770c1ed2d856df4bad71918b03e7d411ce6bd82569b0ae88b8c48e201f87",
+  "slurm_array_task_id": null,
+  "slurm_job_id": "13244572",
+  "timestamp_utc": "2026-10-19T22:47:56Z"
+}

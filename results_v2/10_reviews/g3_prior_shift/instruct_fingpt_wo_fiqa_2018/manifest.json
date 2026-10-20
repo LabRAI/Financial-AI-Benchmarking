@@ -1,0 +1,24 @@
+{
+  "checkpoint": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/04_loso/instruct_fingpt_wo_fiqa_2018",
+  "generative_label_scoring": "first token of bare label in training prompt",
+  "git_commit": "74688717784a5c5c5df54e8cdf2a291e2b6ab625",
+  "held_out": "fiqa_2018",
+  "hostname": "b02-15.hpc.usc.edu",
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "model": "instruct_fingpt",
+  "n_test": 114,
+  "n_train": 886,
+  "note": "Gap denominator uses saved in-mix and LOSO quality scores; class-logit before score may differ from saved LOSO predictions.",
+  "sha256": {
+    "logits_test.jsonl": "92b0e91f0ae303e62254f3df1cb8bec534a0a89e49c80b37b8382f7d32a9554a",
+    "logits_train.jsonl": "cc22315fbf9d59c9f0040748343f09b8f8dd3ca284748e138de5d5af9043bffa",
+    "prior_shift.csv": "1d9ee082a36fcbccd1856d87eb226270da2e1beb29507ab51f4c2ee31e3679c8"
+  },
+  "slurm_array_task_id": "1",
+  "slurm_job_id": "13244577",
+  "timestamp_utc": "2026-10-20T05:14:08Z"
+}

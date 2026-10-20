@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "source": "sentfin_1_0",
+  "split": "train",
+  "demos": [
+    {
+      "id": "sentfin_1_0_adb8450f1f96",
+      "text": "Oversupply in oil market to continue",
+      "label": "negative"
+    },
+    {
+      "id": "sentfin_1_0_367c60f59576",
+      "text": "Bonds now move in tandem with stocks",
+      "label": "neutral"
+    },
+    {
+      "id": "sentfin_1_0_0c094d8b9e8d",
+      "text": "Urad climbs by Rs 500 per quintal on tight supply",
+      "label": "positive"
+    }
+  ]
+}
