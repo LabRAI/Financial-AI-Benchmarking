@@ -1,0 +1,67 @@
+{
+  "finding": "The 2-demo cost follows the observed batch-1 mean latency; its 95th percentile and mean generated tokens exceed the 6-demo run. The saved runs do not establish the cause of this variation.",
+  "git_commit": "b62dcb09d390620ad07ebef258e3aee7da422036",
+  "hostname": "a02-02.hpc.usc.edu",
+  "interpretation_limit": "Check run.log for node details when present; do not replace the measured number without a repeat run.",
+  "six_demo": {
+    "batch_path": {
+      "b1": "batched",
+      "b32": "batched",
+      "b8": "batched"
+    },
+    "directory": "/scratch2/xinyanx/Financial-AI-Benchmarking-arr/results_v2/01_baselines/clustering_icl",
+    "generated_tokens": 1.504,
+    "gpu_model": "NVIDIA A100-SXM4-80GB",
+    "hostname": "21670b6a02f0",
+    "max_new_tokens_env": null,
+    "mean_ms": 75.67684602917224,
+    "p50_ms": 62.96917505096644,
+    "p95_ms": 137.98640482127666,
+    "prompt_tokens": 378.508,
+    "qps": {
+      "b1": 13.376643710621128,
+      "b32": 23.88590815393423,
+      "b8": 22.21790227502206
+    },
+    "recomputed_cost_usd": 3.153201917882177e-05,
+    "reported_cost_usd": 3.153201917882177e-05,
+    "run_log_evidence": [
+      "[clustering_icl]  latency p50=62.97ms p95=137.99ms p99=162.64ms  tokens/q prompt=379 gen=1.5 calls=1.0",
+      "  throughput b1: 13.38 q/s (batched)",
+      "  throughput b8: 22.22 q/s (batched)",
+      "  throughput b32: 23.89 q/s (batched)",
+      "  inference cost/query=$3.15e-05  training cost=$0 (0.000 GPU-h)"
+    ],
+    "run_log_present": true,
+    "slurm_job_id": null
+  },
+  "slurm_array_task_id": null,
+  "slurm_job_id": "13263198",
+  "timestamp_utc": "2026-10-20T20:10:10Z",
+  "two_demo": {
+    "batch_path": {
+      "b1": "batched",
+      "b32": "batched",
+      "b8": "batched"
+    },
+    "directory": "/scratch2/xinyanx/Financial-AI-Benchmarking-arr/results_v2/07_compute/clustering_icl_k2",
+    "generated_tokens": 5.76,
+    "gpu_model": "NVIDIA A100-SXM4-80GB",
+    "hostname": "21670b6a02f0",
+    "max_new_tokens_env": "120",
+    "mean_ms": 169.86591691335585,
+    "p50_ms": 55.7067624758929,
+    "p95_ms": 1073.9699629019015,
+    "prompt_tokens": 211.508,
+    "qps": {
+      "b1": 5.779813813193072,
+      "b32": 10.525491272818886,
+      "b8": 8.136387284078738
+    },
+    "recomputed_cost_usd": 7.077746538056494e-05,
+    "reported_cost_usd": 7.077746538056495e-05,
+    "run_log_evidence": [],
+    "run_log_present": false,
+    "slurm_job_id": null
+  }
+}

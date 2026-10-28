@@ -1,0 +1,23 @@
+{
+  "git_commit": "b62dcb09d390620ad07ebef258e3aee7da422036",
+  "hostname": "a01-03.hpc.usc.edu",
+  "mean_macro_f1": 0.7773065494300444,
+  "n_seeds": 4,
+  "primary_seed": 42,
+  "primary_table3_row": {
+    "accuracy": 0.8014382740711147,
+    "cost_per_query_usd": 2.265225321025355e-06,
+    "macro_f1": 0.7844407335000172,
+    "p50_ms": 5.44316484592855,
+    "qps_b1": 184.38445224631064,
+    "qps_b32": 2551.672526127698,
+    "qps_b8": 556.4448806399774,
+    "seed": 42,
+    "train_cost_usd": 0.07978163659572601,
+    "weighted_f1": 0.8006230549309689
+  },
+  "slurm_array_task_id": null,
+  "slurm_job_id": "13263200",
+  "std_macro_f1": 0.012204493727839823,
+  "timestamp_utc": "2026-10-20T22:51:21Z"
+}

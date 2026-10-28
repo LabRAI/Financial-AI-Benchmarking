@@ -188,3 +188,9 @@ data/splits/
 results_v2/**/trainer/
 
 /results_v2/10_reviews/g1_calibrated_prompting/_work/
+
+/results_v2/10_reviews/_logs/
+
+/results_v2/10_reviews/_status/
+
+/results_v2/10_reviews/post_g2_cpu/

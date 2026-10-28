@@ -1,0 +1,230 @@
+{
+  "scope": "carc_full",
+  "prediction_runs": {
+    "g5_small_encoder_s42": {
+      "n": 2503,
+      "macro_f1": 0.7844407335000172,
+      "accuracy": 0.8014382740711147
+    },
+    "g5_small_encoder_s1": {
+      "n": 2503,
+      "macro_f1": 0.7591919771153233,
+      "accuracy": 0.7890531362365162
+    },
+    "g5_small_encoder_s2": {
+      "n": 2503,
+      "macro_f1": 0.7847371334573636,
+      "accuracy": 0.8014382740711147
+    },
+    "g5_small_encoder_s3": {
+      "n": 2503,
+      "macro_f1": 0.7808563536474736,
+      "accuracy": 0.7990411506192568
+    },
+    "g6_merged_instruct_fingpt/unmerged": {
+      "n": 2503,
+      "macro_f1": 0.8977474294321359,
+      "accuracy": 0.902117459049141
+    },
+    "g6_merged_instruct_fingpt/merged": {
+      "n": 2503,
+      "macro_f1": 0.8980149075893521,
+      "accuracy": 0.902117459049141
+    },
+    "g6_merged_biofinbert/unmerged": {
+      "n": 2503,
+      "macro_f1": 0.8962185648460815,
+      "accuracy": 0.9013184178985217
+    },
+    "g6_merged_biofinbert/merged": {
+      "n": 2503,
+      "macro_f1": 0.8960207423917517,
+      "accuracy": 0.9009188973232122
+    }
+  },
+  "production_runs": {
+    "g5_small_encoder_s42": {
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "p50_ms": 5.44316484592855,
+      "mean_ms": 5.4365407704608515,
+      "qps": {
+        "1": 184.38445224631064,
+        "8": 556.4448806399774,
+        "32": 2551.672526127698
+      },
+      "cost_per_query_usd": 2.265225321025355e-06
+    },
+    "g5_small_encoder_s1": {
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "p50_ms": 5.424555856734514,
+      "mean_ms": 5.412388006031203,
+      "qps": {
+        "1": 185.30994736079293,
+        "8": 463.34659577678036,
+        "32": 2621.6974652845242
+      },
+      "cost_per_query_usd": 2.255161669179668e-06
+    },
+    "g5_small_encoder_s2": {
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "p50_ms": 5.301314173266292,
+      "mean_ms": 5.299887855977027,
+      "qps": {
+        "1": 188.53362504440125,
+        "8": 521.0045213876012,
+        "32": 2684.717882871089
+      },
+      "cost_per_query_usd": 2.2082866066570947e-06
+    },
+    "g5_small_encoder_s3": {
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "p50_ms": 5.177453393116593,
+      "mean_ms": 5.2050496603543355,
+      "qps": {
+        "1": 192.39820418988546,
+        "8": 341.31282512549046,
+        "32": 2689.051910161376
+      },
+      "cost_per_query_usd": 2.1687706918143065e-06
+    },
+    "g6_merged_instruct_fingpt/merged": {
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "p50_ms": 48.8096191547811,
+      "mean_ms": 49.28360347306201,
+      "qps": {
+        "1": 20.34117009912127,
+        "8": 57.33540951859939,
+        "32": 56.2252659931552
+      },
+      "cost_per_query_usd": 2.0534834780442505e-05
+    },
+    "g6_merged_biofinbert/merged": {
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "p50_ms": 23.67045171558857,
+      "mean_ms": 23.74480360077642,
+      "qps": {
+        "1": 42.08543996917513,
+        "8": 128.41868280907394,
+        "32": 143.81745104798787
+      },
+      "cost_per_query_usd": 9.893668166990178e-06
+    }
+  },
+  "g6": {
+    "instruct_fingpt": {
+      "abs_f1_diff": 0.0002674781572161722,
+      "disagreements": 4,
+      "f1_merged": 0.8980149075893521,
+      "f1_unmerged": 0.8977474294321359,
+      "agreement": 0.9984019176987615,
+      "tokenizer_backend_and_test_ids_identical": true
+    },
+    "biofinbert": {
+      "abs_f1_diff": 0.00019782245432986567,
+      "disagreements": 3,
+      "f1_merged": 0.8960207423917517,
+      "f1_unmerged": 0.8962185648460815,
+      "agreement": 0.9988014382740711,
+      "tokenizer_backend_and_test_ids_identical": true
+    }
+  },
+  "limitations": [
+    "A4 overlap is a company/ticker heuristic and cosine threshold screen. The embedding nearest-neighbor search was not repeated by this validator.",
+    "A5 two-demo run.log is missing. Its measured cost is retained; its physical node and the cause of its long latency tail remain unconfirmed.",
+    "Checkpoint headers, tensor offsets and shard indexes were checked without hashing full tensor payloads. Mac backup checksums are a separate verification."
+  ],
+  "g5": {
+    "mean_macro_f1": 0.7773065494300444,
+    "sample_std": 0.012204493727839823
+  },
+  "a4": {
+    "counts": {
+      "flagged": 359,
+      "story": 159,
+      "company": 220,
+      "both": 20
+    },
+    "rows": [
+      {
+        "family": "prompting",
+        "share_flagged": "0.14342788653615657",
+        "f1_all": "0.7117593030507546",
+        "f1_unflagged": "0.7076080942719423",
+        "n_unflagged": "2144",
+        "n_test": "2503"
+      },
+      {
+        "family": "fine_tuning",
+        "share_flagged": "0.14342788653615657",
+        "f1_all": "0.8937449962545028",
+        "f1_unflagged": "0.8897585293446479",
+        "n_unflagged": "2144",
+        "n_test": "2503"
+      }
+    ],
+    "original_predictions_recomputed": true
+  },
+  "a5": {
+    "two_demo_mean_ms": 169.86591691335585,
+    "six_demo_mean_ms": 75.67684602917224,
+    "two_demo_log_present": false,
+    "original_production_evidence_reconciled": true
+  },
+  "checkpoint_evidence": {
+    "g5_small_encoder_s42": {
+      "bytes": 218992710,
+      "shards": 1,
+      "trainer_selection_evidence": [
+        {
+          "file": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g5_small_encoder_s42/trainer/checkpoint-3738/trainer_state.json",
+          "best_metric": 0.7931824678132124,
+          "best_model_checkpoint": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g5_small_encoder_s42/trainer/checkpoint-3738"
+        }
+      ]
+    },
+    "g5_small_encoder_s1": {
+      "bytes": 218992710,
+      "shards": 1,
+      "trainer_selection_evidence": [
+        {
+          "file": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g5_small_encoder_s1/trainer/checkpoint-3738/trainer_state.json",
+          "best_metric": 0.7632879558252693,
+          "best_model_checkpoint": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g5_small_encoder_s1/trainer/checkpoint-3738"
+        }
+      ]
+    },
+    "g5_small_encoder_s2": {
+      "bytes": 218992710,
+      "shards": 1,
+      "trainer_selection_evidence": [
+        {
+          "file": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g5_small_encoder_s2/trainer/checkpoint-4984/trainer_state.json",
+          "best_metric": 0.7940860690147596,
+          "best_model_checkpoint": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g5_small_encoder_s2/trainer/checkpoint-4984"
+        }
+      ]
+    },
+    "g5_small_encoder_s3": {
+      "bytes": 218992710,
+      "shards": 1,
+      "trainer_selection_evidence": [
+        {
+          "file": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g5_small_encoder_s3/trainer/checkpoint-4984/trainer_state.json",
+          "best_metric": 0.7877520097101272,
+          "best_model_checkpoint": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g5_small_encoder_s3/trainer/checkpoint-4984"
+        }
+      ]
+    },
+    "instruct_fingpt": {
+      "adapter_bytes": 54560368,
+      "merged_bytes": 16060556376,
+      "merged_shards": 4
+    },
+    "biofinbert": {
+      "adapter_bytes": 54585048,
+      "merged_bytes": 15009907776,
+      "merged_shards": 4
+    }
+  },
+  "status": "PASS_CARC_RECORDED_OUTPUT_CHECKS"
+}

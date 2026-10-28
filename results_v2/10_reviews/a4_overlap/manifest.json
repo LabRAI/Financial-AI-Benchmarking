@@ -1,0 +1,73 @@
+{
+  "company_rule": "ticker, FiQA aspect ticker, or organization-suffix proper name; conservative heuristic",
+  "family_methods": {
+    "fine_tuning": [
+      "instruct_fingpt",
+      "fingpt",
+      "i_rag_rl",
+      "finllama",
+      "luo_gong_sft",
+      "luo_gong_classhead",
+      "biofinbert",
+      "finbert_lc"
+    ],
+    "prompting": [
+      "clustering_icl",
+      "six_part_prompt",
+      "llama_rag",
+      "palm_cot",
+      "had",
+      "untuned_base"
+    ]
+  },
+  "git_commit": "b62dcb09d390620ad07ebef258e3aee7da422036",
+  "hostname": "a03-08.hpc.usc.edu",
+  "method_scores": {
+    "fine_tuning": {
+      "all": {
+        "biofinbert": 0.8960950155121076,
+        "finbert_lc": 0.8944372969171644,
+        "fingpt": 0.8921979031110446,
+        "finllama": 0.889201103350494,
+        "i_rag_rl": 0.8986725807735357,
+        "instruct_fingpt": 0.8979137721059764,
+        "luo_gong_classhead": 0.8924720129771111,
+        "luo_gong_sft": 0.8889702852885885
+      },
+      "unflagged": {
+        "biofinbert": 0.893048651946593,
+        "finbert_lc": 0.8910645344739203,
+        "fingpt": 0.8887974483832304,
+        "finllama": 0.8852811711571986,
+        "i_rag_rl": 0.8969682091685279,
+        "instruct_fingpt": 0.8924644298538369,
+        "luo_gong_classhead": 0.8871080819972709,
+        "luo_gong_sft": 0.8833357077766051
+      }
+    },
+    "prompting": {
+      "all": {
+        "clustering_icl": 0.7175118391406411,
+        "had": 0.7148669090772426,
+        "llama_rag": 0.7331518666227111,
+        "palm_cot": 0.7141051875234444,
+        "six_part_prompt": 0.6511534324216445,
+        "untuned_base": 0.7397665835188443
+      },
+      "unflagged": {
+        "clustering_icl": 0.7147027949325846,
+        "had": 0.7154335829243426,
+        "llama_rag": 0.7265723516039898,
+        "palm_cot": 0.7049162940637587,
+        "six_part_prompt": 0.6448169718170887,
+        "untuned_base": 0.7392065702898897
+      }
+    }
+  },
+  "model": "sentence-transformers/all-mpnet-base-v2",
+  "n_train": 19933,
+  "slurm_array_task_id": null,
+  "slurm_job_id": "13263197",
+  "threshold": "cosine > 0.9",
+  "timestamp_utc": "2026-10-20T20:15:17Z"
+}

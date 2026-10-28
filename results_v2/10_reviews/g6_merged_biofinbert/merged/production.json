@@ -1,0 +1,168 @@
+{
+  "method": "merged",
+  "klass": "adapted",
+  "tier": "head-tuning",
+  "latency": {
+    "p50_ms": 23.67045171558857,
+    "p95_ms": 24.38045993912965,
+    "p99_ms": 25.09215788450091,
+    "mean_ms": 23.74480360077642,
+    "n_samples": 1440,
+    "batch_size": 1,
+    "reps": 3,
+    "warmup": 20
+  },
+  "throughput": {
+    "queries_per_sec": 143.81745104798787,
+    "n_queries": 500,
+    "batched": true,
+    "best_batch_size": 32
+  },
+  "throughput_by_batch": {
+    "b1": {
+      "queries_per_sec": 42.08543996917513,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 1
+    },
+    "b8": {
+      "queries_per_sec": 128.41868280907394,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 8
+    },
+    "b32": {
+      "queries_per_sec": 143.81745104798787,
+      "n_queries": 500,
+      "mode": "batched",
+      "batch_size": 32
+    }
+  },
+  "tokens": {
+    "queries": 1500,
+    "prompt_tokens_total": 48219,
+    "generated_tokens_total": 0,
+    "model_calls_total": 1500,
+    "prompt_tokens_per_query": 32.146,
+    "generated_tokens_per_query": 0.0,
+    "model_calls_per_query": 1.0
+  },
+  "cost": {
+    "gpu_cost_per_hour_usd": 1.5,
+    "gpus": 1,
+    "inference_cost_per_query_usd": 9.893668166990178e-06,
+    "gpu_seconds_per_query": 0.023744803600776423,
+    "training_gpu_hours": 0.2956827218665017,
+    "training_cost_usd": 0.44352408279975253,
+    "training_meta": {
+      "timestamp": "2026-10-24T20:26:27",
+      "hostname": "b01-15.hpc.usc.edu",
+      "git_commit": "b62dcb0",
+      "slurm_job_id": "13263201",
+      "ff_env": {
+        "FF_SCRATCH": "/scratch2/xinyanx/finfrontier_arr",
+        "FF_ARR_SCRATCH": "/scratch2/xinyanx/finfrontier_arr",
+        "FF_WORK": "/scratch2/xinyanx/finfrontier_arr/ffwork",
+        "FF_SLURM_ACCOUNT": "yzhao010_1245",
+        "FF_ARR_VENV": "/scratch2/xinyanx/finfrontier_arr/venv",
+        "FF_BASE": "meta-llama/Llama-3.1-8B-Instruct",
+        "FF_REPO": "/scratch2/xinyanx/Financial-AI-Benchmarking-arr",
+        "FF_HF_HOME": "/scratch2/xinyanx/finfrontier_arr/hf_home",
+        "FF_GPU_COST": "1.50",
+        "FF_NO_CONDA": "1",
+        "FF_HF_OFFLINE": "1",
+        "FF_RESULTS": "/scratch2/xinyanx/Financial-AI-Benchmarking-arr/results_v2"
+      },
+      "torch": "2.5.1+cu121",
+      "transformers": "4.57.6",
+      "cuda": "12.1",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "gpu_count": 1,
+      "peft": "0.20.0",
+      "gpu_hours": 0.2956827218665017,
+      "wall_seconds": 1077.5906558036804,
+      "base": "meta-llama/Llama-3.1-8B-Instruct",
+      "recipe": "seqcls",
+      "full_finetune": false,
+      "seed": 42,
+      "n_train": 19933,
+      "n_synthetic": 0,
+      "train_file": "data/merged/merged.train.jsonl",
+      "precision": "bf16",
+      "config": {
+        "recipe": "seqcls",
+        "base": "meta-llama/Llama-3.1-8B-Instruct",
+        "train": "data/merged/merged.train.jsonl",
+        "val": "data/merged/merged.val.jsonl",
+        "out": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/01_baselines/biofinbert",
+        "seed": 42,
+        "epochs": 2,
+        "bs": 8,
+        "grad_accum": 1,
+        "lr": 0.0001,
+        "weight_decay": 0.0,
+        "warmup_ratio": 0.03,
+        "scheduler": "cosine",
+        "max_length": 128,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lora_targets": "q_proj,k_proj,v_proj,o_proj",
+        "full": false,
+        "precision": "bf16",
+        "prompt_style": "raw",
+        "synthetic": 0,
+        "context_k": 0,
+        "max_steps": -1,
+        "max_train": 0,
+        "eval_each_epoch": true,
+        "select_best": true,
+        "name": "biofinbert"
+      },
+      "final_eval": {
+        "eval_loss": 0.41476428508758545,
+        "eval_macro_f1": 0.8830865153272688,
+        "eval_accuracy": 0.8890229191797346,
+        "eval_runtime": 12.8564,
+        "eval_samples_per_second": 193.444,
+        "eval_steps_per_second": 12.134,
+        "epoch": 2.0
+      }
+    }
+  },
+  "config": {
+    "base": "meta-llama/Llama-3.1-8B-Instruct",
+    "precision": "bf16",
+    "ckpt": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g6_merged_biofinbert",
+    "seed": 42,
+    "test_file": "data/merged/merged.test.jsonl",
+    "n": 500
+  },
+  "run_meta": {
+    "timestamp": "2026-10-24T20:41:49",
+    "hostname": "b01-15.hpc.usc.edu",
+    "git_commit": "b62dcb0",
+    "slurm_job_id": "13263201",
+    "ff_env": {
+      "FF_SCRATCH": "/scratch2/xinyanx/finfrontier_arr",
+      "FF_CKPT": "/scratch2/xinyanx/finfrontier_arr/ffwork/checkpoints/10_reviews/g6_merged_biofinbert",
+      "FF_ARR_SCRATCH": "/scratch2/xinyanx/finfrontier_arr",
+      "FF_WORK": "/scratch2/xinyanx/finfrontier_arr/ffwork",
+      "FF_SLURM_ACCOUNT": "yzhao010_1245",
+      "FF_ARR_VENV": "/scratch2/xinyanx/finfrontier_arr/venv",
+      "FF_BASE": "meta-llama/Llama-3.1-8B-Instruct",
+      "FF_REPO": "/scratch2/xinyanx/Financial-AI-Benchmarking-arr",
+      "FF_HF_HOME": "/scratch2/xinyanx/finfrontier_arr/hf_home",
+      "FF_GPU_COST": "1.50",
+      "FF_NO_CONDA": "1",
+      "FF_HF_OFFLINE": "1",
+      "FF_RESULTS": "/scratch2/xinyanx/Financial-AI-Benchmarking-arr/results_v2"
+    },
+    "torch": "2.5.1+cu121",
+    "transformers": "4.57.6",
+    "cuda": "12.1",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "gpu_count": 1,
+    "peft": "0.20.0"
+  }
+}
