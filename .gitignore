@@ -186,3 +186,5 @@ wandb/
 data/splits/
 .ff_repo.bundle
 results_v2/**/trainer/
+
+/results_v2/10_reviews/g1_calibrated_prompting/_work/
