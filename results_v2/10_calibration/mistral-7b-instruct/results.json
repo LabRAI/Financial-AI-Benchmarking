@@ -1,0 +1,1655 @@
+{
+  "base": "mistralai/Mistral-7B-Instruct-v0.3",
+  "run": "mistral-7b-instruct",
+  "timing_s": {
+    "load_s": 46.637450218200684,
+    "fpb3_s": 80.31529974937439,
+    "prior6_s1_s": 142.27407312393188,
+    "prior6_s2_s": 115.40834093093872,
+    "prior6_s3_s": 128.97488403320312
+  },
+  "demonstrations": {
+    "fpb3": [
+      [
+        "The company 's profit totaled Ls 578,100 in H1 2007 , down 30.9 % year-on-year .",
+        "negative"
+      ],
+      [
+        "The medium-term operative targets of the company remain unchanged .",
+        "neutral"
+      ],
+      [
+        "Fiskars Brands report net sales of EUR 145.8 mn , up from EUR 138.4 mn .",
+        "positive"
+      ]
+    ],
+    "prior6_s1": [
+      [
+        "$LPX - Louisiana-Pacific Q4 2019 Earnings Preview https://t.co/4vQ4G5x1Yv",
+        "neutral"
+      ],
+      [
+        "$LQDT - Liquidity Services, Inc. (LQDT) CEO Bill Angrick on Q4 2019 Results - Earnings Call Transcript. Read more a\u2026 https://t.co/eNAf5o0hp4",
+        "neutral"
+      ],
+      [
+        "Hedge Funds Have Never Been More Bullish On Aurinia Pharmaceuticals Inc (AUPH)",
+        "positive"
+      ],
+      [
+        "Europe's richest man is spending $1 billion on a department store in Paris https://t.co/xjoMyN7BqA",
+        "neutral"
+      ],
+      [
+        "How Target has morphed into a model for avoiding the retail apocalypse https://t.co/pfetquaLsu",
+        "positive"
+      ],
+      [
+        "Titan Ltd falls after ending deposit schemes",
+        "negative"
+      ]
+    ],
+    "prior6_s2": [
+      [
+        "India likely to issue new 10-year bond in June: sources",
+        "neutral"
+      ],
+      [
+        "Why Aurora Cannabis Is Getting Hammered Today",
+        "negative"
+      ],
+      [
+        "Finnish Sampo Bank , of Danish Danske Bank group , reports profit before taxes of EUR 152.3 mn in 2010 , up from EUR 32.7 mn in 2009 .",
+        "positive"
+      ],
+      [
+        "The inventors are Bylander Johan , Ponten Fredrik and Lundberg Jorgen .",
+        "neutral"
+      ],
+      [
+        "Sebi chief UK Sinha to get two-year extension; notification soon",
+        "neutral"
+      ],
+      [
+        "Tremendous value in Jet Airways, says Jagdish Malkani",
+        "positive"
+      ]
+    ],
+    "prior6_s3": [
+      [
+        "$OCN - BTIG sees 'material improvement' to Ocwen book value https://t.co/8MMo05uiM6",
+        "positive"
+      ],
+      [
+        "Upside capped at 90 for Ramsarup: Siddth Capital",
+        "neutral"
+      ],
+      [
+        "Zinc futures up 0.55 pc on overseas cues, spot demand",
+        "positive"
+      ],
+      [
+        "Insurance policies should be simple .",
+        "neutral"
+      ],
+      [
+        "The business has sales of about ( Euro ) 35 million ( $ 44million ) , and has been responsible for sales and marketing of Lanxess 's paper chemicals business , which Kemira bought for ( Euro ) 88 million early this year ( CW , Jan. 11 , p. 22 ) .",
+        "neutral"
+      ],
+      [
+        "Disney+ faces backlash over 'The Simpsons' aspect ratio",
+        "negative"
+      ]
+    ]
+  },
+  "conditions": {
+    "fpb3/none": {
+      "macro_f1": 0.7739587335444239,
+      "accuracy": 0.7814622453056332,
+      "mcc": 0.6430928968692821,
+      "per_class": {
+        "negative": {
+          "precision": 0.7527675276752768,
+          "recall": 0.8,
+          "f1": 0.7756653992395437,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7889221556886228,
+          "recall": 0.8183229813664596,
+          "f1": 0.8033536585365854,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7904,
+          "recall": 0.700709219858156,
+          "f1": 0.7428571428571429,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5337594886136636,
+      "errors": 547,
+      "neutral_called_polar": 234,
+      "polar_called_neutral": 282,
+      "polarity_flips": 31,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6310739821975777,
+        "financial_phrasebank": 0.8986187214611872,
+        "fiqa_2018": 0.49832906135427146,
+        "sentfin_1_0": 0.8045687080439133,
+        "tfns": 0.7435914613793834
+      },
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n_val_labels": 0
+    },
+    "fpb3/contextual": {
+      "macro_f1": 0.7118360073003754,
+      "accuracy": 0.7055533359968038,
+      "mcc": 0.5891754854064767,
+      "per_class": {
+        "negative": {
+          "precision": 0.6511627906976745,
+          "recall": 0.8784313725490196,
+          "f1": 0.7479131886477463,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.90234375,
+          "recall": 0.5380434782608695,
+          "f1": 0.6741245136186771,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.5969436485195797,
+          "recall": 0.8865248226950354,
+          "f1": 0.7134703196347032,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.3068318018377946,
+      "errors": 737,
+      "neutral_called_polar": 595,
+      "polar_called_neutral": 75,
+      "polarity_flips": 67,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5177200577200577,
+        "financial_phrasebank": 0.8992380526355029,
+        "fiqa_2018": 0.6123432123432123,
+        "sentfin_1_0": 0.7808522998094277,
+        "tfns": 0.6373188486080404
+      },
+      "offsets": [
+        3.2522051334381104,
+        0.04828973114490509,
+        4.773166656494141
+      ],
+      "n_val_labels": 0
+    },
+    "fpb3/offset_all": {
+      "macro_f1": 0.7696331834876076,
+      "accuracy": 0.7754694366759888,
+      "mcc": 0.639788172408091,
+      "per_class": {
+        "negative": {
+          "precision": 0.7048092868988391,
+          "recall": 0.8333333333333334,
+          "f1": 0.7637017070979335,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8077232502011263,
+          "recall": 0.7795031055900621,
+          "f1": 0.7933623073883841,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7792998477929984,
+          "recall": 0.7262411347517731,
+          "f1": 0.7518355359765051,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.49660407510986815,
+      "errors": 562,
+      "neutral_called_polar": 284,
+      "polar_called_neutral": 239,
+      "polarity_flips": 39,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5857210250384967,
+        "financial_phrasebank": 0.8998625592002171,
+        "fiqa_2018": 0.5283347257031468,
+        "sentfin_1_0": 0.8060053908665669,
+        "tfns": 0.7362941394548784
+      },
+      "offsets": [
+        0.0,
+        -1.1,
+        -0.6
+      ],
+      "n_val_labels": 2487
+    },
+    "fpb3/offset_100_s1": {
+      "macro_f1": 0.7625578296113052,
+      "accuracy": 0.7746703955253695,
+      "mcc": 0.6319982155095007,
+      "per_class": {
+        "negative": {
+          "precision": 0.7267950963222417,
+          "recall": 0.8137254901960784,
+          "f1": 0.7678075855689177,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7695035460992907,
+          "recall": 0.842391304347826,
+          "f1": 0.8042994810971089,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.8409961685823755,
+          "recall": 0.6226950354609929,
+          "f1": 0.7155664221678891,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5633240111865762,
+      "errors": 564,
+      "neutral_called_polar": 203,
+      "polar_called_neutral": 325,
+      "polarity_flips": 36,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6144605208763952,
+        "financial_phrasebank": 0.8780030030030029,
+        "fiqa_2018": 0.5048383831811512,
+        "sentfin_1_0": 0.797491833030853,
+        "tfns": 0.7274394625496599
+      },
+      "offsets": [
+        0.0,
+        -0.5,
+        -2.1
+      ],
+      "n_val_labels": 100
+    },
+    "fpb3/offset_100_s2": {
+      "macro_f1": 0.771391279417799,
+      "accuracy": 0.7754694366759888,
+      "mcc": 0.6439921636698224,
+      "per_class": {
+        "negative": {
+          "precision": 0.7041322314049587,
+          "recall": 0.8352941176470589,
+          "f1": 0.7641255605381166,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.825275657336726,
+          "recall": 0.7554347826086957,
+          "f1": 0.7888123226591002,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7538247566063978,
+          "recall": 0.7687943262411348,
+          "f1": 0.7612359550561798,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.4710347582900519,
+      "errors": 562,
+      "neutral_called_polar": 315,
+      "polar_called_neutral": 206,
+      "polarity_flips": 41,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6096526929860263,
+        "financial_phrasebank": 0.9080805315680761,
+        "fiqa_2018": 0.542022792022792,
+        "sentfin_1_0": 0.8128341216241388,
+        "tfns": 0.7292373551439004
+      },
+      "offsets": [
+        0.0,
+        -1.2,
+        -0.0
+      ],
+      "n_val_labels": 100
+    },
+    "fpb3/offset_100_s3": {
+      "macro_f1": 0.7734966056969915,
+      "accuracy": 0.7830603276068717,
+      "mcc": 0.641996473453935,
+      "per_class": {
+        "negative": {
+          "precision": 0.8275058275058275,
+          "recall": 0.696078431372549,
+          "f1": 0.7561235356762513,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7796363636363637,
+          "recall": 0.8322981366459627,
+          "f1": 0.8051070221554638,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7625178826895566,
+          "recall": 0.7560283687943262,
+          "f1": 0.7592592592592593,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5493407910507391,
+      "errors": 543,
+      "neutral_called_polar": 216,
+      "polar_called_neutral": 303,
+      "polarity_flips": 24,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6056958914101771,
+        "financial_phrasebank": 0.9073468249137756,
+        "fiqa_2018": 0.5109747399302892,
+        "sentfin_1_0": 0.7867288676714906,
+        "tfns": 0.7568104371962104
+      },
+      "offsets": [
+        0.0,
+        1.5,
+        2.3
+      ],
+      "n_val_labels": 100
+    },
+    "fpb3/offset_300_s1": {
+      "macro_f1": 0.7674828982311492,
+      "accuracy": 0.7754694366759888,
+      "mcc": 0.6344170910669741,
+      "per_class": {
+        "negative": {
+          "precision": 0.8478802992518704,
+          "recall": 0.6666666666666666,
+          "f1": 0.7464324917672887,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7928626842513576,
+          "recall": 0.7934782608695652,
+          "f1": 0.7931703531237874,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7121771217712177,
+          "recall": 0.8212765957446808,
+          "f1": 0.7628458498023716,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5149820215741111,
+      "errors": 562,
+      "neutral_called_polar": 266,
+      "polar_called_neutral": 267,
+      "polarity_flips": 29,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6169030281179815,
+        "financial_phrasebank": 0.9339185285383026,
+        "fiqa_2018": 0.5042967010362808,
+        "sentfin_1_0": 0.7863037829400211,
+        "tfns": 0.7385538365428714
+      },
+      "offsets": [
+        0.0,
+        2.0,
+        4.2
+      ],
+      "n_val_labels": 300
+    },
+    "fpb3/offset_300_s2": {
+      "macro_f1": 0.7754792199670248,
+      "accuracy": 0.7814622453056332,
+      "mcc": 0.6459904605915482,
+      "per_class": {
+        "negative": {
+          "precision": 0.7410071942446043,
+          "recall": 0.807843137254902,
+          "f1": 0.7729831144465291,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8034455755677369,
+          "recall": 0.796583850931677,
+          "f1": 0.8,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7731343283582089,
+          "recall": 0.7347517730496453,
+          "f1": 0.7534545454545455,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5101877746703956,
+      "errors": 547,
+      "neutral_called_polar": 262,
+      "polar_called_neutral": 251,
+      "polarity_flips": 34,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6035210210210211,
+        "financial_phrasebank": 0.9035879747768591,
+        "fiqa_2018": 0.5295584765756657,
+        "sentfin_1_0": 0.8076803613202045,
+        "tfns": 0.7449842649543492
+      },
+      "offsets": [
+        0.0,
+        -0.3,
+        0.3
+      ],
+      "n_val_labels": 300
+    },
+    "fpb3/offset_300_s3": {
+      "macro_f1": 0.7511263900993531,
+      "accuracy": 0.7614862165401518,
+      "mcc": 0.6198214105054596,
+      "per_class": {
+        "negative": {
+          "precision": 0.653566229985444,
+          "recall": 0.8803921568627451,
+          "f1": 0.7502088554720133,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7843438219493477,
+          "recall": 0.7934782608695652,
+          "f1": 0.7888846005403319,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.847953216374269,
+          "recall": 0.6170212765957447,
+          "f1": 0.7142857142857143,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5205753096284459,
+      "errors": 597,
+      "neutral_called_polar": 266,
+      "polar_called_neutral": 281,
+      "polarity_flips": 50,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6050595238095239,
+        "financial_phrasebank": 0.8539164615010725,
+        "fiqa_2018": 0.5080953704806915,
+        "sentfin_1_0": 0.8036446117386903,
+        "tfns": 0.7055993582639352
+      },
+      "offsets": [
+        0.0,
+        -2.4,
+        -4.1
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s1/none": {
+      "macro_f1": 0.7457701573737134,
+      "accuracy": 0.7467039552536956,
+      "mcc": 0.5989582340015914,
+      "per_class": {
+        "negative": {
+          "precision": 0.7038269550748752,
+          "recall": 0.8294117647058824,
+          "f1": 0.7614761476147615,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7950257289879932,
+          "recall": 0.71972049689441,
+          "f1": 0.7555012224938875,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7051630434782609,
+          "recall": 0.7361702127659574,
+          "f1": 0.7203331020124913,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.46584099081102676,
+      "errors": 634,
+      "neutral_called_polar": 361,
+      "polar_called_neutral": 239,
+      "polarity_flips": 34,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6177786409426766,
+        "financial_phrasebank": 0.8372799028536733,
+        "fiqa_2018": 0.5287157287157287,
+        "sentfin_1_0": 0.7981971570212848,
+        "tfns": 0.696498899678939
+      },
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n_val_labels": 0
+    },
+    "prior6_s1/contextual": {
+      "macro_f1": 0.6234471182591205,
+      "accuracy": 0.6160607271274471,
+      "mcc": 0.5191123244619892,
+      "per_class": {
+        "negative": {
+          "precision": 0.6012578616352201,
+          "recall": 0.9372549019607843,
+          "f1": 0.7325670498084291,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.9363636363636364,
+          "recall": 0.3198757763975155,
+          "f1": 0.47685185185185186,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.5141955835962145,
+          "recall": 0.924822695035461,
+          "f1": 0.6609224531170805,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.17578905313623652,
+      "errors": 961,
+      "neutral_called_polar": 876,
+      "polar_called_neutral": 28,
+      "polarity_flips": 57,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.40618810708362946,
+        "financial_phrasebank": 0.8275420522670393,
+        "fiqa_2018": 0.710820884905392,
+        "sentfin_1_0": 0.6914290455760139,
+        "tfns": 0.5284518594637041
+      },
+      "offsets": [
+        5.706113815307617,
+        0.004530784208327532,
+        6.729656219482422
+      ],
+      "n_val_labels": 0
+    },
+    "prior6_s1/offset_all": {
+      "macro_f1": 0.755044675478883,
+      "accuracy": 0.7594886136636037,
+      "mcc": 0.6115447968718352,
+      "per_class": {
+        "negative": {
+          "precision": 0.71875,
+          "recall": 0.8117647058823529,
+          "f1": 0.7624309392265194,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7815457413249212,
+          "recall": 0.7694099378881988,
+          "f1": 0.7754303599374022,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7526555386949925,
+          "recall": 0.7035460992907802,
+          "f1": 0.7272727272727273,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5065920894926089,
+      "errors": 602,
+      "neutral_called_polar": 297,
+      "polar_called_neutral": 277,
+      "polarity_flips": 28,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6068280789310831,
+        "financial_phrasebank": 0.8139915694725097,
+        "fiqa_2018": 0.5247120029728726,
+        "sentfin_1_0": 0.8015341096152039,
+        "tfns": 0.7179126555418504
+      },
+      "offsets": [
+        0.0,
+        0.5,
+        -0.4
+      ],
+      "n_val_labels": 2487
+    },
+    "prior6_s1/offset_100_s1": {
+      "macro_f1": 0.7303641363168168,
+      "accuracy": 0.738713543747503,
+      "mcc": 0.5836311705867201,
+      "per_class": {
+        "negative": {
+          "precision": 0.6508620689655172,
+          "recall": 0.888235294117647,
+          "f1": 0.7512437810945274,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.759073359073359,
+          "recall": 0.7631987577639752,
+          "f1": 0.7611304684475416,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.806640625,
+          "recall": 0.5858156028368794,
+          "f1": 0.6787181594083813,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5173791450259688,
+      "errors": 654,
+      "neutral_called_polar": 305,
+      "polar_called_neutral": 312,
+      "polarity_flips": 37,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.576923076923077,
+        "financial_phrasebank": 0.7619989451476794,
+        "fiqa_2018": 0.5236236236236237,
+        "sentfin_1_0": 0.7890890352772656,
+        "tfns": 0.6893952518285765
+      },
+      "offsets": [
+        0.0,
+        -2.3,
+        -5.1
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s1/offset_100_s2": {
+      "macro_f1": 0.7250668579630024,
+      "accuracy": 0.7231322413104275,
+      "mcc": 0.5620325654579835,
+      "per_class": {
+        "negative": {
+          "precision": 0.7723404255319148,
+          "recall": 0.711764705882353,
+          "f1": 0.7408163265306122,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7703056768558952,
+          "recall": 0.6847826086956522,
+          "f1": 0.7250308261405672,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.6362612612612613,
+          "recall": 0.8014184397163121,
+          "f1": 0.709353421217828,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.4574510587295246,
+      "errors": 693,
+      "neutral_called_polar": 406,
+      "polar_called_neutral": 263,
+      "polarity_flips": 24,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6072632761067065,
+        "financial_phrasebank": 0.8151162770846564,
+        "fiqa_2018": 0.5122917308680021,
+        "sentfin_1_0": 0.7521788155113877,
+        "tfns": 0.6926767601766547
+      },
+      "offsets": [
+        0.0,
+        2.1,
+        4.0
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s1/offset_100_s3": {
+      "macro_f1": 0.7355948648641127,
+      "accuracy": 0.7347183379944067,
+      "mcc": 0.5778800351949196,
+      "per_class": {
+        "negative": {
+          "precision": 0.7559055118110236,
+          "recall": 0.7529411764705882,
+          "f1": 0.7544204322200393,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7786324786324786,
+          "recall": 0.7072981366459627,
+          "f1": 0.741253051261188,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.6593939393939394,
+          "recall": 0.7716312056737589,
+          "f1": 0.7111111111111111,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.4674390731122653,
+      "errors": 664,
+      "neutral_called_polar": 377,
+      "polar_called_neutral": 259,
+      "polarity_flips": 28,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6042073302971156,
+        "financial_phrasebank": 0.8329859645043314,
+        "fiqa_2018": 0.5182282903065558,
+        "sentfin_1_0": 0.7734603478274815,
+        "tfns": 0.6963999634056123
+      },
+      "offsets": [
+        0.0,
+        1.5,
+        2.7
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s1/offset_300_s1": {
+      "macro_f1": 0.7390208101895855,
+      "accuracy": 0.7415101877746704,
+      "mcc": 0.5820137251003589,
+      "per_class": {
+        "negative": {
+          "precision": 0.7710084033613446,
+          "recall": 0.7196078431372549,
+          "f1": 0.744421906693712,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7668810289389068,
+          "recall": 0.7406832298136646,
+          "f1": 0.7535545023696683,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.6832694763729247,
+          "recall": 0.7588652482269503,
+          "f1": 0.7190860215053764,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.49700359568517777,
+      "errors": 647,
+      "neutral_called_polar": 334,
+      "polar_called_neutral": 290,
+      "polarity_flips": 23,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6108387851507118,
+        "financial_phrasebank": 0.8134414420500642,
+        "fiqa_2018": 0.5096360119570952,
+        "sentfin_1_0": 0.7647963165390891,
+        "tfns": 0.7147262001736001
+      },
+      "offsets": [
+        0.0,
+        2.0,
+        2.7
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s1/offset_300_s2": {
+      "macro_f1": 0.7507409090038765,
+      "accuracy": 0.7534958050339593,
+      "mcc": 0.6090232022313319,
+      "per_class": {
+        "negative": {
+          "precision": 0.6806201550387597,
+          "recall": 0.8607843137254902,
+          "f1": 0.7601731601731602,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7931609674728941,
+          "recall": 0.7383540372670807,
+          "f1": 0.7647768395657418,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7526555386949925,
+          "recall": 0.7035460992907802,
+          "f1": 0.7272727272727273,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.4790251697962445,
+      "errors": 617,
+      "neutral_called_polar": 337,
+      "polar_called_neutral": 248,
+      "polarity_flips": 32,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6319828876219854,
+        "financial_phrasebank": 0.8207704794908292,
+        "fiqa_2018": 0.5449500421331407,
+        "sentfin_1_0": 0.8043553167642989,
+        "tfns": 0.7008427020869106
+      },
+      "offsets": [
+        0.0,
+        -1.1,
+        -2.0
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s1/offset_300_s3": {
+      "macro_f1": 0.7457891297887317,
+      "accuracy": 0.7479025169796244,
+      "mcc": 0.604281438893749,
+      "per_class": {
+        "negative": {
+          "precision": 0.6612184249628529,
+          "recall": 0.8725490196078431,
+          "f1": 0.7523245984784447,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7989646246764452,
+          "recall": 0.718944099378882,
+          "f1": 0.7568451164691459,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7466467958271237,
+          "recall": 0.7106382978723405,
+          "f1": 0.7281976744186046,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.46304434678385936,
+      "errors": 631,
+      "neutral_called_polar": 362,
+      "polar_called_neutral": 233,
+      "polarity_flips": 36,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6290697270612061,
+        "financial_phrasebank": 0.8167889170609731,
+        "fiqa_2018": 0.5512820512820512,
+        "sentfin_1_0": 0.8061076780779555,
+        "tfns": 0.6905078290164609
+      },
+      "offsets": [
+        0.0,
+        -2.0,
+        -2.8
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s2/none": {
+      "macro_f1": 0.7552145214971646,
+      "accuracy": 0.7554934079105073,
+      "mcc": 0.6154612950533667,
+      "per_class": {
+        "negative": {
+          "precision": 0.7061769616026711,
+          "recall": 0.8294117647058824,
+          "f1": 0.7628494138863842,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8100263852242744,
+          "recall": 0.7150621118012422,
+          "f1": 0.7595876288659794,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7131681877444589,
+          "recall": 0.775886524822695,
+          "f1": 0.7432065217391305,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.45425489412704756,
+      "errors": 612,
+      "neutral_called_polar": 367,
+      "polar_called_neutral": 216,
+      "polarity_flips": 29,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5943326883526219,
+        "financial_phrasebank": 0.8952113207432356,
+        "fiqa_2018": 0.5448337951757924,
+        "sentfin_1_0": 0.8146008254380322,
+        "tfns": 0.6963403756469845
+      },
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n_val_labels": 0
+    },
+    "prior6_s2/contextual": {
+      "macro_f1": 0.56006819862422,
+      "accuracy": 0.5585297642828606,
+      "mcc": 0.47046299665565877,
+      "per_class": {
+        "negative": {
+          "precision": 0.5920889987639061,
+          "recall": 0.9392156862745098,
+          "f1": 0.7263078089461713,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.9527272727272728,
+          "recall": 0.20341614906832298,
+          "f1": 0.3352527191298784,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.4630021141649049,
+          "recall": 0.9319148936170213,
+          "f1": 0.6186440677966102,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.10986815821014782,
+      "errors": 1105,
+      "neutral_called_polar": 1026,
+      "polar_called_neutral": 13,
+      "polarity_flips": 66,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.39354590682948887,
+        "financial_phrasebank": 0.6061305705999934,
+        "fiqa_2018": 0.7833039388594943,
+        "sentfin_1_0": 0.6557630845414625,
+        "tfns": 0.47825342449314007
+      },
+      "offsets": [
+        5.849321365356445,
+        0.0034310005139559507,
+        7.517880439758301
+      ],
+      "n_val_labels": 0
+    },
+    "prior6_s2/offset_all": {
+      "macro_f1": 0.7505903353790275,
+      "accuracy": 0.7554934079105073,
+      "mcc": 0.6034967769172271,
+      "per_class": {
+        "negative": {
+          "precision": 0.7183600713012478,
+          "recall": 0.7901960784313725,
+          "f1": 0.7525676937441643,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7715617715617715,
+          "recall": 0.7709627329192547,
+          "f1": 0.7712621359223301,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7557251908396947,
+          "recall": 0.7021276595744681,
+          "f1": 0.7279411764705882,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5141829804234919,
+      "errors": 612,
+      "neutral_called_polar": 295,
+      "polar_called_neutral": 294,
+      "polarity_flips": 23,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5947980669146983,
+        "financial_phrasebank": 0.8891522200277961,
+        "fiqa_2018": 0.5054253029788198,
+        "sentfin_1_0": 0.7977293031112412,
+        "tfns": 0.7039778960591443
+      },
+      "offsets": [
+        0.0,
+        0.5,
+        -0.8
+      ],
+      "n_val_labels": 2487
+    },
+    "prior6_s2/offset_100_s1": {
+      "macro_f1": 0.7402504021706063,
+      "accuracy": 0.7514982021574111,
+      "mcc": 0.5933999996263842,
+      "per_class": {
+        "negative": {
+          "precision": 0.7137870855148342,
+          "recall": 0.8019607843137255,
+          "f1": 0.7553093259464451,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.741234221598878,
+          "recall": 0.8206521739130435,
+          "f1": 0.7789240972733972,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.8234126984126984,
+          "recall": 0.5886524822695035,
+          "f1": 0.6865177832919769,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5697163403915302,
+      "errors": 622,
+      "neutral_called_polar": 231,
+      "polar_called_neutral": 369,
+      "polarity_flips": 22,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5814015234746942,
+        "financial_phrasebank": 0.8632899452933409,
+        "fiqa_2018": 0.46638986479293093,
+        "sentfin_1_0": 0.7845204815853531,
+        "tfns": 0.6991901536401236
+      },
+      "offsets": [
+        0.0,
+        0.3,
+        -2.8
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s2/offset_100_s2": {
+      "macro_f1": 0.7520508701893712,
+      "accuracy": 0.7510986815821015,
+      "mcc": 0.6148365913741947,
+      "per_class": {
+        "negative": {
+          "precision": 0.6893819334389857,
+          "recall": 0.8529411764705882,
+          "f1": 0.7624890446976337,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8231481481481482,
+          "recall": 0.6902173913043478,
+          "f1": 0.7508445945945946,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.702020202020202,
+          "recall": 0.7886524822695036,
+          "f1": 0.7428189712758851,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.43148222133439873,
+      "errors": 623,
+      "neutral_called_polar": 399,
+      "polar_called_neutral": 191,
+      "polarity_flips": 33,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5875650742024895,
+        "financial_phrasebank": 0.9019435360627531,
+        "fiqa_2018": 0.5385032311861581,
+        "sentfin_1_0": 0.8150476478475456,
+        "tfns": 0.6905491380457617
+      },
+      "offsets": [
+        0.0,
+        -0.7,
+        -0.4
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s2/offset_100_s3": {
+      "macro_f1": 0.7513474413263067,
+      "accuracy": 0.7499001198561726,
+      "mcc": 0.6127462693177552,
+      "per_class": {
+        "negative": {
+          "precision": 0.6974110032362459,
+          "recall": 0.8450980392156863,
+          "f1": 0.7641843971631206,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8211306765523633,
+          "recall": 0.687888198757764,
+          "f1": 0.7486269539501479,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.6947890818858561,
+          "recall": 0.7943262411347518,
+          "f1": 0.7412309728656519,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.4310827007590891,
+      "errors": 626,
+      "neutral_called_polar": 402,
+      "polar_called_neutral": 193,
+      "polarity_flips": 31,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5942056309703369,
+        "financial_phrasebank": 0.8952113207432356,
+        "fiqa_2018": 0.5385032311861581,
+        "sentfin_1_0": 0.812943397922942,
+        "tfns": 0.6909306456527511
+      },
+      "offsets": [
+        0.0,
+        -0.4,
+        -0.0
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s2/offset_300_s1": {
+      "macro_f1": 0.7332242770052657,
+      "accuracy": 0.743108270075909,
+      "mcc": 0.5793701747866178,
+      "per_class": {
+        "negative": {
+          "precision": 0.7796610169491526,
+          "recall": 0.6313725490196078,
+          "f1": 0.6977248104008668,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7524752475247525,
+          "recall": 0.7670807453416149,
+          "f1": 0.7597078046905037,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7078507078507078,
+          "recall": 0.7801418439716312,
+          "f1": 0.7422402159244265,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5245705153815422,
+      "errors": 643,
+      "neutral_called_polar": 300,
+      "polar_called_neutral": 325,
+      "polarity_flips": 18,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5883699633699634,
+        "financial_phrasebank": 0.8817470600481534,
+        "fiqa_2018": 0.4909459655222366,
+        "sentfin_1_0": 0.7611696008365811,
+        "tfns": 0.697017517566287
+      },
+      "offsets": [
+        0.0,
+        2.4,
+        2.5
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s2/offset_300_s2": {
+      "macro_f1": 0.7573301439923265,
+      "accuracy": 0.7598881342389133,
+      "mcc": 0.61970540226562,
+      "per_class": {
+        "negative": {
+          "precision": 0.6882911392405063,
+          "recall": 0.8529411764705882,
+          "f1": 0.7618213660245184,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8040540540540541,
+          "recall": 0.7391304347826086,
+          "f1": 0.7702265372168284,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7496360989810772,
+          "recall": 0.7304964539007093,
+          "f1": 0.7399425287356322,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.4730323611666001,
+      "errors": 601,
+      "neutral_called_polar": 336,
+      "polar_called_neutral": 232,
+      "polarity_flips": 33,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5846471382075097,
+        "financial_phrasebank": 0.8980701503902532,
+        "fiqa_2018": 0.5263847918715175,
+        "sentfin_1_0": 0.8227321524422972,
+        "tfns": 0.6981715087958215
+      },
+      "offsets": [
+        0.0,
+        -0.7,
+        -1.7
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s2/offset_300_s3": {
+      "macro_f1": 0.7409286710939057,
+      "accuracy": 0.743108270075909,
+      "mcc": 0.6037983844662131,
+      "per_class": {
+        "negative": {
+          "precision": 0.6290760869565217,
+          "recall": 0.907843137254902,
+          "f1": 0.7431781701444623,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8111510791366906,
+          "recall": 0.7003105590062112,
+          "f1": 0.7516666666666667,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7557251908396947,
+          "recall": 0.7021276595744681,
+          "f1": 0.7279411764705882,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.44426687974430684,
+      "errors": 643,
+      "neutral_called_polar": 386,
+      "polar_called_neutral": 210,
+      "polarity_flips": 47,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5850076303230008,
+        "financial_phrasebank": 0.8765928144743412,
+        "fiqa_2018": 0.5257767846114111,
+        "sentfin_1_0": 0.8156066690378457,
+        "tfns": 0.6742110235317732
+      },
+      "offsets": [
+        0.0,
+        -2.8,
+        -4.1
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s3/none": {
+      "macro_f1": 0.7187194542201701,
+      "accuracy": 0.7103475829005194,
+      "mcc": 0.5843636430099567,
+      "per_class": {
+        "negative": {
+          "precision": 0.6952998379254457,
+          "recall": 0.8411764705882353,
+          "f1": 0.7613132209405501,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8593563766388558,
+          "recall": 0.5597826086956522,
+          "f1": 0.6779501645510108,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.5998089780324737,
+          "recall": 0.8907801418439716,
+          "f1": 0.7168949771689498,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.33519776268477824,
+      "errors": 725,
+      "neutral_called_polar": 567,
+      "polar_called_neutral": 118,
+      "polarity_flips": 40,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5216891329414016,
+        "financial_phrasebank": 0.9163886709825331,
+        "fiqa_2018": 0.5718145222580154,
+        "sentfin_1_0": 0.793151642208246,
+        "tfns": 0.6416264049881581
+      },
+      "offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n_val_labels": 0
+    },
+    "prior6_s3/contextual": {
+      "macro_f1": 0.511068683787051,
+      "accuracy": 0.5153815421494207,
+      "mcc": 0.44040345977214695,
+      "per_class": {
+        "negative": {
+          "precision": 0.6275303643724697,
+          "recall": 0.9117647058823529,
+          "f1": 0.7434052757793765,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.9735099337748344,
+          "recall": 0.11413043478260869,
+          "f1": 0.20430854760250175,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.4208566108007449,
+          "recall": 0.9617021276595744,
+          "f1": 0.5854922279792746,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.0603276068717539,
+      "errors": 1213,
+      "neutral_called_polar": 1141,
+      "polar_called_neutral": 4,
+      "polarity_flips": 68,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.3793333803303893,
+        "financial_phrasebank": 0.603153937895335,
+        "fiqa_2018": 0.5857366017784186,
+        "sentfin_1_0": 0.5839649954306476,
+        "tfns": 0.4255119082172885
+      },
+      "offsets": [
+        5.805563449859619,
+        0.003459769068285823,
+        7.721795558929443
+      ],
+      "n_val_labels": 0
+    },
+    "prior6_s3/offset_all": {
+      "macro_f1": 0.7515916375686235,
+      "accuracy": 0.7530962844586496,
+      "mcc": 0.6055158534638614,
+      "per_class": {
+        "negative": {
+          "precision": 0.714041095890411,
+          "recall": 0.8176470588235294,
+          "f1": 0.7623400365630713,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7877280265339967,
+          "recall": 0.7375776397515528,
+          "f1": 0.7618283881315157,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.726507713884993,
+          "recall": 0.7347517730496453,
+          "f1": 0.7306064880112835,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.4818218138234119,
+      "errors": 618,
+      "neutral_called_polar": 338,
+      "polar_called_neutral": 256,
+      "polarity_flips": 24,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5950487329434697,
+        "financial_phrasebank": 0.8777231191058713,
+        "fiqa_2018": 0.5171429436796753,
+        "sentfin_1_0": 0.8164453941303421,
+        "tfns": 0.6961674899955329
+      },
+      "offsets": [
+        0.0,
+        0.7,
+        -3.9
+      ],
+      "n_val_labels": 2487
+    },
+    "prior6_s3/offset_100_s1": {
+      "macro_f1": 0.7520772108129474,
+      "accuracy": 0.762285257690771,
+      "mcc": 0.6066843933265025,
+      "per_class": {
+        "negative": {
+          "precision": 0.7761506276150628,
+          "recall": 0.7274509803921568,
+          "f1": 0.7510121457489879,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7458333333333333,
+          "recall": 0.8338509316770186,
+          "f1": 0.7873900293255132,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7914529914529914,
+          "recall": 0.6567375886524822,
+          "f1": 0.7178294573643411,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.575309628445865,
+      "errors": 595,
+      "neutral_called_polar": 214,
+      "polar_called_neutral": 366,
+      "polarity_flips": 15,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6181391620459721,
+        "financial_phrasebank": 0.8578020643594414,
+        "fiqa_2018": 0.4774929425045336,
+        "sentfin_1_0": 0.7742219259012325,
+        "tfns": 0.7310436589588951
+      },
+      "offsets": [
+        0.0,
+        2.3,
+        -3.6
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s3/offset_100_s2": {
+      "macro_f1": 0.7550777161438686,
+      "accuracy": 0.7602876548142229,
+      "mcc": 0.6145734179907012,
+      "per_class": {
+        "negative": {
+          "precision": 0.6934189406099518,
+          "recall": 0.8470588235294118,
+          "f1": 0.7625772285966461,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.780564263322884,
+          "recall": 0.7732919254658385,
+          "f1": 0.7769110764430577,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7864238410596026,
+          "recall": 0.6737588652482269,
+          "f1": 0.7257448433919023,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5097882540950859,
+      "errors": 600,
+      "neutral_called_polar": 292,
+      "polar_called_neutral": 280,
+      "polarity_flips": 28,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.590373378625098,
+        "financial_phrasebank": 0.8594167818057948,
+        "fiqa_2018": 0.506262267752951,
+        "sentfin_1_0": 0.8095404630135081,
+        "tfns": 0.7134120018839241
+      },
+      "offsets": [
+        0.0,
+        -0.0,
+        -5.7
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s3/offset_100_s3": {
+      "macro_f1": 0.7394961187666924,
+      "accuracy": 0.7403116260487415,
+      "mcc": 0.5889481701745044,
+      "per_class": {
+        "negative": {
+          "precision": 0.7866666666666666,
+          "recall": 0.6941176470588235,
+          "f1": 0.7375,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7859618717504333,
+          "recall": 0.7041925465838509,
+          "f1": 0.7428337428337428,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.6585094549499444,
+          "recall": 0.8397163120567376,
+          "f1": 0.7381546134663342,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.4610467439073112,
+      "errors": 650,
+      "neutral_called_polar": 381,
+      "polar_called_neutral": 247,
+      "polarity_flips": 22,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6199002801600798,
+        "financial_phrasebank": 0.928135593455381,
+        "fiqa_2018": 0.5136828463236336,
+        "sentfin_1_0": 0.768273486805553,
+        "tfns": 0.6935136994153388
+      },
+      "offsets": [
+        0.0,
+        2.7,
+        0.7
+      ],
+      "n_val_labels": 100
+    },
+    "prior6_s3/offset_300_s1": {
+      "macro_f1": 0.7579686676051424,
+      "accuracy": 0.7634838194167,
+      "mcc": 0.6159890929858871,
+      "per_class": {
+        "negative": {
+          "precision": 0.7222222222222222,
+          "recall": 0.8156862745098039,
+          "f1": 0.7661141804788214,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7742181540808543,
+          "recall": 0.7880434782608695,
+          "f1": 0.7810696421700654,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7792207792207793,
+          "recall": 0.6808510638297872,
+          "f1": 0.7267221801665406,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5237714742309229,
+      "errors": 592,
+      "neutral_called_polar": 273,
+      "polar_called_neutral": 296,
+      "polarity_flips": 23,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.6115428845027552,
+        "financial_phrasebank": 0.8691472853628911,
+        "fiqa_2018": 0.49488525959114193,
+        "sentfin_1_0": 0.8065413024546011,
+        "tfns": 0.7183892096754184
+      },
+      "offsets": [
+        0.0,
+        0.8,
+        -4.8
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s3/offset_300_s2": {
+      "macro_f1": 0.7550538259095679,
+      "accuracy": 0.7598881342389133,
+      "mcc": 0.6144837122361773,
+      "per_class": {
+        "negative": {
+          "precision": 0.6934189406099518,
+          "recall": 0.8470588235294118,
+          "f1": 0.7625772285966461,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.7832278481012658,
+          "recall": 0.7686335403726708,
+          "f1": 0.7758620689655172,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.7792207792207793,
+          "recall": 0.6808510638297872,
+          "f1": 0.7267221801665406,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.5049940071913703,
+      "errors": 601,
+      "neutral_called_polar": 298,
+      "polar_called_neutral": 274,
+      "polarity_flips": 29,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5863858363858364,
+        "financial_phrasebank": 0.865048035691618,
+        "fiqa_2018": 0.5048635592113854,
+        "sentfin_1_0": 0.8119418428628274,
+        "tfns": 0.7118007008004751
+      },
+      "offsets": [
+        0.0,
+        -0.0,
+        -5.6
+      ],
+      "n_val_labels": 300
+    },
+    "prior6_s3/offset_300_s3": {
+      "macro_f1": 0.7421785050460862,
+      "accuracy": 0.7395125848981222,
+      "mcc": 0.610587501460841,
+      "per_class": {
+        "negative": {
+          "precision": 0.6519886363636364,
+          "recall": 0.9,
+          "f1": 0.7561779242174629,
+          "support": 510
+        },
+        "neutral": {
+          "precision": 0.8471794871794872,
+          "recall": 0.6413043478260869,
+          "f1": 0.7300044189129474,
+          "support": 1288
+        },
+        "positive": {
+          "precision": 0.6868932038834952,
+          "recall": 0.8028368794326242,
+          "f1": 0.7403531720078482,
+          "support": 705
+        }
+      },
+      "pred_neutral_share": 0.38953256092688776,
+      "errors": 652,
+      "neutral_called_polar": 462,
+      "polar_called_neutral": 149,
+      "polarity_flips": 41,
+      "per_source_macro_f1": {
+        "biopharma_dive": 0.5957142857142858,
+        "financial_phrasebank": 0.9116809116809117,
+        "fiqa_2018": 0.5706657483930212,
+        "sentfin_1_0": 0.8222932519087718,
+        "tfns": 0.6618600085070733
+      },
+      "offsets": [
+        0.0,
+        -1.9,
+        -5.0
+      ],
+      "n_val_labels": 300
+    }
+  }
+}
